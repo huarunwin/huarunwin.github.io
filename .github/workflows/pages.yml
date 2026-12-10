@@ -1,0 +1,77 @@
+name: Publish the reading site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Compare the public mirror with the live site
+        id: check
+        run: node src/check.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Read the exact public snapshot
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/checkout@v6
+        with:
+          repository: huarunwin/huarunwin-static
+          ref: ${{ steps.check.outputs.mirror_sha }}
+          path: snapshot
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            **/*.html
+            /_next/static/
+            /wiki/_shell/
+      - name: Verify and build the browser pages
+        if: steps.check.outputs.changed == 'true'
+        env:
+          MIRROR_SHA: ${{ steps.check.outputs.mirror_sha }}
+        run: |
+          test "$(git -C snapshot rev-parse HEAD)" = "$MIRROR_SHA"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run build -- snapshot dist "$MIRROR_SHA" "$GITHUB_SHA"
+      - name: Upload the verified site
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: release
+        uses: actions/deploy-pages@v5
