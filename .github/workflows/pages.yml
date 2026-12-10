@@ -40,11 +40,9 @@ jobs:
           ref: ${{ steps.check.outputs.mirror_sha }}
           path: snapshot
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            **/*.html
-            /_next/static/
-            /wiki/_shell/
+          # Keep commit trees for versioned image links. Old image blobs are fetched on demand.
+          fetch-depth: 0
+          filter: blob:none
       - name: Verify and build the browser pages
         if: steps.check.outputs.changed == 'true'
         env:

@@ -3,9 +3,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse, parseFragment, serialize } from 'parse5';
 import { build as bundle } from 'esbuild';
-import { linkTarget, pageRoute, pagesSite, primary, staticResource } from './routing.mjs';
+import { imageTarget, linkTarget, pageRoute, pagesSite, primary, rewriteSrcset, staticResource } from './routing.mjs';
+import { imageHistory, publicImageFile, publishImages } from './images.mjs';
 
-const isImage = /\.(?:png|jpe?g|webp|avif|gif|svg|ico)$/i;
 const hex = /^[0-9a-f]{40}$/;
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
 function set(node, name, value) {
@@ -15,13 +15,13 @@ function set(node, name, value) {
 }
 
 async function inventory(root) {
-  const pages = new Map(), assets = new Set();
+  const pages = new Map(), assets = new Set(), images = new Set();
   async function walk(parent) {
     for (const item of await readdir(path.join(root, parent), { withFileTypes: true })) {
       if (item.name.startsWith('.') || /[\\%\u0000-\u001f]/u.test(item.name)) continue;
       const file = parent ? parent + '/' + item.name : item.name;
       if (item.isDirectory()) {
-        if (pageRoute(file.split('/')[0] + '.html') || file === '_next' || file.startsWith('_next/static')) await walk(file);
+        await walk(file);
         continue;
       }
       if (item.isSymbolicLink()) throw new Error('Unexpected symlink in public snapshot: ' + file);
@@ -32,31 +32,31 @@ async function inventory(root) {
         if (pages.has(key)) throw new Error('Duplicate public route: ' + route);
         pages.set(key, file);
       } else if (staticResource('/' + file)) assets.add(file);
+      else if (publicImageFile(file)) images.add(file);
     }
   }
   await walk('');
-  for (const required of ['/', '/vps', '/jichang', '/feed', '/articles', '/wiki']) {
-    if (!pages.has(required)) throw new Error('Missing catalog: ' + required);
-  }
-  return { pages, assets };
+  return { pages, assets, images };
 }
 
-function absoluteImage(value, canonical) {
-  if (!value || /^(?:data:|blob:)/i.test(value)) return value;
-  return new URL(value, canonical).href;
+function imageUrl(value, base, site, hasImage) {
+  if (!value || /^(?:data:|blob:|#)/i.test(value)) return value;
+  const url = new URL(value, base);
+  return imageTarget(url, site, hasImage) ?? url.href;
 }
 
-// URLs inside a stylesheet are relative to the stylesheet itself, independently
-// of the document's base. Keep fonts local and images on Cloudflare Static Assets.
-function imageCss(css, base) {
-  return css.replace(/url\(\s*(["']?)([^)\s"']+)\1\s*\)/gi, (match, quote, raw) => {
-    if (!isImage.test(raw.split(/[?#]/)[0]) || /^(?:data:|blob:)/i.test(raw)) return match;
-    return 'url("' + new URL(raw, base).href + '")';
+function imageCss(css, base, site, hasImage) {
+  return css.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)'"]+?))\s*\)/gi, (match, double, single, plain) => {
+    const raw = double ?? single ?? plain;
+    if (!raw || raw.startsWith('#') || !URL.canParse(raw, base)) return match;
+    const target = imageTarget(new URL(raw, base), site, hasImage);
+    return target ? 'url("' + target + '")' : match;
   });
 }
 
-function transform(html, route, routes, assets, site, runtime) {
+function transform(html, route, routes, assets, site, runtime, hasImage) {
   const canonical = primary + route;
+  const resolveImage = value => imageUrl(value, canonical, site, hasImage);
   const compact = !html.includes('.rsc.push(') && !html.includes('__VINEXT_RSC_CHUNKS__.push(')
     && /<script\b[^>]*\bsrc="\/_next\/static\/[^"]+"[^>]*\btype="module"|<script\b[^>]*\btype="module"[^>]*\bsrc="\/_next\/static\//i.test(html);
   const doc = parse(html);
@@ -72,7 +72,7 @@ function transform(html, route, routes, assets, site, runtime) {
       if (compact && ((tag === 'script' && attr(node, 'type') === 'module' && attr(node, 'src')?.startsWith('/_next/static/')) ||
         (rel.includes('modulepreload') && attr(node, 'href')?.startsWith('/_next/static/')))) return false;
       if ((tag === 'a' || tag === 'area') && attr(node, 'href')) {
-        set(node, 'href', linkTarget(attr(node, 'href'), canonical, site, routes));
+        set(node, 'href', linkTarget(attr(node, 'href'), canonical, site, routes, hasImage));
       } else if (tag === 'script' || tag === 'link') {
         const key = tag === 'script' ? 'src' : 'href';
         const raw = attr(node, key);
@@ -81,18 +81,33 @@ function transform(html, route, routes, assets, site, runtime) {
           if (url.origin === primary && staticResource(url.pathname)) {
             if (!assets.has(decodeURIComponent(url.pathname.slice(1)))) throw new Error('Missing public asset: ' + url.pathname);
             set(node, key, site + url.pathname + url.search + url.hash);
-          } else if (rel.some(x => x.includes('icon')) || isImage.test(url.pathname))
-            set(node, key, url.href);
+          } else set(node, key, imageTarget(url, site, hasImage) ?? url.href);
         }
       }
-      if (tag === 'img' || tag === 'source' || tag === 'video' || tag === 'link') {
+      if (tag === 'img' || tag === 'source' || tag === 'video' || (tag === 'input' && attr(node, 'type') === 'image')) {
         for (const key of ['src', 'poster']) {
-          if (attr(node, key)) set(node, key, absoluteImage(attr(node, key), canonical));
+          if (attr(node, key)) set(node, key, resolveImage(attr(node, key)));
         }
-        for (const key of ['srcset', 'imagesrcset']) {
-          const srcset = attr(node, key);
-          if (srcset) set(node, key, srcset.replace(/(^|,\s*)(\/(?!\/)[^,\s]+)/g,
-            (_, separator, url) => separator + absoluteImage(url, canonical)));
+      }
+      for (const key of ['srcset', 'imagesrcset']) {
+        if (attr(node, key)) set(node, key, rewriteSrcset(attr(node, key), resolveImage));
+      }
+      if (tag === 'image' && attr(node, 'href')) set(node, 'href', resolveImage(attr(node, 'href')));
+      if (tag === 'meta' && /^(?:og:image(?::(?:url|secure_url))?|twitter:image(?::src)?|image)$/i.test(
+        attr(node, 'property') || attr(node, 'name') || attr(node, 'itemprop')) && attr(node, 'content'))
+        set(node, 'content', resolveImage(attr(node, 'content')));
+      if (attr(node, 'style')) set(node, 'style', imageCss(attr(node, 'style'), canonical, site, hasImage));
+      if (tag === 'style') {
+        for (const text of node.childNodes) if (text.nodeName === '#text') text.value = imageCss(text.value, canonical, site, hasImage);
+      }
+      if (tag === 'script' && attr(node, 'type') === 'application/ld+json') {
+        for (const text of node.childNodes) {
+          if (text.nodeName !== '#text') continue;
+          const data = JSON.parse(text.value, (_, value) => {
+            if (typeof value !== 'string' || !(value.startsWith(primary + '/') || value.startsWith('/'))) return value;
+            return imageTarget(new URL(value, canonical), site, hasImage) ?? value;
+          });
+          text.value = JSON.stringify(data).replace(/</g, '\\u003c');
         }
       }
       if (tag === 'form' && attr(node, 'action')) set(node, 'action', new URL(attr(node, 'action'), canonical).href);
@@ -103,26 +118,39 @@ function transform(html, route, routes, assets, site, runtime) {
   visit(doc);
   if (!head) throw new Error('Missing document head: ' + route);
   const elements = parseFragment('<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src \'self\'; form-action https://huarun.win; object-src \'none\'">' +
-    '<base href="' + new URL(canonical).href + '"><script src="' + site + runtime + '"></script>').childNodes;
+    '<base href="' + new URL(route, site).href + '"><script src="' + site + runtime + '"></script>').childNodes;
   head.childNodes = head.childNodes.filter(node => !(node.tagName === 'meta' && attr(node, 'charset')));
   elements.forEach(node => { node.parentNode = head; });
   head.childNodes.unshift(...elements);
   return { html: serialize(doc), compact };
 }
 
-export async function build({ source, output, mirrorSha, rendererSha, site = pagesSite, legacyRuntime = '' }) {
+export async function build({ source, output, mirrorSha, rendererSha, site = pagesSite, legacyRuntime = '',
+  archive = fileURLToPath(new URL('../archive/', import.meta.url)) }) {
   if (!hex.test(mirrorSha) || !hex.test(rendererSha)) throw new Error('Both revision IDs must be full commit SHAs');
   const root = await realpath(source);
   await mkdir(output, { recursive: true });
   const out = await realpath(output);
   if (out === root || out.startsWith(root + path.sep) || (await readdir(out)).length)
     throw new Error('Use an empty output directory outside the mirror');
-  const { pages, assets } = await inventory(root);
+  const { pages, assets, images } = await inventory(root);
+  for (const required of ['/', '/vps', '/jichang', '/feed', '/articles', '/wiki']) {
+    if (!pages.has(required)) throw new Error('Missing catalog: ' + required);
+  }
+  const files = new Map([...images].map(file => [file, { path: path.join(root, file) }]));
+  const originals = (await inventory(archive)).images;
+  const history = await imageHistory(root, mirrorSha);
+  const missing = new Set();
+  function hasImage(file) {
+    if (files.has(file)) return true;
+    if (history.has(file)) files.set(file, { blob: history.get(file) });
+    else if (originals.has(file)) files.set(file, { path: path.join(archive, file) });
+    else { missing.add(file); return false; }
+    return true;
+  }
   const paths = JSON.stringify([...pages.keys()].sort());
   const runtime = '/_pages/reader-v1.js';
-  await bundle({ entryPoints: [fileURLToPath(new URL('./browser.mjs', import.meta.url))],
-    outfile: path.join(out, runtime), bundle: true, format: 'iife', platform: 'browser', target: 'es2020',
-    minify: true, define: { PUBLIC_PAGE_PATHS: paths } });
+  const runtimeUrl = runtime + '?v=' + rendererSha.slice(0, 12) + '-' + mirrorSha.slice(0, 12);
   // Let an already cached document from the initial module-based deployment finish loading.
   if (legacyRuntime) {
     if (!/^[a-f0-9]{12}-[a-f0-9]{12}$/.test(legacyRuntime)) throw new Error('Invalid previous reader version');
@@ -136,7 +164,7 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   let staticDetails = 0, bytes = 0;
   for (const [route, file] of pages) {
     const raw = await readFile(path.join(root, file), 'utf8');
-    const result = transform(raw, route, pages, assets, site, runtime);
+    const result = transform(raw, route, pages, assets, site, runtimeUrl, hasImage);
     const dest = path.join(out, file === 'index.html' ? '' : file.slice(0, -5), 'index.html');
     await mkdir(path.dirname(dest), { recursive: true });
     await writeFile(dest, result.html);
@@ -146,12 +174,19 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   for (const file of assets) {
     const src = path.join(root, file), dest = path.join(out, file);
     await mkdir(path.dirname(dest), { recursive: true });
-    if (file.endsWith('.css')) await writeFile(dest, imageCss(await readFile(src, 'utf8'), primary + '/' + file));
+    if (file.endsWith('.css')) await writeFile(dest, imageCss(await readFile(src, 'utf8'), primary + '/' + file, site, hasImage));
     else await copyFile(src, dest);
     bytes += (await lstat(dest)).size;
   }
+  await bundle({ entryPoints: [fileURLToPath(new URL('./browser.mjs', import.meta.url))],
+    outfile: path.join(out, runtime), bundle: true, format: 'iife', platform: 'browser', target: 'es2020',
+    minify: true, define: { PUBLIC_PAGE_PATHS: paths, PUBLIC_IMAGE_PATHS: JSON.stringify([...files.keys()].sort()) } });
+  const imageReport = await publishImages(root, out, files);
+  bytes += imageReport.imageBytes + (await lstat(path.join(out, imageReport.imageManifest))).size + (await lstat(path.join(out, runtime))).size;
   if (bytes >= 1_000_000_000) throw new Error('Pages output exceeds the published site size limit');
-  const receipt = { source: 'huarunwin/huarunwin-static', mirrorSha, rendererSha, runtime, legacyRuntime, pages: pages.size, assets: assets.size, staticDetails, bytes };
+  const receipt = { source: 'huarunwin/huarunwin-static', mirrorSha, rendererSha, runtime: runtimeUrl, legacyRuntime, pages: pages.size,
+    assets: assets.size + imageReport.images, ...imageReport, restoredImages: files.size - images.size,
+    missingImageReferences: missing.size, staticDetails, bytes };
   await writeFile(path.join(out, 'mirror-version.json'), JSON.stringify(receipt) + '\n');
   await writeFile(path.join(out, '404.html'), '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>页面未收录 · 华润赢</title><main><h1>此页面未收录</h1><p><a href="/">返回首页</a> · <a href="https://huarun.win/">访问主站</a></p></main></html>');
   return receipt;

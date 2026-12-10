@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { access, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build } from '../src/build.mjs';
-import { linkTarget, pagesSite, primary, pageRoute, staticResource } from '../src/routing.mjs';
+import { linkTarget, pagesSite, primary, pageRoute, rewriteSrcset, staticResource } from '../src/routing.mjs';
 
 test('selected pages retain navigation, and purchase and correction keep their main-site targets', () => {
   const routes = new Set(['/', '/apps/' + encodeURIComponent('示例')]);
@@ -15,6 +17,12 @@ test('selected pages retain navigation, and purchase and correction keep their m
   assert.equal(linkTarget('/corrections', primary, pagesSite, routes), primary + '/corrections');
   const external = 'https://www.dmit.io/aff.php?aff=28290&pid=1';
   assert.equal(linkTarget(external, primary, pagesSite, routes), external);
+  const image = '/app-icons/' + encodeURIComponent('示例') + '.webp?v=2#full';
+  assert.equal(linkTarget(primary + image, primary, pagesSite, routes, file => file === 'app-icons/示例.webp'), pagesSite + image);
+  assert.equal(linkTarget(image, primary, pagesSite, routes, () => false), primary + image);
+  const data = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+  assert.equal(rewriteSrcset(data + ' 1x, //huarun.win' + image + ' 2x', url =>
+    linkTarget(url, primary, pagesSite, routes, () => true)), data + ' 1x, ' + pagesSite + image + ' 2x');
   assert.equal(pageRoute('account.html'), null);
   assert.equal(pageRoute('articles/__telegram/private.html'), null);
   assert.equal(pageRoute('jichang/demo/buy.html'), null);
@@ -26,7 +34,11 @@ test('build emits real clean URLs, keeps complete client pages and renders compa
   t.after(() => rm(temp, { recursive: true, force: true }));
   const src = path.join(temp, 'snapshot'), out = path.join(temp, 'out');
   const module = '<script type="module" src="/_next/static/a.js"></script>';
-  const content = '<img src="/app-icons/demo.webp"><a href="/vps">VPS</a><a href="/jichang/demo/buy?source=mobile_bar" rel="noopener noreferrer sponsored">购买</a>';
+  const photo = 'https://huarun.win/app-icons/demo.webp';
+  const content = '<img src="/app-icons/demo.webp"><picture><source srcset="' + photo + ' 1x, /brand/logo.svg 2x"></picture>' +
+    '<a href="' + photo + '?full=1">原图</a><img src="https://example.org/external.jpg">' +
+    '<div style="background:url(/brand/logo.svg)"></div><a href="/vps">VPS</a>' +
+    '<a href="/jichang/demo/buy?source=mobile_bar" rel="noopener noreferrer sponsored">购买</a>';
   async function put(file, value) {
     const dest = path.join(src, file);
     await mkdir(path.dirname(dest), { recursive: true });
@@ -34,28 +46,79 @@ test('build emits real clean URLs, keeps complete client pages and renders compa
   }
   for (const file of ['index', 'vps', 'jichang', 'feed', 'articles', 'wiki', 'apps/demo', 'vps/dmit/demo', 'account', 'articles/__telegram/private']) {
     const bootstrap = file === 'apps/demo' ? '<script>self.__VINEXT_RSC_CHUNKS__.push("public")</script>' : '';
-    await put(file + '.html', '<!doctype html><html><head>' + module + bootstrap + '</head><body>' + content + '</body></html>');
+    await put(file + '.html', '<!doctype html><html><head><link rel="canonical" href="/"><link rel="icon" href="/brand/logo.svg">' +
+      '<meta property="og:image" content="' + photo + '"><meta name="twitter:image" content="' + photo + '">' +
+      '<script type="application/ld+json">{"image":"' + photo + '","url":"https://huarun.win/"}</script>' +
+      module + bootstrap + '</head><body>' + content + '</body></html>');
   }
   await put('_next/static/a.js', 'export {};');
   await put('_next/static/a.css', '.brand{background:url(/brand/logo.svg)}');
   await put('_next/static/chunks/master-console.hash.css', 'body{}');
   await put('app-icons/demo.webp', 'image');
+  await put('brand/logo.svg', '<svg/>');
+  await put('articles/__telegram/private.png', 'excluded');
   const versions = { mirrorSha: 'a'.repeat(40), rendererSha: 'b'.repeat(40) };
   const receipt = await build({ source: src, output: out, ...versions });
   assert.equal(receipt.pages, 8);
+  assert.equal(receipt.images, 2);
+  assert.equal(receipt.missingImageReferences, 0);
+  assert.deepEqual(await readFile(path.join(out, 'app-icons/demo.webp')), Buffer.from('image'));
+  const hash = createHash('sha256').update('image').digest('hex');
+  assert.ok((await readFile(path.join(out, receipt.imageManifest), 'utf8')).includes(hash + '  app-icons/demo.webp\n'));
   assert.deepEqual(JSON.parse(await readFile(path.join(out, 'mirror-version.json'))), receipt);
   const detail = await readFile(path.join(out, 'vps/dmit/demo/index.html'), 'utf8');
   assert.doesNotMatch(detail, /src="[^"]*\/a\.js"/);
-  assert.match(detail, /https:\/\/huarun\.win\/app-icons\/demo\.webp/);
+  assert.doesNotMatch(detail, /https:\/\/huarun\.win\/(?:app-icons|brand)\//);
+  assert.ok(detail.includes('src="' + pagesSite + '/app-icons/demo.webp"'));
+  assert.ok(detail.includes('srcset="' + pagesSite + '/app-icons/demo.webp 1x, ' + pagesSite + '/brand/logo.svg 2x"'));
+  assert.ok(detail.includes('href="' + pagesSite + '/app-icons/demo.webp?full=1"'));
+  assert.ok(detail.includes('rel="canonical" href="' + primary + '/"'));
+  assert.ok(detail.includes('"image":"' + pagesSite + '/app-icons/demo.webp"'));
+  assert.ok(detail.includes('src="https://example.org/external.jpg"'));
   assert.match(detail, /href="https:\/\/huarunwin\.github\.io\/vps\/"/);
   assert.match(detail, /href="https:\/\/huarun\.win\/jichang\/demo\/buy\?source=mobile_bar" rel="noopener noreferrer sponsored"/);
   const app = await readFile(path.join(out, 'apps/demo/index.html'), 'utf8');
-  const adapter = '<script src="' + pagesSite + '/_pages/reader-v1.js"></script>';
+  const adapter = '<script src="' + pagesSite + receipt.runtime + '"></script>';
   assert.ok(app.includes(adapter) && app.indexOf(adapter) < app.indexOf('<script type="module"'));
   assert.match(app, /src="https:\/\/huarunwin\.github\.io\/_next\/static\/a\.js"/);
-  assert.match(await readFile(path.join(out, '_next/static/a.css'), 'utf8'), /https:\/\/huarun\.win\/brand\/logo\.svg/);
-  for (const file of ['account/index.html', 'articles/__telegram/private/index.html', '_next/static/chunks/master-console.hash.css', 'app-icons/demo.webp'])
+  assert.ok((await readFile(path.join(out, '_next/static/a.css'), 'utf8')).includes(pagesSite + '/brand/logo.svg'));
+  for (const file of ['account/index.html', 'articles/__telegram/private/index.html', 'articles/__telegram/private.png', '_next/static/chunks/master-console.hash.css'])
     await assert.rejects(access(path.join(out, file)));
   await unlink(path.join(src, '_next/static/a.js'));
   await assert.rejects(build({ source: src, output: path.join(temp, 'incomplete'), ...versions }), /Missing public asset/);
+});
+
+test('only linked historical images are restored, with the exact bytes from the pinned revision or archive', async t => {
+  const temp = await mkdtemp(path.join(tmpdir(), 'reading-site-history-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const source = path.join(temp, 'mirror'), output = path.join(temp, 'out'), archive = path.join(temp, 'archive');
+  const screenshots = path.join(source, 'app-screenshots');
+  await mkdir(screenshots, { recursive: true });
+  await mkdir(path.join(archive, 'app-screenshots'), { recursive: true });
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+    '-c', 'commit.gpgsign=false', ...args], { cwd: source, encoding: 'utf8' }).trim();
+  git('init', '-q', '-b', 'main');
+  await writeFile(path.join(screenshots, '旧版.webp'), 'historic');
+  await writeFile(path.join(screenshots, 'unused.webp'), 'unused');
+  git('add', '.');
+  git('commit', '-qm', 'Original screenshot release');
+  git('rm', '-qr', 'app-screenshots');
+  await writeFile(path.join(archive, 'app-screenshots/earlier.webp'), 'older original');
+  for (const name of ['index', 'vps', 'jichang', 'feed', 'articles', 'wiki']) {
+    await writeFile(path.join(source, name + '.html'), '<a href="/app-screenshots/旧版.webp?v=1">原图</a>' +
+      '<img src="/app-screenshots/earlier.webp"><a href="/app-screenshots/unavailable.webp">引用</a>');
+  }
+  git('add', '.');
+  git('commit', '-qm', 'Public pages with versioned image links');
+  const mirrorSha = git('rev-parse', 'HEAD');
+  const receipt = await build({ source, output, archive, mirrorSha, rendererSha: 'a'.repeat(40) });
+  assert.equal(receipt.images, 2);
+  assert.equal(receipt.restoredImages, 2);
+  assert.equal(receipt.missingImageReferences, 1);
+  assert.equal(await readFile(path.join(output, 'app-screenshots/旧版.webp'), 'utf8'), 'historic');
+  assert.equal(await readFile(path.join(output, 'app-screenshots/earlier.webp'), 'utf8'), 'older original');
+  const html = await readFile(path.join(output, 'wiki/index.html'), 'utf8');
+  assert.ok(html.includes(pagesSite + '/app-screenshots/' + encodeURIComponent('旧版') + '.webp?v=1'));
+  assert.ok(html.includes(primary + '/app-screenshots/unavailable.webp'));
+  await assert.rejects(access(path.join(output, 'app-screenshots/unused.webp')));
 });

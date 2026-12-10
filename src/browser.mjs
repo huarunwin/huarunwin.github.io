@@ -1,13 +1,15 @@
-import { linkTarget, primary, staticResource } from './routing.mjs';
+import { imageTarget, linkTarget, primary, rewriteSrcset, staticResource } from './routing.mjs';
 
 // Injected into the parser-blocking bundle by the site builder.
 const routes = new Set(PUBLIC_PAGE_PATHS);
+const images = new Set(PUBLIC_IMAGE_PATHS);
+const hasImage = path => images.has(path);
 const canonical = document.querySelector('base').href;
 const site = location.origin;
 
 function fixLink(anchor) {
   const href = anchor.getAttribute('href');
-  const target = linkTarget(href, canonical, site, routes);
+  const target = linkTarget(href, canonical, site, routes, hasImage);
   if (target && target !== href) anchor.setAttribute('href', target);
 }
 
@@ -55,25 +57,36 @@ window.addEventListener('click', event => {
   if (url.origin === primary || url.origin === site) event.stopPropagation();
 }, true);
 
-// The base URL sends images and main-site forms to their original host.
-// Catalog JSON, browser resources and local history belong to Pages.
 function localResource(value) {
   const url = new URL(value, document.baseURI);
-  return url.origin === primary && staticResource(url.pathname)
-    ? site + url.pathname + url.search + url.hash : null;
+  if (url.origin === primary && staticResource(url.pathname)) return site + url.pathname + url.search + url.hash;
+  return imageTarget(url, site, hasImage);
 }
 
-// Vite adds stylesheet and module preload links before importing lazy components.
-// Resolve those synchronously, before the browser starts a cross-origin request.
-const linkHref = Object.getOwnPropertyDescriptor(HTMLLinkElement.prototype, 'href');
-Object.defineProperty(HTMLLinkElement.prototype, 'href', {
-  ...linkHref,
-  set(value) { linkHref.set.call(this, localResource(value) ?? value); },
-});
-const setLinkAttribute = HTMLLinkElement.prototype.setAttribute;
-HTMLLinkElement.prototype.setAttribute = function (name, value) {
-  setLinkAttribute.call(this, name, name.toLowerCase() === 'href' ? localResource(value) ?? value : value);
-};
+// Preloads, filtered cards and screenshot lightboxes can assign absolute URLs.
+// Resolve both DOM setters before the browser issues a request.
+const resourceUrl = value => localResource(value) ?? value;
+const srcset = value => rewriteSrcset(String(value), resourceUrl);
+for (const [type, properties] of [
+  [HTMLLinkElement, { href: resourceUrl, imageSrcset: srcset }],
+  [HTMLImageElement, { src: resourceUrl, srcset }],
+  [HTMLSourceElement, { src: resourceUrl, srcset }],
+  [HTMLVideoElement, { poster: resourceUrl }],
+]) {
+  const attributes = new Map();
+  for (const [name, resolve] of Object.entries(properties)) {
+    attributes.set(name.toLowerCase(), resolve);
+    const descriptor = Object.getOwnPropertyDescriptor(type.prototype, name);
+    if (descriptor?.set) Object.defineProperty(type.prototype, name, {
+      ...descriptor, set(value) { descriptor.set.call(this, resolve(value)); },
+    });
+  }
+  const setAttribute = type.prototype.setAttribute;
+  type.prototype.setAttribute = function (name, value) {
+    const resolve = attributes.get(name.toLowerCase());
+    setAttribute.call(this, name, resolve ? resolve(value) : value);
+  };
+}
 
 const originalFetch = window.fetch.bind(window);
 const analyticsPath = '/api/analytics/events';

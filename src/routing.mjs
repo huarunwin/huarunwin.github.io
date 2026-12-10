@@ -1,5 +1,6 @@
 export const primary = 'https://huarun.win';
 export const pagesSite = 'https://huarunwin.github.io';
+export const imageExtension = /\.(?:png|jpe?g|webp|avif|gif|svg|ico)$/i;
 
 // Keep this list explicit. Login, account, download and correction flows belong to the main site.
 const sections = new Set([
@@ -25,12 +26,29 @@ export function staticResource(path) {
     /\.(?:m?js|css|json|woff2?|ttf|otf|eot|wasm)$/i.test(path);
 }
 
+// Use only paths for which this release has exact image bytes.
+export function imageTarget(url, site, hasImage) {
+  if ((url.origin !== primary && url.origin !== site) || !imageExtension.test(url.pathname)) return null;
+  let file;
+  try { file = decodeURIComponent(url.pathname.slice(1)); } catch { return null; }
+  if (!hasImage?.(file)) return primary + url.pathname + url.search + url.hash;
+  return site + url.pathname + url.search + url.hash;
+}
+
+// A candidate URL can contain commas, including the comma inside a data URL.
+export function rewriteSrcset(value, resolve) {
+  return value.replace(/(^|,)(\s*)([^\s,]+(?:,[^\s,]+)*)/g,
+    (_, separator, space, url) => separator + space + resolve(url));
+}
+
 // Route keys use the URL encoding returned by URL.pathname, including for CJK paths.
-export function linkTarget(value, canonical, site, routes) {
+export function linkTarget(value, canonical, site, routes, hasImage) {
   if (!value || /^(?:mailto:|tel:|data:)/i.test(value)) return value;
   let url;
   try { url = new URL(value, canonical); } catch { return value; }
   if (url.origin !== primary && url.origin !== site) return value;
+  const image = imageTarget(url, site, hasImage);
+  if (image) return image;
   const key = url.pathname.replace(/\/$/, '') || '/';
   if (routes.has(key)) return site + (key === '/' ? '/' : key + '/') + url.search + url.hash;
   return primary + url.pathname + url.search + url.hash;
