@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { access, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build } from '../src/build.mjs';
@@ -40,7 +40,8 @@ test('build emits real clean URLs, keeps complete client pages and renders compa
   await put('_next/static/a.css', '.brand{background:url(/brand/logo.svg)}');
   await put('_next/static/chunks/master-console.hash.css', 'body{}');
   await put('app-icons/demo.webp', 'image');
-  const receipt = await build({ source: src, output: out, mirrorSha: 'a'.repeat(40), rendererSha: 'b'.repeat(40) });
+  const versions = { mirrorSha: 'a'.repeat(40), rendererSha: 'b'.repeat(40) };
+  const receipt = await build({ source: src, output: out, ...versions });
   assert.equal(receipt.pages, 8);
   assert.deepEqual(JSON.parse(await readFile(path.join(out, 'mirror-version.json'))), receipt);
   const detail = await readFile(path.join(out, 'vps/dmit/demo/index.html'), 'utf8');
@@ -48,8 +49,13 @@ test('build emits real clean URLs, keeps complete client pages and renders compa
   assert.match(detail, /https:\/\/huarun\.win\/app-icons\/demo\.webp/);
   assert.match(detail, /href="https:\/\/huarunwin\.github\.io\/vps\/"/);
   assert.match(detail, /href="https:\/\/huarun\.win\/jichang\/demo\/buy\?source=mobile_bar" rel="noopener noreferrer sponsored"/);
-  assert.match(await readFile(path.join(out, 'apps/demo/index.html'), 'utf8'), /src="https:\/\/huarunwin\.github\.io\/_next\/static\/a\.js"/);
+  const app = await readFile(path.join(out, 'apps/demo/index.html'), 'utf8');
+  const adapter = '<script src="' + pagesSite + '/_pages/reader-v1.js"></script>';
+  assert.ok(app.includes(adapter) && app.indexOf(adapter) < app.indexOf('<script type="module"'));
+  assert.match(app, /src="https:\/\/huarunwin\.github\.io\/_next\/static\/a\.js"/);
   assert.match(await readFile(path.join(out, '_next/static/a.css'), 'utf8'), /https:\/\/huarun\.win\/brand\/logo\.svg/);
   for (const file of ['account/index.html', 'articles/__telegram/private/index.html', '_next/static/chunks/master-console.hash.css', 'app-icons/demo.webp'])
     await assert.rejects(access(path.join(out, file)));
+  await unlink(path.join(src, '_next/static/a.js'));
+  await assert.rejects(build({ source: src, output: path.join(temp, 'incomplete'), ...versions }), /Missing public asset/);
 });

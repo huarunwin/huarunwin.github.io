@@ -49,6 +49,7 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         env:
           MIRROR_SHA: ${{ steps.check.outputs.mirror_sha }}
+          PREVIOUS_READER: ${{ steps.check.outputs.previous_reader }}
         run: |
           test "$(git -C snapshot rev-parse HEAD)" = "$MIRROR_SHA"
           npm ci --ignore-scripts --no-audit --no-fund

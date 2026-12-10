@@ -3,10 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node src/build.mjs",
     "test": "node --test test/*.test.mjs"
   },
-  "dependencies": { "parse5": "7.3.0" }
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "parse5": "7.3.0"
+  }
 }

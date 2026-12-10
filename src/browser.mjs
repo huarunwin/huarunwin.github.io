@@ -1,7 +1,7 @@
 import { linkTarget, primary, staticResource } from './routing.mjs';
-import { paths } from './routes.mjs';
 
-const routes = new Set(paths);
+// Injected into the parser-blocking bundle by the site builder.
+const routes = new Set(PUBLIC_PAGE_PATHS);
 const canonical = document.querySelector('base').href;
 const site = location.origin;
 
@@ -96,6 +96,9 @@ if (navigator.sendBeacon) {
 }
 for (const method of ['pushState', 'replaceState']) {
   const write = history[method].bind(history);
-  history[method] = (state, title, value) =>
-    write(state, title, value == null ? value : new URL(value, location.href).href);
+  history[method] = (state, title, value) => {
+    if (value == null) return write(state, title, value);
+    const url = new URL(value, location.href);
+    return write(state, title, url.origin === primary ? site + url.pathname + url.search + url.hash : url.href);
+  };
 }

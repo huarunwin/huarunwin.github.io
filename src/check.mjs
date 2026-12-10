@@ -20,5 +20,11 @@ const res = await fetch(marker, { redirect: 'error', cache: 'no-store', signal: 
 if (!res.ok && res.status !== 404) throw new Error('Published version lookup returned HTTP ' + res.status);
 const live = res.ok ? await res.json() : null;
 const changed = live?.source !== source || live.mirrorSha !== mirrorSha || live.rendererSha !== rendererSha;
-await appendFile(process.env.GITHUB_OUTPUT, 'mirror_sha=' + mirrorSha + '\nchanged=' + changed + '\n');
+let previous = '';
+if (live?.source === source) {
+  if (/^[a-f0-9]{12}-[a-f0-9]{12}$/.test(live.legacyRuntime)) previous = live.legacyRuntime;
+  else if (!live.runtime && [live.rendererSha, live.mirrorSha].every(v => /^[a-f0-9]{40}$/.test(v)))
+    previous = live.rendererSha.slice(0, 12) + '-' + live.mirrorSha.slice(0, 12);
+}
+await appendFile(process.env.GITHUB_OUTPUT, 'mirror_sha=' + mirrorSha + '\nchanged=' + changed + '\nprevious_reader=' + previous + '\n');
 console.log(mirrorSha, changed ? 'needs publication' : 'already published');
