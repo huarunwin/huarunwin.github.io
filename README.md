@@ -2,7 +2,9 @@
 
 [打开阅读站](https://huarunwin.github.io/) · [华润赢主站](https://huarun.win/) · [查看同步记录](https://github.com/huarunwin/huarunwin.github.io/actions/workflows/pages.yml)
 
-本仓库维护 GitHub Pages 的发布配置。网站内容来自 [huarunwin-static](https://github.com/huarunwin/huarunwin-static) 已公开的 `main` 快照。首页、应用、机场、VPS、文章、动态和百科可以在 Pages 上浏览。页面中的图标、截图、头像、文章配图和社交分享图也由 Pages 提供。购买、纠错和账户功能使用主站。作品和第三方素材沿用原有权利声明。
+本仓库维护 GitHub Pages 的发布配置。网站内容来自 [huarunwin-static](https://github.com/huarunwin/huarunwin-static) 已公开的 `main` 快照。首页、应用、机场、VPS、文章、动态和百科可以在 Pages 上浏览。页面中的图标、截图、头像、文章配图和社交分享图也由 Pages 提供。纠错和账户功能使用主站。作品和第三方素材沿用原有权利声明。
+
+机场购买按钮直接打开该机场的推广地址，缺少有效推广地址时使用已登记官网。发布器从同一快照的 `airport-purchases.json` 读取主站已核验的最终目标，写入列表、详情页及手机底栏的原生链接。浏览器筛选后的卡片也使用同一份映射。主站的购买点击统计只覆盖经过主站购买入口的访问。
 
 GitHub 托管运行器每 15 分钟检查一次镜像，实际运行时间由 GitHub 调度。工作流按固定的镜像提交生成站点，并与[线上版本记录](https://huarunwin.github.io/mirror-version.json)比较。镜像和本站发布代码的提交都相同时跳过构建。需要立即检查或在失败后重试时，在 Actions 中选择 **Publish the reading site → Run workflow**。已上线版本在下一次成功部署时更新。
 

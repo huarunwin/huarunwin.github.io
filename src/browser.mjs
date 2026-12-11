@@ -1,4 +1,4 @@
-import { imageTarget, linkTarget, primary, rewriteSrcset, staticResource } from './routing.mjs';
+import { imageTarget, linkTarget, pagesSite, primary, rewriteSrcset, staticResource } from './routing.mjs';
 
 // Injected into the parser-blocking bundle by the site builder.
 const routes = new Set(PUBLIC_PAGE_PATHS);
@@ -6,11 +6,14 @@ const images = new Set(PUBLIC_IMAGE_PATHS);
 const hasImage = path => images.has(path);
 const canonical = document.querySelector('base').href;
 const site = location.origin;
+const airportPurchases = PUBLIC_AIRPORT_PURCHASES;
+if (site === pagesSite && airportPurchases) window.huarunwinAirportPurchases = Object.freeze(airportPurchases);
 
 function fixLink(anchor) {
   const href = anchor.getAttribute('href');
-  const target = linkTarget(href, canonical, site, routes, hasImage);
-  if (target && target !== href) anchor.setAttribute('href', target);
+  const target = linkTarget(href, canonical, site, routes, hasImage, airportPurchases);
+  if (target === null) anchor.removeAttribute('href');
+  else if (target && target !== href) anchor.setAttribute('href', target);
 }
 
 // Hydrated catalog filters insert new cards. Keep their links usable with a
@@ -52,6 +55,11 @@ window.addEventListener('click', event => {
   const anchor = element?.closest('a[href]');
   if (!anchor) return;
   fixLink(anchor);
+  if (!anchor.hasAttribute('href')) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
   const url = new URL(anchor.href);
   if (url.hash && url.origin === site && url.pathname === location.pathname) return;
   if (url.origin === primary || url.origin === site) event.stopPropagation();

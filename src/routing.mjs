@@ -42,7 +42,7 @@ export function rewriteSrcset(value, resolve) {
 }
 
 // Route keys use the URL encoding returned by URL.pathname, including for CJK paths.
-export function linkTarget(value, canonical, site, routes, hasImage) {
+export function linkTarget(value, canonical, site, routes, hasImage, airportPurchases) {
   if (!value || /^(?:mailto:|tel:|data:)/i.test(value)) return value;
   let url;
   try { url = new URL(value, canonical); } catch { return value; }
@@ -50,6 +50,8 @@ export function linkTarget(value, canonical, site, routes, hasImage) {
   const image = imageTarget(url, site, hasImage);
   if (image) return image;
   const key = url.pathname.replace(/\/$/, '') || '/';
+  if (site === pagesSite && airportPurchases && /^\/jichang\/[^/]+\/buy$/.test(key))
+    return Object.hasOwn(airportPurchases, key) ? airportPurchases[key] : null;
   if (routes.has(key)) return site + (key === '/' ? '/' : key + '/') + url.search + url.hash;
   return primary + url.pathname + url.search + url.hash;
 }

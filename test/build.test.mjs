@@ -8,12 +8,21 @@ import path from 'node:path';
 import { build } from '../src/build.mjs';
 import { linkTarget, pagesSite, primary, pageRoute, rewriteSrcset, staticResource } from '../src/routing.mjs';
 
-test('selected pages retain navigation, and purchase and correction keep their main-site targets', () => {
+test('Pages buys use the exact published destination and legacy snapshots keep their original links', () => {
   const routes = new Set(['/', '/apps/' + encodeURIComponent('示例')]);
   assert.equal(linkTarget('/apps/示例?x=1#linux', primary, pagesSite, routes),
     pagesSite + '/apps/' + encodeURIComponent('示例') + '/?x=1#linux');
   const buy = '/jichang/demo/buy?source=detail_primary';
   assert.equal(linkTarget(buy, primary, pagesSite, routes), primary + buy);
+  const path = '/jichang/' + encodeURIComponent('中文 Cloud?') + '/buy';
+  const destination = 'https://airport.example/register?aff=site&plan=year#invite';
+  const targets = { [path]: destination };
+  const url = primary + path + '/?source=mobile_bar&next=https://other.example/#caller';
+  assert.equal(linkTarget(url, primary, pagesSite, routes, undefined, targets), destination);
+  assert.equal(linkTarget(url, primary, primary, routes, undefined, targets), url);
+  assert.equal(linkTarget(buy, primary, pagesSite, routes, undefined, targets), null);
+  const unrelated = 'https://example.org' + path;
+  assert.equal(linkTarget(unrelated, primary, pagesSite, routes, undefined, targets), unrelated);
   assert.equal(linkTarget('/corrections', primary, pagesSite, routes), primary + '/corrections');
   const external = 'https://www.dmit.io/aff.php?aff=28290&pid=1';
   assert.equal(linkTarget(external, primary, pagesSite, routes), external);
@@ -38,7 +47,8 @@ test('build emits real clean URLs, keeps complete client pages and renders compa
   const content = '<img src="/app-icons/demo.webp"><picture><source srcset="' + photo + ' 1x, /brand/logo.svg 2x"></picture>' +
     '<a href="' + photo + '?full=1">原图</a><img src="https://example.org/external.jpg">' +
     '<div style="background:url(/brand/logo.svg)"></div><a href="/vps">VPS</a>' +
-    '<a href="/jichang/demo/buy?source=mobile_bar" rel="noopener noreferrer sponsored">购买</a>';
+    '<a href="/jichang/demo/buy?source=mobile_bar" rel="noopener noreferrer sponsored">购买</a>' +
+    '<a href="/jichang/unlisted/buy?next=https://other.example/">旧链接</a>';
   async function put(file, value) {
     const dest = path.join(src, file);
     await mkdir(path.dirname(dest), { recursive: true });
@@ -56,10 +66,13 @@ test('build emits real clean URLs, keeps complete client pages and renders compa
   await put('_next/static/chunks/master-console.hash.css', 'body{}');
   await put('app-icons/demo.webp', 'image');
   await put('brand/logo.svg', '<svg/>');
+  const destination = 'https://airport.example/register?aff=owner&plan=original#invite';
+  await put('airport-purchases.json', JSON.stringify({ '/jichang/demo/buy': destination }));
   await put('articles/__telegram/private.png', 'excluded');
   const versions = { mirrorSha: 'a'.repeat(40), rendererSha: 'b'.repeat(40) };
   const receipt = await build({ source: src, output: out, ...versions });
   assert.equal(receipt.pages, 8);
+  assert.equal(receipt.airportPurchaseTargets, 1);
   assert.equal(receipt.images, 2);
   assert.equal(receipt.missingImageReferences, 0);
   assert.deepEqual(await readFile(path.join(out, 'app-icons/demo.webp')), Buffer.from('image'));
@@ -76,7 +89,8 @@ test('build emits real clean URLs, keeps complete client pages and renders compa
   assert.ok(detail.includes('"image":"' + pagesSite + '/app-icons/demo.webp"'));
   assert.ok(detail.includes('src="https://example.org/external.jpg"'));
   assert.match(detail, /href="https:\/\/huarunwin\.github\.io\/vps\/"/);
-  assert.match(detail, /href="https:\/\/huarun\.win\/jichang\/demo\/buy\?source=mobile_bar" rel="noopener noreferrer sponsored"/);
+  assert.ok(detail.includes('href="' + destination.replace('&', '&amp;') + '" rel="noopener noreferrer sponsored"'));
+  assert.ok(detail.includes('<a>旧链接</a>'));
   const app = await readFile(path.join(out, 'apps/demo/index.html'), 'utf8');
   const adapter = '<script src="' + pagesSite + receipt.runtime + '"></script>';
   assert.ok(app.includes(adapter) && app.indexOf(adapter) < app.indexOf('<script type="module"'));
@@ -86,6 +100,8 @@ test('build emits real clean URLs, keeps complete client pages and renders compa
     await assert.rejects(access(path.join(out, file)));
   await unlink(path.join(src, '_next/static/a.js'));
   await assert.rejects(build({ source: src, output: path.join(temp, 'incomplete'), ...versions }), /Missing public asset/);
+  await put('airport-purchases.json', JSON.stringify({ '/jichang/demo/buy': 'https://user:password@airport.example/' }));
+  await assert.rejects(build({ source: src, output: path.join(temp, 'invalid-target'), ...versions }), /Invalid published airport purchase link/);
 });
 
 test('only linked historical images are restored, with the exact bytes from the pinned revision or archive', async t => {

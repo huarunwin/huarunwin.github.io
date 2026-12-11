@@ -54,7 +54,24 @@ function imageCss(css, base, site, hasImage) {
   });
 }
 
-function transform(html, route, routes, assets, site, runtime, hasImage) {
+async function readAirportPurchases(root) {
+  let raw;
+  try { raw = await readFile(path.join(root, 'airport-purchases.json'), 'utf8'); }
+  catch (error) {
+    if (error.code === 'ENOENT') return null; // Snapshots from before direct purchase links.
+    throw error;
+  }
+  const targets = JSON.parse(raw);
+  if (!targets || typeof targets !== 'object' || Array.isArray(targets)) throw new Error('Invalid airport purchase map');
+  for (const [key, value] of Object.entries(targets)) {
+    const url = typeof value === 'string' && URL.canParse(value) ? new URL(value) : null;
+    if (!/^\/jichang\/[^/?#]+\/buy$/.test(key) || !url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password)
+      throw new Error('Invalid published airport purchase link');
+  }
+  return targets;
+}
+
+function transform(html, route, routes, assets, site, runtime, hasImage, airportPurchases) {
   const canonical = primary + route;
   const resolveImage = value => imageUrl(value, canonical, site, hasImage);
   const compact = !html.includes('.rsc.push(') && !html.includes('__VINEXT_RSC_CHUNKS__.push(')
@@ -72,7 +89,9 @@ function transform(html, route, routes, assets, site, runtime, hasImage) {
       if (compact && ((tag === 'script' && attr(node, 'type') === 'module' && attr(node, 'src')?.startsWith('/_next/static/')) ||
         (rel.includes('modulepreload') && attr(node, 'href')?.startsWith('/_next/static/')))) return false;
       if ((tag === 'a' || tag === 'area') && attr(node, 'href')) {
-        set(node, 'href', linkTarget(attr(node, 'href'), canonical, site, routes, hasImage));
+        const target = linkTarget(attr(node, 'href'), canonical, site, routes, hasImage, airportPurchases);
+        if (target === null) node.attrs = node.attrs.filter(a => a.name !== 'href');
+        else set(node, 'href', target);
       } else if (tag === 'script' || tag === 'link') {
         const key = tag === 'script' ? 'src' : 'href';
         const raw = attr(node, key);
@@ -134,6 +153,7 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   if (out === root || out.startsWith(root + path.sep) || (await readdir(out)).length)
     throw new Error('Use an empty output directory outside the mirror');
   const { pages, assets, images } = await inventory(root);
+  const airportPurchases = await readAirportPurchases(root);
   for (const required of ['/', '/vps', '/jichang', '/feed', '/articles', '/wiki']) {
     if (!pages.has(required)) throw new Error('Missing catalog: ' + required);
   }
@@ -164,7 +184,7 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   let staticDetails = 0, bytes = 0;
   for (const [route, file] of pages) {
     const raw = await readFile(path.join(root, file), 'utf8');
-    const result = transform(raw, route, pages, assets, site, runtimeUrl, hasImage);
+    const result = transform(raw, route, pages, assets, site, runtimeUrl, hasImage, airportPurchases);
     const dest = path.join(out, file === 'index.html' ? '' : file.slice(0, -5), 'index.html');
     await mkdir(path.dirname(dest), { recursive: true });
     await writeFile(dest, result.html);
@@ -180,13 +200,14 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   }
   await bundle({ entryPoints: [fileURLToPath(new URL('./browser.mjs', import.meta.url))],
     outfile: path.join(out, runtime), bundle: true, format: 'iife', platform: 'browser', target: 'es2020',
-    minify: true, define: { PUBLIC_PAGE_PATHS: paths, PUBLIC_IMAGE_PATHS: JSON.stringify([...files.keys()].sort()) } });
+    minify: true, define: { PUBLIC_PAGE_PATHS: paths, PUBLIC_IMAGE_PATHS: JSON.stringify([...files.keys()].sort()),
+      PUBLIC_AIRPORT_PURCHASES: JSON.stringify(airportPurchases) } });
   const imageReport = await publishImages(root, out, files);
   bytes += imageReport.imageBytes + (await lstat(path.join(out, imageReport.imageManifest))).size + (await lstat(path.join(out, runtime))).size;
   if (bytes >= 1_000_000_000) throw new Error('Pages output exceeds the published site size limit');
   const receipt = { source: 'huarunwin/huarunwin-static', mirrorSha, rendererSha, runtime: runtimeUrl, legacyRuntime, pages: pages.size,
     assets: assets.size + imageReport.images, ...imageReport, restoredImages: files.size - images.size,
-    missingImageReferences: missing.size, staticDetails, bytes };
+    missingImageReferences: missing.size, airportPurchaseTargets: Object.keys(airportPurchases ?? {}).length, staticDetails, bytes };
   await writeFile(path.join(out, 'mirror-version.json'), JSON.stringify(receipt) + '\n');
   await writeFile(path.join(out, '404.html'), '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>页面未收录 · 华润赢</title><main><h1>此页面未收录</h1><p><a href="/">返回首页</a> · <a href="https://huarun.win/">访问主站</a></p></main></html>');
   return receipt;
