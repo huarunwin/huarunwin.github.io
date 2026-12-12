@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      mirror_sha:
+        description: Confirmed mirror SHA (a newer main takes precedence)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -19,6 +24,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       changed: ${{ steps.check.outputs.changed }}
+      mirror_sha: ${{ steps.check.outputs.mirror_sha }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -32,6 +38,7 @@ jobs:
         run: node src/check.mjs
         env:
           GH_TOKEN: ${{ github.token }}
+          REQUESTED_MIRROR: ${{ inputs.mirror_sha }}
       - name: Read the exact public snapshot
         if: steps.check.outputs.changed == 'true'
         uses: actions/checkout@v6
@@ -74,3 +81,55 @@ jobs:
       - name: Publish to GitHub Pages
         id: release
         uses: actions/deploy-pages@v5
+
+  verify-live:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the deployed mirror, renderer and public asset counts
+        env:
+          MIRROR_SHA: ${{ needs.build.outputs.mirror_sha }}
+        run: node src/live.mjs
+
+  client-compatibility:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: huarunwin/huarunwin-static
+          ref: ${{ needs.build.outputs.mirror_sha }}
+          path: snapshot
+          persist-credentials: false
+          sparse-checkout: |
+            apps
+            servers
+            subscription-tools
+            rules
+      - uses: actions/checkout@v6
+        with:
+          repository: huarunwin/huarunwin
+          ref: c4db7e2e5329765027a348407be4a80e6ecb4fef # v0.9.1
+          path: client
+          persist-credentials: false
+          sparse-checkout: |
+            lib/data
+            tool
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
+        with:
+          sdk: '3.13.5'
+      - name: Check the exact snapshot with the released HTML parser
+        run: |
+          mkdir -p verifier/lib/data verifier/tool
+          cp client/lib/data/{catalog_filters,html_parser,models}.dart verifier/lib/data/
+          cp client/tool/verify_catalog.dart verifier/tool/
+          cd verifier
+          printf '%s\n' 'name: huarunwin' 'environment: {sdk: ^3.13.0}' 'dependencies: {html: 0.15.7}' > pubspec.yaml
+          dart pub get
+          dart tool/verify_catalog.dart ../snapshot

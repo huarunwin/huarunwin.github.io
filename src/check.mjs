@@ -1,7 +1,7 @@
 import { appendFile } from 'node:fs/promises';
 import { pagesSite } from './routing.mjs';
 
-const source = 'huarunwin/huarunwin-static';
+import { published, source } from './live.mjs';
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'huarunwin-pages' };
 if (process.env.GH_TOKEN) headers.Authorization = 'Bearer ' + process.env.GH_TOKEN;
 const ref = await fetch('https://api.github.com/repos/' + source + '/git/ref/heads/main', {
@@ -19,7 +19,11 @@ marker.searchParams.set('check', process.env.GITHUB_RUN_ID + '-' + process.env.G
 const res = await fetch(marker, { redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(20000) });
 if (!res.ok && res.status !== 404) throw new Error('Published version lookup returned HTTP ' + res.status);
 const live = res.ok ? await res.json() : null;
-const changed = live?.source !== source || live.mirrorSha !== mirrorSha || live.rendererSha !== rendererSha;
+const requested = process.env.REQUESTED_MIRROR;
+if (requested && !/^[a-f0-9]{40}$/.test(requested)) throw new Error('Invalid requested revision');
+// A queued trigger must never roll the reader back to an earlier snapshot.
+if (requested && requested !== mirrorSha) console.log('Coalesced mirror updates, using current main');
+const changed = !published(live, mirrorSha, rendererSha);
 let previous = '';
 if (live?.source === source) {
   if (/^[a-f0-9]{12}-[a-f0-9]{12}$/.test(live.legacyRuntime)) previous = live.legacyRuntime;
