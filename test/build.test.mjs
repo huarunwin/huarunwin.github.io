@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { access, mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { build } from '../src/build.mjs';
 import { linkTarget, pagesSite, primary, pageRoute, rewriteSrcset, staticResource } from '../src/routing.mjs';
 
@@ -185,4 +186,30 @@ test('only linked historical images are restored, with the exact bytes from the 
   assert.ok(html.includes(pagesSite + '/app-screenshots/' + encodeURIComponent('旧版') + '.webp?v=1'));
   assert.ok(html.includes(primary + '/app-screenshots/unavailable.webp'));
   await assert.rejects(access(path.join(output, 'app-screenshots/unused.webp')));
+
+  // Match Actions' partial clone. A missing historical image still blocks
+  // publication if both the batch and the individual read fail.
+  git('config', 'uploadpack.allowFilter', 'true');
+  git('config', 'uploadpack.allowAnySHA1InWant', 'true');
+  const partial = path.join(temp, 'partial');
+  git('clone', '-q', '--filter=blob:none', pathToFileURL(source).href, partial);
+  const wanted = git('rev-parse', 'HEAD^:app-screenshots/旧版.webp');
+  const unused = git('rev-parse', 'HEAD^:app-screenshots/unused.webp');
+  const present = () => git('-C', partial, 'cat-file', '--batch-all-objects', '--batch-check=%(objectname)').split('\n');
+  assert.ok(!present().includes(wanted));
+  const rebuild = name => build({ source: partial, output: path.join(temp, name), archive, mirrorSha, rendererSha: 'a'.repeat(40) });
+  git('-C', partial, 'config', 'remote.origin.uploadpack', 'false');
+  await assert.rejects(rebuild('offline'), /git cat-file blob/);
+
+  // Reject only the prefetch. Git can retrieve the selected blob on demand.
+  const server = path.join(temp, 'upload-pack');
+  await writeFile(server, '#!/bin/sh\nif test ! -f "$0.failed"; then touch "$0.failed"; exit 1; fi\nexec git upload-pack "$@"\n', { mode: 0o700 });
+  git('-C', partial, 'config', 'remote.origin.uploadpack', server);
+  assert.deepEqual(await rebuild('retry'), receipt);
+  await access(server + '.failed');
+  assert.ok(present().includes(wanted) && !present().includes(unused));
+  assert.equal(await readFile(path.join(temp, 'retry/app-screenshots/旧版.webp'), 'utf8'), 'historic');
+  // A valid Git object at a different identity must not become the image.
+  git('-C', partial, 'replace', wanted, git('rev-parse', 'HEAD:index.html'));
+  await assert.rejects(rebuild('wrong-blob'), /Historical image checksum mismatch/);
 });

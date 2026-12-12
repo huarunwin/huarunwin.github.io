@@ -37,11 +37,21 @@ export async function imageHistory(root, revision) {
 export async function publishImages(root, out, files) {
   const gitBlobs = new Set([...files.values()].map(source => source.blob).filter(Boolean));
   if (gitBlobs.size) {
+    for (const id of gitBlobs) {
+      if (!/^[0-9a-f]{40}$/.test(id)) throw new Error('Invalid historical image object ID');
+    }
     const { stdout } = await git('git', ['config', '--type=bool', '--default=false', '--get', 'remote.origin.promisor'], { cwd: root });
     if (stdout.trim() === 'true') {
-      // A partial clone can obtain every selected old blob in one request.
-      await git('git', ['fetch', '--quiet', '--no-tags', '--no-write-fetch-head', '--recurse-submodules=no',
-        '--filter=blob:none', 'origin', ...gitBlobs], { cwd: root });
+      // Prefetch only the selected blobs, not commits or their ancestry.
+      // If the server rejects the batch, cat-file can still read local objects
+      // and lazily fetch missing ones from the promisor, by their exact ID.
+      try {
+        await git('git', ['-c', 'fetch.negotiationAlgorithm=noop', 'fetch', '--quiet', '--no-tags',
+          '--no-write-fetch-head', '--recurse-submodules=no', '--no-filter', 'origin', ...gitBlobs], { cwd: root });
+      } catch (error) {
+        if (!Number.isInteger(error.code) || error.signal) throw error;
+        console.warn('Historical image prefetch failed; verifying individual Git blobs.');
+      }
     }
   }
   let imageBytes = 0;
@@ -50,6 +60,8 @@ export async function publishImages(root, out, files) {
     const source = files.get(file);
     const bytes = source.path ? await readFile(source.path) :
       (await git('git', ['cat-file', 'blob', source.blob], { cwd: root, encoding: 'buffer', maxBuffer: 26 * 1024 * 1024 })).stdout;
+    if (source.blob && createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex') !== source.blob)
+      throw new Error('Historical image checksum mismatch: ' + file);
     const hash = digest(bytes);
     const dest = path.join(out, file);
     await mkdir(path.dirname(dest), { recursive: true });
