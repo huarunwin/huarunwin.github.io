@@ -38,6 +38,53 @@ test('Pages buys use the exact published destination and legacy snapshots keep t
   assert.equal(staticResource('/_next/static/chunks/master-console.hash.css'), false);
 });
 
+test('shared detail layouts are verified and expanded before rewriting; version HTML stays script-free', async t => {
+  const temp = await mkdtemp(path.join(tmpdir(), 'reading-layout-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const source = path.join(temp, 'snapshot');
+  async function put(file, content) {
+    const dest = path.join(source, file);
+    await mkdir(path.dirname(dest), { recursive: true });
+    await writeFile(dest, content);
+  }
+  const render = name => build({ source, output: path.join(temp, name), mirrorSha: 'a'.repeat(40), rendererSha: 'b'.repeat(40) });
+  for (const name of ['index', 'vps', 'jichang', 'wiki', 'feed', 'articles']) await put(name + '.html', '<html><main>目录</main></html>');
+  const doc = '<html data-static-releases="1"><head><meta name="robots" content="noindex, nofollow, noarchive"></head>' +
+    '<body><main><div data-client-releases="1"><a data-sha256="abc" href="https://example.org/app.apk">包</a></div></main></body></html>';
+  await put('apps/demo/releases.html', doc);
+  const nav = '<header class="topbar"><a href="/vps">返回目录</a></header><nav class="mobile-site-tabs">菜单</nav>';
+  const footer = '<footer class="site-footer"><a href="/privacy">隐私说明</a></footer>';
+  const hash = text => createHash('sha256').update(text).digest('hex');
+  const file = text => '_reader/shell/' + hash(text) + '.html';
+  const content = '<html><body><main><!--hrw-layout-v1:nav:' + hash(nav) + '--><article>正文</article>' +
+    '<!--hrw-layout-v1:footer:' + hash(footer) + '--></main></body></html>';
+  await put('feed/demo.html', content);
+  await put(file(nav), nav);
+  await assert.rejects(render('missing'), /Missing or mismatched/);
+  await put(file(footer), footer + 'tampered');
+  await assert.rejects(render('changed'), /Invalid mirror layout content/);
+  await put(file(footer), footer);
+  const summary = await render('good');
+  assert.equal(summary.pages, 8);
+  assert.equal(summary.sharedLayoutPages, 1);
+  assert.equal(summary.layoutFragments, 2);
+  assert.equal(summary.litePages, 1);
+  const detail = await readFile(path.join(temp, 'good/feed/demo/index.html'), 'utf8');
+  assert.ok(detail.includes('data-pages-static') && !detail.includes('hrw-layout-'));
+  assert.ok(detail.includes(pagesSite + summary.detailRuntime) && !detail.includes(summary.runtime));
+  const script = await readFile(path.join(temp, 'good/_pages/detail-v1.js'), 'utf8');
+  assert.ok(Buffer.byteLength(script) < 1024 && !script.includes('airport.example'));
+  assert.ok(detail.includes('href="' + pagesSite + '/vps/"') && detail.includes('href="' + primary + '/privacy"'));
+  const version = await readFile(path.join(temp, 'good/apps/demo/releases/index.html'), 'utf8');
+  assert.doesNotMatch(version, /<script/);
+  assert.ok(version.includes('data-sha256="abc"') && version.includes('noindex, nofollow, noarchive'));
+  await put('feed/demo.html', content.replace('v1:nav', 'v2:nav'));
+  await assert.rejects(render('future'), /Incomplete or unsupported/);
+  await put('vps.html', content);
+  await put('feed/demo.html', content);
+  await assert.rejects(render('wrong-route'), /Unexpected layout route/);
+});
+
 test('build emits real clean URLs, keeps complete client pages and renders compact details without starting React', async t => {
   const temp = await mkdtemp(path.join(tmpdir(), 'reading-site-'));
   t.after(() => rm(temp, { recursive: true, force: true }));
@@ -80,6 +127,7 @@ test('build emits real clean URLs, keeps complete client pages and renders compa
   assert.ok((await readFile(path.join(out, receipt.imageManifest), 'utf8')).includes(hash + '  app-icons/demo.webp\n'));
   assert.deepEqual(JSON.parse(await readFile(path.join(out, 'mirror-version.json'))), receipt);
   const detail = await readFile(path.join(out, 'vps/dmit/demo/index.html'), 'utf8');
+  assert.ok(detail.includes(pagesSite + receipt.detailRuntime) && !detail.includes(receipt.runtime));
   assert.doesNotMatch(detail, /src="[^"]*\/a\.js"/);
   assert.doesNotMatch(detail, /https:\/\/huarun\.win\/(?:app-icons|brand)\//);
   assert.ok(detail.includes('src="' + pagesSite + '/app-icons/demo.webp"'));

@@ -1,4 +1,5 @@
 import { copyFile, lstat, mkdir, readFile, readdir, realpath, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse, parseFragment, serialize } from 'parse5';
@@ -7,6 +8,7 @@ import { imageTarget, linkTarget, pageRoute, pagesSite, primary, rewriteSrcset, 
 import { imageHistory, publicImageFile, publishImages } from './images.mjs';
 
 const hex = /^[0-9a-f]{40}$/;
+const detailRoute = /^\/(?:feed\/(?!(?:history|releases|page)$)[^/]+|vps\/(?!(?:locations|topics|page)\/)[^/]+\/[^/]+)$/;
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
 function set(node, name, value) {
   const existing = node.attrs.find(a => a.name === name);
@@ -16,6 +18,7 @@ function set(node, name, value) {
 
 async function inventory(root) {
   const pages = new Map(), assets = new Set(), images = new Set();
+  const layouts = new Map();
   async function walk(parent) {
     for (const item of await readdir(path.join(root, parent), { withFileTypes: true })) {
       if (item.name.startsWith('.') || /[\\%\u0000-\u001f]/u.test(item.name)) continue;
@@ -26,6 +29,18 @@ async function inventory(root) {
       }
       if (item.isSymbolicLink()) throw new Error('Unexpected symlink in public snapshot: ' + file);
       if (!item.isFile()) continue;
+      if (file.startsWith('_reader/shell/')) {
+        const digest = /^_reader\/shell\/([a-f0-9]{64})\.html$/.exec(file)?.[1];
+        const source = path.join(root, file);
+        if (!digest || layouts.size >= 128 || (await lstat(source)).size > 64 * 1024)
+          throw new Error('Invalid mirror layout file');
+        const fragment = await readFile(source, 'utf8');
+        if (createHash('sha256').update(fragment).digest('hex') !== digest ||
+            /<!--hrw-layout-|<(?:script|form|iframe|article|main|h1)\b/i.test(fragment))
+          throw new Error('Invalid mirror layout content');
+        layouts.set(digest, fragment);
+        continue;
+      }
       const route = pageRoute(file);
       if (route) {
         const key = new URL(route, primary).pathname;
@@ -36,7 +51,27 @@ async function inventory(root) {
     }
   }
   await walk('');
-  return { pages, assets, images };
+  return { pages, assets, images, layouts };
+}
+
+// Only expand known layout slots from this exact checkout. No browser fetch
+// and no path supplied by the document can reach the filesystem.
+function restoreLayout(raw, route, layouts) {
+  if (!raw.includes('<!--hrw-layout-')) return raw;
+  if (!detailRoute.test(route))
+    throw new Error('Unexpected layout route: ' + route);
+  const slots = [];
+  const html = raw.replace(/<!--hrw-layout-v1:(nav|footer):([a-f0-9]{64})-->/g, (_, slot, digest) => {
+    slots.push(slot);
+    const fragment = layouts.get(digest);
+    if (!fragment || (slot === 'nav' ? !fragment.startsWith('<header ') || !fragment.endsWith('</nav>')
+      : !fragment.startsWith('<footer ') || !fragment.endsWith('</footer>')))
+      throw new Error('Missing or mismatched mirror layout: ' + route);
+    return fragment;
+  });
+  if (slots.join(',') !== 'nav,footer' || html.includes('<!--hrw-layout-'))
+    throw new Error('Incomplete or unsupported mirror layout: ' + route);
+  return html;
 }
 
 function imageUrl(value, base, site, hasImage) {
@@ -71,12 +106,15 @@ async function readAirportPurchases(root) {
   return targets;
 }
 
-function transform(html, route, routes, assets, site, runtime, hasImage, airportPurchases) {
+function transform(html, route, routes, assets, site, runtime, hasImage, airportPurchases, sharedLayout, detailRuntime) {
   const canonical = primary + route;
   const resolveImage = value => imageUrl(value, canonical, site, hasImage);
-  const compact = !html.includes('.rsc.push(') && !html.includes('__VINEXT_RSC_CHUNKS__.push(')
+  const compact = sharedLayout || !html.includes('.rsc.push(') && !html.includes('__VINEXT_RSC_CHUNKS__.push(')
     && /<script\b[^>]*\bsrc="\/_next\/static\/[^"]+"[^>]*\btype="module"|<script\b[^>]*\btype="module"[^>]*\bsrc="\/_next\/static\//i.test(html);
   const doc = parse(html);
+  const lite = compact && detailRoute.test(route);
+  const release = /^\/apps\/[^/]+\/releases$/.test(route) &&
+    attr(doc.childNodes.find(node => node.tagName === 'html'), 'data-static-releases') === '1';
   let head;
   function visit(parent) {
     if (!parent.childNodes) return;
@@ -137,11 +175,13 @@ function transform(html, route, routes, assets, site, runtime, hasImage, airport
   visit(doc);
   if (!head) throw new Error('Missing document head: ' + route);
   const elements = parseFragment('<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src \'self\'; form-action https://huarun.win; object-src \'none\'">' +
-    '<base href="' + new URL(route, site).href + '"><script src="' + site + runtime + '"></script>').childNodes;
+    '<base href="' + new URL(route, site).href + '">' +
+    (release ? '' : lite ? '<script defer src="' + site + detailRuntime + '"></script>'
+      : '<script src="' + site + runtime + '"></script>')).childNodes;
   head.childNodes = head.childNodes.filter(node => !(node.tagName === 'meta' && attr(node, 'charset')));
   elements.forEach(node => { node.parentNode = head; });
   head.childNodes.unshift(...elements);
-  return { html: serialize(doc), compact };
+  return { html: serialize(doc), compact, lite };
 }
 
 export async function build({ source, output, mirrorSha, rendererSha, site = pagesSite, legacyRuntime = '',
@@ -152,7 +192,7 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   const out = await realpath(output);
   if (out === root || out.startsWith(root + path.sep) || (await readdir(out)).length)
     throw new Error('Use an empty output directory outside the mirror');
-  const { pages, assets, images } = await inventory(root);
+  const { pages, assets, images, layouts } = await inventory(root);
   const airportPurchases = await readAirportPurchases(root);
   for (const required of ['/', '/vps', '/jichang', '/feed', '/articles', '/wiki']) {
     if (!pages.has(required)) throw new Error('Missing catalog: ' + required);
@@ -171,6 +211,9 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   const paths = JSON.stringify([...pages.keys()].sort());
   const runtime = '/_pages/reader-v1.js';
   const runtimeUrl = runtime + '?v=' + rendererSha.slice(0, 12) + '-' + mirrorSha.slice(0, 12);
+  const detailScript = await readFile(new URL('./detail.mjs', import.meta.url));
+  const detailRuntime = '/_pages/detail-v1.js';
+  const detailRuntimeUrl = detailRuntime + '?v=' + createHash('sha256').update(detailScript).digest('hex').slice(0, 16);
   // Let an already cached document from the initial module-based deployment finish loading.
   if (legacyRuntime) {
     if (!/^[a-f0-9]{12}-[a-f0-9]{12}$/.test(legacyRuntime)) throw new Error('Invalid previous reader version');
@@ -181,10 +224,13 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
     await writeFile(path.join(dir, 'routes.mjs'), 'export const paths = ' + paths + ';\n');
   }
 
-  let staticDetails = 0, bytes = 0;
+  let staticDetails = 0, sharedLayoutPages = 0, litePages = 0, bytes = 0;
   for (const [route, file] of pages) {
     const raw = await readFile(path.join(root, file), 'utf8');
-    const result = transform(raw, route, pages, assets, site, runtimeUrl, hasImage, airportPurchases);
+    const html = restoreLayout(raw, route, layouts);
+    const result = transform(html, route, pages, assets, site, runtimeUrl, hasImage, airportPurchases, html !== raw, detailRuntimeUrl);
+    if (html !== raw) sharedLayoutPages++;
+    if (result.lite) litePages++;
     const dest = path.join(out, file === 'index.html' ? '' : file.slice(0, -5), 'index.html');
     await mkdir(path.dirname(dest), { recursive: true });
     await writeFile(dest, result.html);
@@ -203,11 +249,14 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
     minify: true, define: { PUBLIC_PAGE_PATHS: paths, PUBLIC_IMAGE_PATHS: JSON.stringify([...files.keys()].sort()),
       PUBLIC_AIRPORT_PURCHASES: JSON.stringify(airportPurchases) } });
   const imageReport = await publishImages(root, out, files);
+  await writeFile(path.join(out, detailRuntime), detailScript);
+  bytes += detailScript.length;
   bytes += imageReport.imageBytes + (await lstat(path.join(out, imageReport.imageManifest))).size + (await lstat(path.join(out, runtime))).size;
   if (bytes >= 1_000_000_000) throw new Error('Pages output exceeds the published site size limit');
   const receipt = { source: 'huarunwin/huarunwin-static', mirrorSha, rendererSha, runtime: runtimeUrl, legacyRuntime, pages: pages.size,
     assets: assets.size + imageReport.images, ...imageReport, restoredImages: files.size - images.size,
-    missingImageReferences: missing.size, airportPurchaseTargets: Object.keys(airportPurchases ?? {}).length, staticDetails, bytes };
+    missingImageReferences: missing.size, airportPurchaseTargets: Object.keys(airportPurchases ?? {}).length,
+    staticDetails, sharedLayoutPages, layoutFragments: layouts.size, litePages, detailRuntime: detailRuntimeUrl, bytes };
   await writeFile(path.join(out, 'mirror-version.json'), JSON.stringify(receipt) + '\n');
   await writeFile(path.join(out, '404.html'), '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>页面未收录 · 华润赢</title><main><h1>此页面未收录</h1><p><a href="/">返回首页</a> · <a href="https://huarun.win/">访问主站</a></p></main></html>');
   return receipt;
