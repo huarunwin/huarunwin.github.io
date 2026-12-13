@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse, parseFragment, serialize } from 'parse5';
 import { build as bundle } from 'esbuild';
 import { imageTarget, linkTarget, pageRoute, pagesSite, primary, rewriteSrcset, staticResource } from './routing.mjs';
+import { readFeedSnapshot, restoreFeed } from './feed-snapshot.mjs';
 import { imageHistory, publicImageFile, publishImages } from './images.mjs';
 
 const hex = /^[0-9a-f]{40}$/;
@@ -193,6 +194,7 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   if (out === root || out.startsWith(root + path.sep) || (await readdir(out)).length)
     throw new Error('Use an empty output directory outside the mirror');
   const { pages, assets, images, layouts } = await inventory(root);
+  const feedSnapshot = await readFeedSnapshot(root, pages);
   const airportPurchases = await readAirportPurchases(root);
   for (const required of ['/', '/vps', '/jichang', '/feed', '/articles', '/wiki']) {
     if (!pages.has(required)) throw new Error('Missing catalog: ' + required);
@@ -226,7 +228,7 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
 
   let staticDetails = 0, sharedLayoutPages = 0, litePages = 0, bytes = 0;
   for (const [route, file] of pages) {
-    const raw = await readFile(path.join(root, file), 'utf8');
+    const raw = restoreFeed(await readFile(path.join(root, file), 'utf8'), route, feedSnapshot);
     const html = restoreLayout(raw, route, layouts);
     const result = transform(html, route, pages, assets, site, runtimeUrl, hasImage, airportPurchases, html !== raw, detailRuntimeUrl);
     if (html !== raw) sharedLayoutPages++;
@@ -256,7 +258,7 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   const receipt = { source: 'huarunwin/huarunwin-static', mirrorSha, rendererSha, runtime: runtimeUrl, legacyRuntime, pages: pages.size,
     assets: assets.size + imageReport.images, ...imageReport, restoredImages: files.size - images.size,
     missingImageReferences: missing.size, airportPurchaseTargets: Object.keys(airportPurchases ?? {}).length,
-    staticDetails, sharedLayoutPages, layoutFragments: layouts.size, litePages, detailRuntime: detailRuntimeUrl, bytes };
+    feedArchivePages: feedSnapshot.size, staticDetails, sharedLayoutPages, layoutFragments: layouts.size, litePages, detailRuntime: detailRuntimeUrl, bytes };
   await writeFile(path.join(out, 'mirror-version.json'), JSON.stringify(receipt) + '\n');
   await writeFile(path.join(out, '404.html'), '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>页面未收录 · 华润赢</title><main><h1>此页面未收录</h1><p><a href="/">返回首页</a> · <a href="https://huarun.win/">访问主站</a></p></main></html>');
   return receipt;
