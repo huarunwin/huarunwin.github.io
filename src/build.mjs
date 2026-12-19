@@ -111,7 +111,6 @@ async function readAirportPurchases(root) {
 
 function transform(html, route, routes, assets, site, runtime, hasImage, airportPurchases, sharedLayout, detailRuntime) {
   // These self-contained editions carry their own navigation, styles and canonical URL.
-  if (/^\/annual(?:\/20\d{2})?$/.test(route)) return { html, compact: false, lite: false };
   const canonical = primary + route;
   const resolveImage = value => imageUrl(value, canonical, site, hasImage);
   const moduleUrl = value => value?.startsWith('/_next/static/') || value?.startsWith('/vps-assets/_next/static/');

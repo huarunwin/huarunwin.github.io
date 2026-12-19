@@ -33,8 +33,8 @@ test('Pages buys use the exact published destination and legacy snapshots keep t
   const data = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
   assert.equal(rewriteSrcset(data + ' 1x, //huarun.win' + image + ' 2x', url =>
     linkTarget(url, primary, pagesSite, routes, () => true)), data + ' 1x, ' + pagesSite + image + ' 2x');
-  assert.equal(pageRoute('annual.html'), '/annual');
-  assert.equal(pageRoute('annual/2026.html'), '/annual/2026');
+  assert.equal(pageRoute('annual.html'), null);
+  assert.equal(pageRoute('annual/2026.html'), null);
   assert.equal(pageRoute('annual/2026/research.html'), null);
   assert.equal(pageRoute('annual/preview.html'), null);
   assert.equal(pageRoute('account.html'), null);
@@ -57,7 +57,9 @@ test('shared detail layouts are verified and expanded before rewriting; version 
   const doc = '<html data-static-releases="1"><head><meta name="robots" content="noindex, nofollow, noarchive"></head>' +
     '<body><main><div data-client-releases="1"><a data-sha256="abc" href="https://example.org/app.apk">包</a></div></main></body></html>';
   const annual = '<html><head><link rel="canonical" href="https://huarun.win/annual/2026"></head><body>2026</body></html>';
+  await put('annual.html', annual);
   await put('annual/2026.html', annual);
+  await put('annual/2026/assets/logo.svg', '<svg/>');
   await put('apps/demo/releases.html', doc);
   const nav = '<header class="topbar"><a href="/vps">返回目录</a></header><nav class="mobile-site-tabs">菜单</nav>';
   const footer = '<footer class="site-footer"><a href="/privacy">隐私说明</a></footer>';
@@ -72,8 +74,8 @@ test('shared detail layouts are verified and expanded before rewriting; version 
   await assert.rejects(render('changed'), /Invalid mirror layout content/);
   await put(file(footer), footer);
   const summary = await render('good');
-  assert.equal(summary.pages, 9);
-  assert.equal(await readFile(path.join(temp,'good/annual/2026/index.html'), 'utf8'), annual);
+  assert.equal(summary.pages, 8);
+  await assert.rejects(access(path.join(temp,'good/annual')), { code: 'ENOENT' });
   assert.equal(summary.sharedLayoutPages, 1);
   assert.equal(summary.layoutFragments, 2);
   assert.equal(summary.litePages, 1);

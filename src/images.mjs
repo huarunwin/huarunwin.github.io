@@ -11,7 +11,7 @@ const formats = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'svg', 'ico'];
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export function publicImageFile(file) {
-  return imageExtension.test(file) && !/[\\%?#\u0000-\u001f]/u.test(file) &&
+  return !file.startsWith('annual/') && imageExtension.test(file) && !/[\\%?#\u0000-\u001f]/u.test(file) &&
     !file.split('/').some(part => !part || part.startsWith('.') || part.startsWith('__') ||
       /^(?:master|admin)(?:[./-]|$)|^(?:api|auth|account|corrections|secrets|credentials|node_modules)$/i.test(part));
 }

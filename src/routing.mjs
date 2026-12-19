@@ -13,7 +13,6 @@ export function pageRoute(file) {
   if (file === 'index.html') return '/';
   if (!file.endsWith('.html')) return null;
   const route = file.slice(0, -5);
-  if (/^annual(?:\/20\d{2})?$/.test(route)) return '/' + route;
   const parts = route.split('/');
   if (!sections.has(parts[0]) && !directories.has(route)) return null;
   if (parts.some(p => !p || p.startsWith('.') || p.startsWith('_') ||
