@@ -8,7 +8,7 @@
 
 机场购买按钮直接打开该机场的推广地址，缺少有效推广地址时使用已登记官网。发布器从同一快照的 `airport-purchases.json` 读取主站已核验的最终目标，写入列表、详情页及手机底栏的原生链接。浏览器筛选后的卡片也使用同一份映射。主站的购买点击统计只覆盖经过主站购买入口的访问。
 
-GitHub 托管运行器每 15 分钟检查一次镜像，实际运行时间由 GitHub 调度。工作流按固定的镜像提交生成站点，并与[线上版本记录](https://huarunwin.github.io/mirror-version.json)比较。镜像和本站发布代码的提交都相同时跳过构建。需要立即检查或在失败后重试时，在 Actions 中选择 **Publish the reading site → Run workflow**。已上线版本在下一次成功部署时更新。
+GitHub 托管运行器每 15 分钟检查一次镜像，实际运行时间由 GitHub 调度。工作流按固定的镜像提交生成站点，并与[线上版本记录](https://huarunwin.github.io/mirror-version.json)比较。发布代码相同，且镜像提交一致或只有 VPS 目录、首页、专属资源和索引不同，则跳过构建。此时 mirrorSha 保留实际部署的输入版本。目录树不完整或无法比较时重新构建。需要立即检查或在失败后重试时，在 Actions 中选择 **Publish the reading site → Run workflow**。已上线版本在下一次成功部署时更新。
 
 发布器根据公开页面路径选择 HTML 及浏览器所需的脚本、样式、字体和目录索引。页面保留主站的 canonical，站内阅读链接支持直接打开和刷新。镜像中部分详情页已为原生客户端精简，阅读站直接显示这些页面的 HTML 正文。GitHub Pages 使用本仓库自带的 `GITHUB_TOKEN` 和 OIDC 发布，主站和客户端镜像的发布流程各自独立。
 

@@ -1,4 +1,5 @@
 import { appendFile } from 'node:fs/promises';
+import { sameRootInput } from './root-input.mjs';
 import { pagesSite } from './routing.mjs';
 
 import { published, source } from './live.mjs';
@@ -23,7 +24,24 @@ const requested = process.env.REQUESTED_MIRROR;
 if (requested && !/^[a-f0-9]{40}$/.test(requested)) throw new Error('Invalid requested revision');
 // A queued trigger must never roll the reader back to an earlier snapshot.
 if (requested && requested !== mirrorSha) console.log('Coalesced mirror updates, using current main');
-const changed = !published(live, mirrorSha, rendererSha);
+let changed = !published(live, mirrorSha, rendererSha);
+if (changed && published(live, live?.mirrorSha, rendererSha)) {
+  try {
+    const same = await sameRootInput(live.mirrorSha, mirrorSha, async sha => {
+      if (!/^[a-f0-9]{40}$/.test(sha)) throw Error('Invalid tree');
+      const response = await fetch('https://api.github.com/repos/' + source + '/git/trees/' + sha,
+        { headers, redirect: 'error', signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw Error('Tree lookup failed');
+      return response.json();
+    });
+    if (same) {
+      changed = false;
+      console.log('Only VPS inputs changed. Retaining the verified root deployment', live.mirrorSha);
+    }
+  } catch {
+    console.warn('Cannot compare complete root inputs. Rebuilding the root site.');
+  }
+}
 let previous = '';
 if (live?.source === source) {
   if (/^[a-f0-9]{12}-[a-f0-9]{12}$/.test(live.legacyRuntime)) previous = live.legacyRuntime;
