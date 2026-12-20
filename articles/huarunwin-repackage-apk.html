@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>华润赢使用教程：修改 APK 包名并重新签名 · 翻墙应用商店</title><meta name="description" content="华润赢 Android 图文教程：以 FlClash 为例修改 APK 包名、使用本机密钥重新签名，说明密钥备份、安装与后续更新的注意事项。"><link rel="canonical" href="https://huarun.win/articles/huarunwin-repackage-apk"><meta property="og:type" content="article"><meta property="og:title" content="华润赢使用教程：修改 APK 包名并重新签名"><meta property="og:description" content="华润赢 Android 图文教程：以 FlClash 为例修改 APK 包名、使用本机密钥重新签名，说明密钥备份、安装与后续更新的注意事项。"><meta property="og:url" content="https://huarun.win/articles/huarunwin-repackage-apk"><meta property="og:site_name" content="华润赢·翻墙应用商店"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://huarun.win/articles/huarunwin-repackage-apk/images/01-catalog.png"><meta property="og:image:alt" content="华润赢发现页，平台筛选为 Android，列表中显示 FlClash 卡片和下载按钮。"><meta property="og:image:width" content="1440"><meta property="og:image:height" content="3120"><meta property="article:published_time" content="2026-10-24"><meta property="article:modified_time" content="2026-10-25"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="华润赢使用教程：修改 APK 包名并重新签名"><meta name="twitter:description" content="华润赢 Android 图文教程：以 FlClash 为例修改 APK 包名、使用本机密钥重新签名，说明密钥备份、安装与后续更新的注意事项。"><meta name="twitter:image" content="https://huarun.win/articles/huarunwin-repackage-apk/images/01-catalog.png"><meta name="twitter:image:alt" content="华润赢发现页，平台筛选为 Android，列表中显示 FlClash 卡片和下载按钮。"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://huarun.win/articles/huarunwin-repackage-apk#article","url":"https://huarun.win/articles/huarunwin-repackage-apk","name":"华润赢使用教程：修改 APK 包名并重新签名","description":"华润赢 Android 图文教程：以 FlClash 为例修改 APK 包名、使用本机密钥重新签名，说明密钥备份、安装与后续更新的注意事项。","inLanguage":"zh-CN","headline":"华润赢使用教程：修改 APK 包名并重新签名","datePublished":"2026-10-24","dateModified":"2026-10-25","image":"https://huarun.win/articles/huarunwin-repackage-apk/images/01-catalog.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://huarun.win/articles/huarunwin-repackage-apk"},"publisher":{"@type":"Organization","name":"华润赢·翻墙应用商店","url":"https://huarun.win/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://huarun.win/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://huarun.win/articles"},{"@type":"ListItem","position":3,"name":"华润赢使用教程：修改 APK 包名并重新签名","item":"https://huarun.win/articles/huarunwin-repackage-apk"}]}]}</script><link rel="icon" href="/favicon.svg?v=huayun-1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=huayun-1"><script>(function(){try{var a=location.pathname==='/corrections/app'||location.pathname==='/corrections/app/';if(a)document.documentElement.classList.add('huarun-client-page');var t=a?new URLSearchParams(location.search).get('theme'):localStorage.getItem('theme');if(a&&t!=='dark'&&t!=='light')t=null;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d)){document.documentElement.classList.add('dark');}if(a)return;var p=localStorage.getItem('palette');if(p&&p!=='default'){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();</script><link rel="stylesheet" href="/wiki/_shell/eb02017b7448fac60509d241b87143e3870d94feb7cbdb51c1eef2bd8a2d54a1.css"></head><body><link rel="preload" as="image" href="/brand/huayun-icon.svg"><main class="history-view article-view"><div id="article-site-header" data-active-section="history" style="display:contents"><header class="topbar"><div class="topbar-leading"><a href="/" class="brand" aria-label="华润赢首页"><img class="brand-mark" src="/brand/huayun-icon.svg" alt="" width="28" height="28" loading="eager" aria-hidden="true"><span class="brand-name">华润赢</span></a></div><nav class="site-sections" aria-label="主要栏目"><a href="/">应用</a><a href="/vps">VPS</a><a href="/jichang">机场</a><a href="/history" aria-current="page" class="active">纪事</a><a href="/wiki">百科</a></nav><div class="topbar-end"><div class="topbar-actions"><a href="/download" class="topbar-client-download" aria-label="下载华润赢客户端" title="下载华润赢客户端"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-smartphone topbar-client-download-icon" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#smartphone-download"></use></svg><span class="topbar-client-download-label"><span class="topbar-client-download-prefix">下载本站</span>客户端</span></a><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" class="topbar-social-link topbar-x-link" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span class="topbar-social-label">Twitter</span></a><a aria-label="Telegram 群组 @hunrunwin" class="topbar-social-link topbar-tg-group" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank" title="加入 Telegram 群组 @hunrunwin 交流使用经验与反馈建议"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">群组</span></a><a aria-label="Telegram 频道 @huarunying" class="topbar-social-link topbar-tg-channel" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank" title="关注 Telegram 频道 @huarunying 获取客户端版本更新"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">频道</span></a><div class="palette-selector-wrap"><button aria-expanded="false" aria-haspopup="true" aria-label="主题与配色设置" class="topbar-icon-btn palette-toggle-btn " title="当前：经典蓝 · 浅色（点击设置）" type="button"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-palette palette-toggle-icon-desktop" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#palette"></use></svg><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-ellipsis palette-toggle-icon-mobile" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#ellipsis"></use></svg></button></div></div></div></header><nav class="mobile-site-tabs" aria-label="底部主要栏目"><a href="/"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-store" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#store"></use></svg></span><span>应用</span></a><a href="/vps"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-cloud" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#cloud"></use></svg></span><span>VPS</span></a><a href="/jichang"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-plane" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#plane"></use></svg></span><span>机场</span></a><a href="/history" aria-current="page"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="2.3" class="lucide lucide-rotate-ccw-clock" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#rotate-ccw-clock"></use></svg></span><span>纪事</span></a><a href="/wiki"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-book-open" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#book-open"></use></svg></span><span>百科</span></a></nav></div><div class="history-page"><div class="article-reading"><a href="/articles" class="article-return"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>返回文章</a><div class="article-content">
+      <article>
+        <header>
+          <p class="eyebrow">ANDROID · 华润赢使用教程</p>
+          <h1>华润赢使用教程：修改 APK 包名并重新签名</h1>
+          <p class="meta">华润赢 · 翻墙应用商店 · <time datetime="2026-10-24">2026 年 10 月 24 日</time> · 更新于 <time datetime="2026-10-25">2026 年 10 月 25 日</time></p>
+          <p class="lead">华润赢可以把已下载的普通 Android APK 交给本机密钥重新签名，也可以同时修改包名，生成一个与原版分开的安装包。本篇用 FlClash 作为测试应用，按一次完整流程说明入口、包名填写、密钥备份和安装前检查。</p>
+        </header>
+
+        <div class="warning">
+          <strong>先看限制：</strong>修改包名会让应用数据与官方包分开，重新签名会改变证书。部分应用会因为包名写死、签名校验、推送或其他运行依赖而无法启动；“生成并验签成功”也不等于所有真机都能正常运行。只处理你有权使用的安装包，并保留原始 APK。
+        </div>
+
+        <nav class="toc" aria-label="文章目录">
+          <div class="toc-label">阅读导航</div>
+          <ol>
+            <li><a href="#prepare">准备应用与安装包</a></li>
+            <li><a href="#install-dialog">进入重签选项</a></li>
+            <li><a href="#package-name">填写新包名</a></li>
+            <li><a href="#backup-key">备份签名密钥</a></li>
+            <li><a href="#generate">生成副本并确认结果</a></li>
+            <li><a href="#updates">安装、更新与失败排查</a></li>
+          </ol>
+        </nav>
+
+        <section id="prepare" aria-labelledby="prepare-title">
+          <h2 id="prepare-title"><span class="number" aria-hidden="true">1</span>准备应用与安装包</h2>
+          <p>先安装并打开<a href="/apps/huarunwin">华润赢客户端</a>，在“发现”里搜索 FlClash。点击“下载”后，选择与设备架构匹配的 Android APK。普通手机通常是 <strong>arm64-v8a</strong>；截图中的 <strong>x86_64</strong> 是模拟器架构，不能拿来替代真机版本。</p>
+          <figure class="single-image">
+            <a class="image-link" href="/articles/huarunwin-repackage-apk/images/01-catalog.png" target="_blank" rel="noopener noreferrer" aria-label="放大图 1：华润赢发现页中的 FlClash">
+              <img src="/articles/huarunwin-repackage-apk/images/01-catalog.png" width="1440" height="3120" alt="华润赢发现页，平台筛选为 Android，列表中显示 FlClash 卡片和下载按钮。" decoding="async">
+            </a>
+            <figcaption>图 1 · 在发现页找到 FlClash。先确认平台和架构，再开始下载。</figcaption>
+          </figure>
+          <p class="image-hint">点图放大，左右切换。</p>
+          <p>下载完成后进入底部的<strong>应用库</strong>，打开 FlClash 的应用管理页。原始 APK 会保留在下载任务中，后面生成的重签副本与它分开保存。</p>
+          <p class="note">本文使用 FlClash v0.9.2 做界面演示。需要核对版本、架构或发布说明时，请从<a href="https://github.com/Vialibrex/FlClash/releases" target="_blank" rel="noopener noreferrer">FlClash 官方发布页</a>重新确认；文章不分发 APK。</p>
+        </section>
+
+        <section id="install-dialog" aria-labelledby="install-title">
+          <h2 id="install-title"><span class="number" aria-hidden="true">2</span>进入重签选项</h2>
+          <p>在应用管理页的安装包卡片上点击<strong>安装应用</strong>，选择“华润赢安装”。弹层会先展示包名、版本、最低 Android API 和架构，先核对这些信息，再决定是否继续。</p>
+          <figure class="single-image">
+            <a class="image-link" href="/articles/huarunwin-repackage-apk/images/02-install-dialog.png" target="_blank" rel="noopener noreferrer" aria-label="放大图 2：FlClash 安装弹层的包信息和安装方式">
+              <img src="/articles/huarunwin-repackage-apk/images/02-install-dialog.png" width="1440" height="3120" alt="FlClash 安装弹层，显示原始包名 com.follow.clash、版本 0.9.2、最低 Android API 24、x86_64 架构和三种安装方式，底部有安装前重签开关。" loading="lazy" decoding="async">
+            </a>
+            <figcaption>图 2 · 先确认原始包信息，再打开“安装前重签”。</figcaption>
+          </figure>
+          <p>打开<strong>安装前重签</strong>后，华润赢会读取本机签名密钥；首次使用时会生成个人密钥。只想更换签名而保留原包名时，可以不打开“修改包名”；本文的目标是生成独立副本，因此继续打开“修改包名”。</p>
+          <figure class="single-image">
+            <a class="image-link" href="/articles/huarunwin-repackage-apk/images/03-resign-options.png" target="_blank" rel="noopener noreferrer" aria-label="放大图 3：安装前重签和修改包名开关">
+              <img src="/articles/huarunwin-repackage-apk/images/03-resign-options.png" width="1440" height="3120" alt="FlClash 安装弹层中，安装前重签已开启，显示管理密钥和修改包名开关；底部按钮为重签并安装。" loading="lazy" decoding="async">
+            </a>
+            <figcaption>图 3 · 重签和改包名是两个独立开关；先处理密钥，再确认生成。</figcaption>
+          </figure>
+        </section>
+
+        <section id="package-name" aria-labelledby="package-title">
+          <h2 id="package-title"><span class="number" aria-hidden="true">3</span>填写新包名</h2>
+          <p>打开“修改包名”后，输入框会预填原包名加上 <code>.huarun</code>。例如 FlClash 的原包名是 <code>com.follow.clash</code>，示例值为 <code>com.follow.clash.huarun</code>。你也可以改成自己的反向域名式名称，但不要使用真实应用的包名。</p>
+          <figure class="single-image">
+            <a class="image-link" href="/articles/huarunwin-repackage-apk/images/04-package-name.png" target="_blank" rel="noopener noreferrer" aria-label="放大图 4：修改包名输入框">
+              <img src="/articles/huarunwin-repackage-apk/images/04-package-name.png" width="1440" height="3120" alt="FlClash 安装弹层中修改包名已开启，新包名输入框填入 com.follow.clash.huarun，提示更新时要继续使用相同包名与密钥。" loading="lazy" decoding="async">
+            </a>
+            <figcaption>图 4 · 示例新包名为 <code>com.follow.clash.huarun</code>。</figcaption>
+          </figure>
+          <p>华润赢会在确认前校验格式：</p>
+          <ul class="steps">
+            <li>至少两段，中间用点分隔；</li>
+            <li>每段都以英文字母开头，后面只能使用英文字母、数字或下划线；</li>
+            <li>最长 127 个字符，且必须与原包名不同。</li>
+          </ul>
+          <p class="note">改包名后，Android 会把它视为另一个应用，因此原版和副本可以尝试共存；两者的数据、登录状态和更新路径也会分开。</p>
+        </section>
+
+        <section id="backup-key" aria-labelledby="backup-title">
+          <h2 id="backup-title"><span class="number" aria-hidden="true">4</span>备份签名密钥</h2>
+          <p>第一次确认重签时，华润赢可能提示备份新生成的签名密钥。备份文件使用你设置的密码加密，密码至少 8 个字符；请把备份保存到应用之外的目录或网盘，并单独记住密码。</p>
+          <figure class="single-image">
+            <a class="image-link" href="/articles/huarunwin-repackage-apk/images/05-key-backup.png" target="_blank" rel="noopener noreferrer" aria-label="放大图 5：备份签名密钥对话框">
+              <img src="/articles/huarunwin-repackage-apk/images/05-key-backup.png" width="1440" height="3120" alt="华润赢备份签名密钥对话框，提示重装或换机后必须导入同一密钥才能继续更新重签应用，并要求设置两次备份密码。" loading="lazy" decoding="async">
+            </a>
+            <figcaption>图 5 · 签名私钥只能通过密钥备份恢复；APK 或证书本身不能替代它。</figcaption>
+          </figure>
+          <p>可以选择“稍后”继续生成，但在真实设备上使用前建议先完成备份。以后更新这个改包名的应用，必须沿用<strong>相同的包名和同一把密钥</strong>；重装华润赢或换手机时，先在“管理密钥”中导入备份。</p>
+        </section>
+
+        <section id="generate" aria-labelledby="generate-title">
+          <h2 id="generate-title"><span class="number" aria-hidden="true">5</span>生成副本并确认结果</h2>
+          <p>确认后，华润赢会保留原始 APK，并在同一个应用管理页生成新的重签副本。文件名通常会带有 <code>-huarun-sign.apk</code>，卡片会标记“改包重签”、个人密钥和修改后的包名。</p>
+          <figure class="single-image">
+            <a class="image-link" href="/articles/huarunwin-repackage-apk/images/06-resigned-result.png" target="_blank" rel="noopener noreferrer" aria-label="放大图 6：重签副本生成后的应用管理页">
+              <img src="/articles/huarunwin-repackage-apk/images/06-resigned-result.png" width="1440" height="3120" alt="华润赢应用管理页显示 FlClash 改包重签副本，文件名为 FlClash-0.9.2-android-x86_64-huarun-sign.apk，包名为 com.follow.clash.huarun，原始 APK 单独保留。" loading="lazy" decoding="async">
+            </a>
+            <figcaption>图 6 · 生成后的副本与原始包分开显示；出现红色校验提示时应先重签或检查证书。</figcaption>
+          </figure>
+          <p>截图中的模拟器卡片同时出现了“重签副本的证书已变化，请重新重签”的提示，所以不要只看到“重签完成”就直接判断可以安装。先按卡片提示重新检查，必要时重新生成副本；再点击<strong>安装应用</strong>，在 Android 系统窗口确认安装。</p>
+          <p>本次测试使用 Android 10 x86_64 模拟器和 FlClash v0.9.2：生成的目标包名为 <code>com.follow.clash.huarun</code>，本地 Android SDK 的 <code>apksigner</code> 验证通过，并用 <code>adb install -r</code> 安装成功。这只说明该版本和该模拟器组合的验证结果，不代表每个 Android 版本、厂商系统或应用都能正常运行。</p>
+        </section>
+
+        <section id="updates" aria-labelledby="updates-title">
+          <h2 id="updates-title"><span class="number" aria-hidden="true">6</span>安装、更新与失败排查</h2>
+          <h3>安装失败时先保留两个文件</h3>
+          <p>不要为了重试而删除原始 APK。原包用于重新生成副本，重签包用于安装；两者的包名和证书不同，删除其中一个会影响后续检查或重签。</p>
+          <h3>改包名的应用不能沿用官方更新</h3>
+          <p>官方发布的新 APK 使用原包名和官方签名，不能直接覆盖改包名的副本。要更新副本，应在华润赢中下载新版本，再使用原来那把个人密钥和同一个目标包名重新生成。若换了包名或密钥，Android 会把它视为新的应用，数据不会自动迁移。</p>
+          <h3>这些情况可能无法运行</h3>
+          <ul class="steps">
+            <li>应用把包名写入服务器、回调地址、文件路径或授权配置；</li>
+            <li>应用主动校验官方证书、使用签名权限或依赖 Play Integrity；</li>
+            <li>应用依赖推送、快捷方式、分享回调等与包名绑定的系统能力；</li>
+            <li>下载的是分包、拆分 APK 或其他非普通单文件 APK。</li>
+          </ul>
+          <p class="path"><strong>推荐排查顺序：</strong>核对架构和版本 → 在“应用库”重新检查 APK → 确认目标包名与密钥没有变化 → 重新生成副本 → 在系统安装窗口确认结果。只有系统确认安装成功后，才继续检查应用是否能启动、登录和接收通知。</p>
+          <footer>界面截图由华润赢 Android 10 x86_64 模拟器于 2026 年 10 月 24 日采集，测试应用为 FlClash v0.9.2；文章只记录本次流程和验证范围，不分发 APK 或签名密钥。</footer>
+        </section>
+      </article>
+    <dialog id="image-viewer" aria-label="截图查看器" aria-describedby="viewer-caption">
+      <div class="viewer-top"><span id="viewer-count"></span><button id="viewer-close" type="button" autofocus="">关闭 ×</button></div>
+      <img id="viewer-image" alt="">
+      <p id="viewer-caption"></p>
+      <div class="viewer-controls">
+        <button id="viewer-prev" type="button" aria-label="上一张截图">← 上一张</button>
+        <a id="viewer-original" target="_blank" rel="noopener noreferrer">查看原图</a>
+        <button id="viewer-next" type="button" aria-label="下一张截图">下一张 →</button>
+      </div>
+    </dialog><script>
+      (() => {
+        const viewer = document.getElementById('image-viewer');
+        if (typeof viewer.showModal !== 'function') return;
+        const links = Array.from(document.querySelectorAll('.image-link'));
+        const image = document.getElementById('viewer-image');
+        const caption = document.getElementById('viewer-caption');
+        const count = document.getElementById('viewer-count');
+        const original = document.getElementById('viewer-original');
+        let activeIndex = 0;
+        const show = (index) => {
+          activeIndex = (index + links.length) % links.length;
+          const link = links[activeIndex];
+          image.src = link.href;
+          image.alt = link.querySelector('img').alt;
+          caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
+          count.textContent = (activeIndex + 1) + ' / ' + links.length;
+          original.href = link.href;
+        };
+        links.forEach((link, index) => {
+          link.addEventListener('click', (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            show(index);
+            viewer.showModal();
+          });
+        });
+        document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+        document.getElementById('viewer-prev').addEventListener('click', () => show(activeIndex - 1));
+        document.getElementById('viewer-next').addEventListener('click', () => show(activeIndex + 1));
+        viewer.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') { event.preventDefault(); show(activeIndex - 1); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); show(activeIndex + 1); }
+        });
+        viewer.addEventListener('click', (event) => {
+          const rect = viewer.getBoundingClientRect();
+          if (event.target === viewer && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) viewer.close();
+        });
+      })();
+    </script></div></div><footer class="site-footer"><div><h2>关于这份目录</h2><p>依据项目说明、应用官网及商店页面整理。本站不提供代理节点、订阅配置或破解软件，也不托管、镜像或重新分发安装包。</p><p class="analytics-notice">使用无 Cookie 的匿名统计，不建立个人画像。<!-- --> <a href="/privacy">查看隐私说明</a> · <span>加入 Telegram 群组<!-- --> <a class="footer-tg-mention" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank">@hunrunwin</a> <!-- -->交流使用经验</span> · <span>关注 Telegram 频道<!-- --> <a class="footer-tg-mention" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank">@huarunying</a> <!-- -->接收客户端最新版本推送</span></p></div><nav aria-label="网站说明"><a href="/about">关于本站</a><a href="/editorial-policy">编辑与收录标准</a><a href="/corrections">投稿与纠错</a><a href="/privacy">隐私政策</a><a href="/terms">使用条款</a><div class="site-footer-community"><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span>Twitter</span></a><a class="site-footer-tg-link" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 群组</span></a><a class="site-footer-tg-link" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 频道</span></a></div></nav></footer></div></main><script defer="" src="/wiki/_shell/9b07158a6c9c2c0b9cb350bc37c403c3d9349656049cf29cc562823fcf3e4fb6.js"></script></body></html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FlClash 链式代理教程：机场订阅搭配后置节点 · 翻墙应用商店</title><meta name="description" content="FlClash 链式代理图文教程：通过代理集引用机场订阅，保留节点自动更新，在可视化界面配置前置代理、后置节点与拨号关系，并按分流规则选择出口。"><link rel="canonical" href="https://huarun.win/articles/flclash-proxy-chain"><meta property="og:type" content="article"><meta property="og:title" content="FlClash 链式代理教程：机场订阅搭配后置节点"><meta property="og:description" content="FlClash 链式代理图文教程：通过代理集引用机场订阅，保留节点自动更新，在可视化界面配置前置代理、后置节点与拨号关系，并按分流规则选择出口。"><meta property="og:url" content="https://huarun.win/articles/flclash-proxy-chain"><meta property="og:site_name" content="华润赢·翻墙应用商店"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://huarun.win/articles/flclash-proxy-chain/images/01-custom-resources.jpg"><meta property="og:image:alt" content="工具中的自定义配置资源，可进入代理管理"><meta property="og:image:width" content="380"><meta property="og:image:height" content="807"><meta property="article:published_time" content="2026-10-25"><meta property="article:modified_time" content="2026-10-25"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="FlClash 链式代理教程：机场订阅搭配后置节点"><meta name="twitter:description" content="FlClash 链式代理图文教程：通过代理集引用机场订阅，保留节点自动更新，在可视化界面配置前置代理、后置节点与拨号关系，并按分流规则选择出口。"><meta name="twitter:image" content="https://huarun.win/articles/flclash-proxy-chain/images/01-custom-resources.jpg"><meta name="twitter:image:alt" content="工具中的自定义配置资源，可进入代理管理"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://huarun.win/articles/flclash-proxy-chain#article","url":"https://huarun.win/articles/flclash-proxy-chain","name":"FlClash 链式代理教程：机场订阅搭配后置节点","description":"FlClash 链式代理图文教程：通过代理集引用机场订阅，保留节点自动更新，在可视化界面配置前置代理、后置节点与拨号关系，并按分流规则选择出口。","inLanguage":"zh-CN","headline":"FlClash 链式代理教程：机场订阅搭配后置节点","datePublished":"2026-10-25","dateModified":"2026-10-25","image":"https://huarun.win/articles/flclash-proxy-chain/images/01-custom-resources.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://huarun.win/articles/flclash-proxy-chain"},"publisher":{"@type":"Organization","name":"华润赢·翻墙应用商店","url":"https://huarun.win/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://huarun.win/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://huarun.win/articles"},{"@type":"ListItem","position":3,"name":"FlClash 链式代理教程：机场订阅搭配后置节点","item":"https://huarun.win/articles/flclash-proxy-chain"}]}]}</script><link rel="icon" href="/favicon.svg?v=huayun-1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=huayun-1"><script>(function(){try{var a=location.pathname==='/corrections/app'||location.pathname==='/corrections/app/';if(a)document.documentElement.classList.add('huarun-client-page');var t=a?new URLSearchParams(location.search).get('theme'):localStorage.getItem('theme');if(a&&t!=='dark'&&t!=='light')t=null;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d)){document.documentElement.classList.add('dark');}if(a)return;var p=localStorage.getItem('palette');if(p&&p!=='default'){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();</script><link rel="stylesheet" href="/wiki/_shell/eb02017b7448fac60509d241b87143e3870d94feb7cbdb51c1eef2bd8a2d54a1.css"></head><body><link rel="preload" as="image" href="/brand/huayun-icon.svg"><main class="history-view article-view"><div id="article-site-header" data-active-section="history" style="display:contents"><header class="topbar"><div class="topbar-leading"><a href="/" class="brand" aria-label="华润赢首页"><img class="brand-mark" src="/brand/huayun-icon.svg" alt="" width="28" height="28" loading="eager" aria-hidden="true"><span class="brand-name">华润赢</span></a></div><nav class="site-sections" aria-label="主要栏目"><a href="/">应用</a><a href="/vps">VPS</a><a href="/jichang">机场</a><a href="/history" aria-current="page" class="active">纪事</a><a href="/wiki">百科</a></nav><div class="topbar-end"><div class="topbar-actions"><a href="/download" class="topbar-client-download" aria-label="下载华润赢客户端" title="下载华润赢客户端"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-smartphone topbar-client-download-icon" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#smartphone-download"></use></svg><span class="topbar-client-download-label"><span class="topbar-client-download-prefix">下载本站</span>客户端</span></a><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" class="topbar-social-link topbar-x-link" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span class="topbar-social-label">Twitter</span></a><a aria-label="Telegram 群组 @hunrunwin" class="topbar-social-link topbar-tg-group" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank" title="加入 Telegram 群组 @hunrunwin 交流使用经验与反馈建议"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">群组</span></a><a aria-label="Telegram 频道 @huarunying" class="topbar-social-link topbar-tg-channel" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank" title="关注 Telegram 频道 @huarunying 获取客户端版本更新"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">频道</span></a><div class="palette-selector-wrap"><button aria-expanded="false" aria-haspopup="true" aria-label="主题与配色设置" class="topbar-icon-btn palette-toggle-btn " title="当前：经典蓝 · 浅色（点击设置）" type="button"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-palette palette-toggle-icon-desktop" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#palette"></use></svg><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-ellipsis palette-toggle-icon-mobile" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#ellipsis"></use></svg></button></div></div></div></header><nav class="mobile-site-tabs" aria-label="底部主要栏目"><a href="/"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-store" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#store"></use></svg></span><span>应用</span></a><a href="/vps"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-cloud" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#cloud"></use></svg></span><span>VPS</span></a><a href="/jichang"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-plane" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#plane"></use></svg></span><span>机场</span></a><a href="/history" aria-current="page"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="2.3" class="lucide lucide-rotate-ccw-clock" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#rotate-ccw-clock"></use></svg></span><span>纪事</span></a><a href="/wiki"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-book-open" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#book-open"></use></svg></span><span>百科</span></a></nav></div><div class="history-page"><div class="article-reading"><a href="/articles" class="article-return"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>返回文章</a><div class="article-content">
+      <article>
+        <header>
+          <p class="eyebrow">macOS · FlClash 配置教程</p>
+          <h1>FlClash 链式代理教程：机场订阅搭配后置节点</h1>
+          <p class="meta">FlClash · 翻墙应用商店 · <time datetime="2026-10-25">2026 年 10 月 25 日</time></p>
+        </header>
+
+<p class="lead">在 FlClash 中给后置节点设置“拨号代理”，可以让机场线路负责连接后置服务器，再由后置节点访问目标网站：</p>
+<pre><code class="language-text">本机 → 机场节点（前置）→ 后置节点 → 目标网站</code></pre>
+<p>本文将机场保存为普通订阅，在自定义配置中通过<strong>「代理集」引用它</strong>。机场节点可以自动更新，后置节点、策略组和拨号关系独立保存在自定义配置中。全程通过应用界面操作。</p>
+<nav class="toc" aria-label="文章目录"><div class="toc-label">阅读导航</div><ol><li><a href="#post-node">一、先创建后置节点</a></li><li><a href="#import-airport">二、添加机场订阅，开启自动更新</a></li><li><a href="#front-airport">三、在自定义配置中引用机场代理集</a></li><li><a href="#output-groups">四、创建出口选择组</a></li><li><a href="#dialer">五、为后置节点设置拨号代理</a></li><li><a href="#routing">六、添加分流规则</a></li><li><a href="#select-nodes">七、选用自定义配置并选择线路</a></li><li><a href="#updates">八、更新机场节点</a></li><li><a href="#troubleshooting">九、验证与排错</a></li></ol></nav>
+<section id="post-node" aria-labelledby="post-node-title"><h2 id="post-node-title">一、先创建后置节点</h2>
+<p>打开底部的 <strong>工具 → 自定义配置资源 → 代理</strong>，点击添加按钮，进入“添加代理”。这一步先把后置节点保存在本地代理资源中。</p>
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/01-custom-resources.jpg" aria-label="放大截图：工具中的自定义配置资源，可进入代理管理"><img src="/articles/flclash-proxy-chain/images/01-custom-resources.jpg" width="380" height="807" alt="工具中的自定义配置资源，可进入代理管理" loading="lazy" decoding="async"></a><figcaption>工具中的自定义配置资源，可进入代理管理</figcaption></figure>
+<p>如果手里已经有节点分享链接，点击添加面板右上角的 <strong>快速编辑</strong> 图标，将整条 <code>vless://…</code> 链接粘贴进去，点击“确定”，让 FlClash 解析成表单。这里输入的是节点分享链接，不是手写配置文件。</p>
+<p>下面是一条完全虚构的格式示例，不能用于连接：</p>
+<pre><code class="language-text">vless://00000000-0000-4000-8000-000000000001@exit.example.invalid:443?encryption=none&amp;security=reality&amp;sni=exit.example.invalid&amp;fp=chrome&amp;pbk=Fh5dDnwvMP5qai6-pD9VwAeELx5DWkwC3mOVV7FoPXo&amp;sid=1234abcd&amp;type=tcp&amp;flow=xtls-rprx-vision#%E5%90%8E%E7%BD%AE%E8%8A%82%E7%82%B9%EF%BC%88%E7%A4%BA%E4%BE%8B%EF%BC%89
+</code></pre>
+<p>解析后核对名称、服务器、端口、UUID，以及网络、TLS、SNI、Reality 公钥、Short ID、客户端指纹和 Flow。实际值应与节点提供者给出的资料一致，不要把示例参数套到自己的服务器上。</p>
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/03-demo-node-form.jpg" aria-label="放大截图：后置节点基础表单，使用虚构服务器与 UUID"><img src="/articles/flclash-proxy-chain/images/03-demo-node-form.jpg" width="380" height="807" alt="后置节点基础表单，使用虚构服务器与 UUID" loading="lazy" decoding="async"></a><figcaption>后置节点基础表单，使用虚构服务器与 UUID</figcaption></figure>
+<details>
+<summary>查看 VLESS Reality 选项的界面截图</summary>
+
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/04-demo-reality-options.jpg" aria-label="放大截图：Reality 选项，所有连接资料均为虚构值"><img src="/articles/flclash-proxy-chain/images/04-demo-reality-options.jpg" width="380" height="807" alt="Reality 选项，所有连接资料均为虚构值" loading="lazy" decoding="async"></a><figcaption>Reality 选项，所有连接资料均为虚构值</figcaption></figure>
+</details>
+
+<p>确认后点击右上角的 <strong>对勾</strong> 保存。本文将它命名为 <code>后置节点（示例）</code>。</p>
+</section>
+<section id="import-airport" aria-labelledby="import-airport-title"><h2 id="import-airport-title">二、添加机场订阅，开启自动更新</h2>
+<p>打开底部 <strong>配置 → ＋ → 链接</strong>，填写机场名称和 Clash/Mihomo 订阅地址，点击右上角<strong>对勾</strong>保存。本文命名为 <code>机场订阅（示例）</code>。</p>
+<p>截图中的订阅由本机提供，地址与节点均为虚构数据；实际操作填写自己的机场订阅地址。</p>
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/06-airport-subscription-link.jpg" aria-label="放大截图：通过链接添加普通机场订阅，截图使用本机测试地址"><img src="/articles/flclash-proxy-chain/images/06-airport-subscription-link.jpg" width="380" height="807" alt="通过链接添加普通机场订阅，截图使用本机测试地址" loading="lazy" decoding="async"></a><figcaption>通过链接添加普通机场订阅，截图使用本机测试地址</figcaption></figure>
+<p>回到配置列表，<strong>右键机场条目 → 编辑</strong>，确认<strong>自动更新</strong>已开启，再按需要设置更新间隔。截图中为 <strong>1440 分钟</strong>，即一天；点击右上角对勾保存。</p>
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/07-airport-auto-update.jpg" aria-label="放大截图：普通机场订阅开启自动更新，更新间隔为 1440 分钟"><img src="/articles/flclash-proxy-chain/images/07-airport-auto-update.jpg" width="380" height="807" alt="普通机场订阅开启自动更新，更新间隔为 1440 分钟" loading="lazy" decoding="async"></a><figcaption>普通机场订阅开启自动更新，更新间隔为 1440 分钟</figcaption></figure>
+<p>保留这个机场订阅，后面的自定义配置会引用它。</p>
+</section>
+<section id="front-airport" aria-labelledby="front-airport-title"><h2 id="front-airport-title">三、在自定义配置中引用机场代理集</h2>
+<p>回到 <strong>配置 → ＋ → 自定义</strong>。点击顶部名称旁的下拉菜单，选择<strong>重命名</strong>，将它命名为 <code>链式代理（示例）</code>。</p>
+<p>点击“策略组”右侧的 <strong>＋</strong>，名称填写 <code>前置代理</code>，代理类型保持 <strong>Selector</strong>。</p>
+<p>进入 <strong>添加节点 → 代理集</strong>，勾选 <code>机场订阅（示例）</code>。返回组表单后，应看到机场名称下方标注<strong>代理集</strong>，再点击右上角对勾保存。</p>
+<div class="gallery">
+<figure><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/10-select-airport-provider.jpg" aria-label="放大截图：勾选机场订阅作为代理集"><img src="/articles/flclash-proxy-chain/images/10-select-airport-provider.jpg" width="380" height="807" alt="勾选机场订阅作为代理集" loading="lazy" decoding="async"></a><figcaption>勾选机场订阅作为代理集</figcaption></figure>
+<figure><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/11-front-provider-group.jpg" aria-label="放大截图：前置代理组引用机场代理集，成员随订阅更新"><img src="/articles/flclash-proxy-chain/images/11-front-provider-group.jpg" width="380" height="807" alt="前置代理组引用机场代理集，成员随订阅更新" loading="lazy" decoding="async"></a><figcaption>前置代理组引用机场代理集，成员随订阅更新</figcaption></figure>
+</div>
+<p>这里引用的是订阅中的节点集合，机场增删线路后，组内节点会随之更新。自定义配置中已有合适的前置组时，可以直接复用。</p>
+</section>
+<section id="output-groups" aria-labelledby="output-groups-title"><h2 id="output-groups-title">四、创建出口选择组</h2>
+<p>再点击策略组右侧的 <strong>＋</strong>，名称填写 <code>出口选择</code>，代理类型保持 <strong>Selector</strong>。通过“添加节点”加入两个候选项：</p>
+<ul>
+<li><strong>本地代理 → 后置节点（示例）</strong>。</li>
+<li><strong>策略组 → 前置代理</strong>。</li>
+</ul>
+<p>返回表单，确认这两个成员都在，点击右上角对勾保存。</p>
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/13-output-selector-group.jpg" aria-label="放大截图：出口选择组包含后置节点和前置代理组"><img src="/articles/flclash-proxy-chain/images/13-output-selector-group.jpg" width="380" height="807" alt="出口选择组包含后置节点和前置代理组" loading="lazy" decoding="async"></a><figcaption>出口选择组包含后置节点和前置代理组</figcaption></figure>
+<p>以后在这个组里选择后置节点，就使用链式出口；选择前置代理，就直接使用机场出口。</p>
+</section>
+<section id="dialer" aria-labelledby="dialer-title"><h2 id="dialer-title">五、为后置节点设置拨号代理</h2>
+<p>在自定义配置中打开 <strong>更多 → 拨号代理 → 后置节点（示例）</strong>，选择 <strong>前置代理</strong>。</p>
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/14-post-dialer-front-group.jpg" aria-label="放大截图：后置节点的拨号代理设置为前置代理"><img src="/articles/flclash-proxy-chain/images/14-post-dialer-front-group.jpg" width="380" height="807" alt="后置节点的拨号代理设置为前置代理" loading="lazy" decoding="async"></a><figcaption>后置节点的拨号代理设置为前置代理</figcaption></figure>
+<p>这表示连接后置服务器时，先经过“前置代理”当前选中的机场线路。前置代理组只引用机场订阅，不加入后置节点，避免循环引用。</p>
+<p>如果这里找不到后置节点，先确认上一步已将它加入“出口选择”并保存。</p>
+</section>
+<section id="routing" aria-labelledby="routing-title"><h2 id="routing-title">六、添加分流规则</h2>
+<p>代理集提供机场节点，分流规则在当前自定义配置中维护。这里用<strong>“局域网直连，其余流量走出口选择”</strong>的简单规则演示。</p>
+<ol>
+<li>打开 <strong>规则 → ＋ → 快捷操作</strong>，勾选<strong>局域网直连</strong>，点击对勾保存。</li>
+<li>回到规则页，点击 <strong>＋ → 添加</strong>，将“代理类型”设为 <strong>MATCH</strong>，“分流策略”设为 <strong>出口选择</strong>，点击对勾保存。类型列表可搜索 MATCH。</li>
+<li>点击规则页顶部的<strong>排序</strong>按钮，将 <strong>MATCH 拖到最后</strong>，再点击排序按钮退出。</li>
+</ol>
+<div class="gallery">
+<figure><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/15-lan-direct-preset.jpg" aria-label="放大截图：通过快捷操作添加局域网直连规则"><img src="/articles/flclash-proxy-chain/images/15-lan-direct-preset.jpg" width="380" height="807" alt="通过快捷操作添加局域网直连规则" loading="lazy" decoding="async"></a><figcaption>通过快捷操作添加局域网直连规则</figcaption></figure>
+<figure><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/16-match-output-rule-form.jpg" aria-label="放大截图：添加 MATCH 规则，分流策略选择出口选择"><img src="/articles/flclash-proxy-chain/images/16-match-output-rule-form.jpg" width="380" height="807" alt="添加 MATCH 规则，分流策略选择出口选择" loading="lazy" decoding="async"></a><figcaption>添加 MATCH 规则，分流策略选择出口选择</figcaption></figure>
+</div>
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/17-custom-routing-rules.jpg" aria-label="放大截图：局域网直连规则在前，MATCH 指向出口选择并放在最后"><img src="/articles/flclash-proxy-chain/images/17-custom-routing-rules.jpg" width="380" height="807" alt="局域网直连规则在前，MATCH 指向出口选择并放在最后" loading="lazy" decoding="async"></a><figcaption>局域网直连规则在前，MATCH 指向出口选择并放在最后</figcaption></figure>
+<p>规则从上到下匹配。需要国内直连或按网站分流时，在 MATCH 前添加对应规则。机场原有的策略组和规则不会随着代理集引用一起同步。</p>
+</section>
+<section id="select-nodes" aria-labelledby="select-nodes-title"><h2 id="select-nodes-title">七、选用自定义配置并选择线路</h2>
+<p>回到配置列表，选中 <code>链式代理（示例）</code>，进入底部<strong>代理</strong>页面：</p>
+<ul>
+<li>在<strong>前置代理</strong>中选择一条可用机场线路。</li>
+<li>在<strong>出口选择</strong>中选择<strong>后置节点（示例）</strong>。</li>
+</ul>
+<div class="gallery">
+<figure><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/19-select-live-airport-node.jpg" aria-label="放大截图：前置代理选择机场订阅中的一条线路"><img src="/articles/flclash-proxy-chain/images/19-select-live-airport-node.jpg" width="380" height="807" alt="前置代理选择机场订阅中的一条线路" loading="lazy" decoding="async"></a><figcaption>前置代理选择机场订阅中的一条线路</figcaption></figure>
+<figure><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/20-select-post-exit-node.jpg" aria-label="放大截图：出口选择选中后置节点，启用链式出口"><img src="/articles/flclash-proxy-chain/images/20-select-post-exit-node.jpg" width="380" height="807" alt="出口选择选中后置节点，启用链式出口" loading="lazy" decoding="async"></a><figcaption>出口选择选中后置节点，启用链式出口</figcaption></figure>
+</div>
+<p>换成真实且有效的资料后，在<strong>仪表盘</strong>选择<strong>规则</strong>模式并启动 FlClash，再按自己的使用方式开启系统代理或虚拟网卡，让流量进入客户端。</p>
+</section>
+<section id="updates" aria-labelledby="updates-title"><h2 id="updates-title">八、更新机场节点</h2>
+<p>日常更新的是配置列表中的 <code>机场订阅（示例）</code>。FlClash 会根据订阅的自动更新设置检查更新；需要立即刷新时，<strong>右键机场条目 → 同步</strong>即可。当前配置仍保持选中<strong>链式代理（示例）</strong>。</p>
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/21-sync-airport-subscription.jpg" aria-label="放大截图：同步机场订阅，当前仍选中链式代理自定义配置"><img src="/articles/flclash-proxy-chain/images/21-sync-airport-subscription.jpg" width="380" height="807" alt="同步机场订阅，当前仍选中链式代理自定义配置" loading="lazy" decoding="async"></a><figcaption>同步机场订阅，当前仍选中链式代理自定义配置</figcaption></figure>
+<p>下面是本机测试订阅新增 <code>日本线路 04（示例）</code> 后的结果。执行同步后，“前置代理”组出现了新线路，后置节点的拨号绑定与出口选择都保留。</p>
+<figure class="single-image"><a class="image-link" target="_blank" rel="noopener noreferrer" href="/articles/flclash-proxy-chain/images/22-airport-provider-after-update.jpg" aria-label="放大截图：机场订阅新增第 4 条线路后，前置代理组显示更新后的节点"><img src="/articles/flclash-proxy-chain/images/22-airport-provider-after-update.jpg" width="380" height="807" alt="机场订阅新增第 4 条线路后，前置代理组显示更新后的节点" loading="lazy" decoding="async"></a><figcaption>机场订阅新增第 4 条线路后，前置代理组显示更新后的节点</figcaption></figure>
+<p>自动更新需要 FlClash 能够正常运行和访问订阅。机场节点变化由订阅更新，自定义策略组与分流规则继续由你维护；无需重新导入整份自定义配置。</p>
+</section>
+<section id="troubleshooting" aria-labelledby="troubleshooting-title"><h2 id="troubleshooting-title">九、验证与排错</h2>
+<h3 id="verify">怎样检查是否走了完整代理链？</h3>
+<p>使用真实资料建立一条新连接，访问可信的 IP 查询服务，核对是否为后置节点的出口。同时在 <strong>工具 → 实时连接</strong> 查看该请求命中的规则、策略和代理链。</p>
+<h3>订阅更新了，前置组却看不到新节点</h3>
+<p>先确认机场订阅同步成功，再检查前置组内引用的是<strong>代理集</strong>。如果加入的是“本地代理”中的机场节点副本，它们不会随普通订阅更新。组内设置了筛选时，也要检查新节点是否被过滤。</p>
+<h3>网站显示的仍是机场 IP</h3>
+<p>确认“出口选择”实际选中了后置节点，并检查请求命中的规则。切换后重新建立连接，避免旧的长连接继续沿用之前的路径。</p>
+<h3>怎样临时改回机场出口？</h3>
+<p>在“出口选择”中改选<strong>前置代理</strong>。需要恢复链式出口时，再选回后置节点。</p>
+<h3>后置节点无法连接</h3>
+<p>先确认前置机场线路可用，再核对后置服务器地址、端口、认证参数，以及 Reality 的 SNI、公钥、Short ID、指纹和 Flow；最后检查拨号代理是否仍指向前置代理组。</p>
+<hr>
+<p><strong>截图说明：</strong> 截图来自本机 FlClash，订阅、服务器和认证参数均为虚构数据。本次验证了订阅同步后节点列表刷新与链式设置保留，未进行真实代理连通性测试。</p>
+</section>
+      </article>
+    <dialog id="image-viewer" aria-label="截图查看器" aria-describedby="viewer-caption">
+      <div class="viewer-top"><span id="viewer-count"></span><button id="viewer-close" type="button" autofocus="">关闭 ×</button></div>
+      <img id="viewer-image" alt="">
+      <p id="viewer-caption"></p>
+      <div class="viewer-controls">
+        <button id="viewer-prev" type="button" aria-label="上一张截图">← 上一张</button>
+        <a id="viewer-original" target="_blank" rel="noopener noreferrer">查看原图</a>
+        <button id="viewer-next" type="button" aria-label="下一张截图">下一张 →</button>
+      </div>
+    </dialog><script>
+      (() => {
+        const viewer = document.getElementById('image-viewer');
+        if (typeof viewer.showModal !== 'function') return;
+        const links = Array.from(document.querySelectorAll('.image-link'));
+        const image = document.getElementById('viewer-image');
+        const caption = document.getElementById('viewer-caption');
+        const count = document.getElementById('viewer-count');
+        const original = document.getElementById('viewer-original');
+        let activeIndex = 0;
+        const show = (index) => {
+          activeIndex = (index + links.length) % links.length;
+          const link = links[activeIndex];
+          image.src = link.href;
+          image.alt = link.querySelector('img').alt;
+          caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
+          count.textContent = (activeIndex + 1) + ' / ' + links.length;
+          original.href = link.href;
+        };
+        links.forEach((link, index) => {
+          link.addEventListener('click', (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            show(index);
+            viewer.showModal();
+          });
+        });
+        document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+        document.getElementById('viewer-prev').addEventListener('click', () => show(activeIndex - 1));
+        document.getElementById('viewer-next').addEventListener('click', () => show(activeIndex + 1));
+        viewer.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') { event.preventDefault(); show(activeIndex - 1); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); show(activeIndex + 1); }
+        });
+        viewer.addEventListener('click', (event) => {
+          const rect = viewer.getBoundingClientRect();
+          if (event.target === viewer && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) viewer.close();
+        });
+      })();
+    </script></div></div><footer class="site-footer"><div><h2>关于这份目录</h2><p>依据项目说明、应用官网及商店页面整理。本站不提供代理节点、订阅配置或破解软件，也不托管、镜像或重新分发安装包。</p><p class="analytics-notice">使用无 Cookie 的匿名统计，不建立个人画像。<!-- --> <a href="/privacy">查看隐私说明</a> · <span>加入 Telegram 群组<!-- --> <a class="footer-tg-mention" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank">@hunrunwin</a> <!-- -->交流使用经验</span> · <span>关注 Telegram 频道<!-- --> <a class="footer-tg-mention" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank">@huarunying</a> <!-- -->接收客户端最新版本推送</span></p></div><nav aria-label="网站说明"><a href="/about">关于本站</a><a href="/editorial-policy">编辑与收录标准</a><a href="/corrections">投稿与纠错</a><a href="/privacy">隐私政策</a><a href="/terms">使用条款</a><div class="site-footer-community"><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span>Twitter</span></a><a class="site-footer-tg-link" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 群组</span></a><a class="site-footer-tg-link" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 频道</span></a></div></nav></footer></div></main><script defer="" src="/wiki/_shell/9b07158a6c9c2c0b9cb350bc37c403c3d9349656049cf29cc562823fcf3e4fb6.js"></script></body></html>

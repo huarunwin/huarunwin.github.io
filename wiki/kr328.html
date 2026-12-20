@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kr328：Clash for Android 核心开发者 · 翻墙应用商店</title><meta name="description" content="Kr328 的公开技术身份与项目记录。本文依据公开账号、仓库、文档、提交和发行来源整理，不推测现实身份或私人经历。"><link rel="canonical" href="https://huarun.win/wiki/kr328"><meta name="robots" content="noindex, follow"><meta name="googlebot" content="noindex, follow"><meta property="og:type" content="article"><meta property="og:title" content="Kr328：Clash for Android 核心开发者"><meta property="og:description" content="Kr328 的公开技术身份与项目记录。本文依据公开账号、仓库、文档、提交和发行来源整理，不推测现实身份或私人经历。"><meta property="og:url" content="https://huarun.win/wiki/kr328"><meta property="og:site_name" content="华润赢·翻墙应用商店"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://huarun.win/apple-touch-icon.png"><meta property="og:image:alt" content="华润赢·翻墙应用商店"><meta property="article:published_time" content="2026-10-02"><meta property="article:modified_time" content="2026-11-14"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Kr328：Clash for Android 核心开发者"><meta name="twitter:description" content="Kr328 的公开技术身份与项目记录。本文依据公开账号、仓库、文档、提交和发行来源整理，不推测现实身份或私人经历。"><meta name="twitter:image" content="https://huarun.win/apple-touch-icon.png"><meta name="twitter:image:alt" content="华润赢·翻墙应用商店"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://huarun.win/wiki/kr328#article","url":"https://huarun.win/wiki/kr328","name":"Kr328：Clash for Android 核心开发者","description":"Kr328 的公开技术身份与项目记录。本文依据公开账号、仓库、文档、提交和发行来源整理，不推测现实身份或私人经历。","inLanguage":"zh-CN","headline":"Kr328：Clash for Android 核心开发者","datePublished":"2026-10-02","dateModified":"2026-11-14","image":"https://huarun.win/apple-touch-icon.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://huarun.win/wiki/kr328"},"publisher":{"@type":"Organization","name":"华润赢·翻墙应用商店","url":"https://huarun.win/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://huarun.win/"},{"@type":"ListItem","position":2,"name":"百科","item":"https://huarun.win/wiki"},{"@type":"ListItem","position":3,"name":"Kr328：Clash for Android 核心开发者","item":"https://huarun.win/wiki/kr328"}]}]}</script><link rel="icon" href="/favicon.svg?v=huayun-1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=huayun-1"><script>(function(){try{var a=location.pathname==='/corrections/app'||location.pathname==='/corrections/app/';if(a)document.documentElement.classList.add('huarun-client-page');var t=a?new URLSearchParams(location.search).get('theme'):localStorage.getItem('theme');if(a&&t!=='dark'&&t!=='light')t=null;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d)){document.documentElement.classList.add('dark');}if(a)return;var p=localStorage.getItem('palette');if(p&&p!=='default'){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();</script><link rel="stylesheet" href="/wiki/_shell/eb02017b7448fac60509d241b87143e3870d94feb7cbdb51c1eef2bd8a2d54a1.css"></head><body><link rel="preload" as="image" href="/brand/huayun-icon.svg"><main class="history-view article-view wiki-view"><div id="article-site-header" data-active-section="wiki" style="display:contents"><header class="topbar"><div class="topbar-leading"><a href="/" class="brand" aria-label="华润赢首页"><img class="brand-mark" src="/brand/huayun-icon.svg" alt="" width="28" height="28" loading="eager" aria-hidden="true"><span class="brand-name">华润赢</span></a></div><nav class="site-sections" aria-label="主要栏目"><a href="/">应用</a><a href="/vps">VPS</a><a href="/jichang">机场</a><a href="/history">纪事</a><a href="/wiki" aria-current="page" class="active">百科</a></nav><div class="topbar-end"><div class="topbar-actions"><a href="/download" class="topbar-client-download" aria-label="下载华润赢客户端" title="下载华润赢客户端"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-smartphone topbar-client-download-icon" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#smartphone-download"></use></svg><span class="topbar-client-download-label"><span class="topbar-client-download-prefix">下载本站</span>客户端</span></a><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" class="topbar-social-link topbar-x-link" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span class="topbar-social-label">Twitter</span></a><a aria-label="Telegram 群组 @hunrunwin" class="topbar-social-link topbar-tg-group" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank" title="加入 Telegram 群组 @hunrunwin 交流使用经验与反馈建议"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">群组</span></a><a aria-label="Telegram 频道 @huarunying" class="topbar-social-link topbar-tg-channel" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank" title="关注 Telegram 频道 @huarunying 获取客户端版本更新"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">频道</span></a><div class="palette-selector-wrap"><button aria-expanded="false" aria-haspopup="true" aria-label="主题与配色设置" class="topbar-icon-btn palette-toggle-btn " title="当前：经典蓝 · 浅色（点击设置）" type="button"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-palette palette-toggle-icon-desktop" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#palette"></use></svg><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-ellipsis palette-toggle-icon-mobile" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#ellipsis"></use></svg></button></div></div></div></header><nav class="mobile-site-tabs" aria-label="底部主要栏目"><a href="/"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-store" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#store"></use></svg></span><span>应用</span></a><a href="/vps"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-cloud" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#cloud"></use></svg></span><span>VPS</span></a><a href="/jichang"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-plane" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#plane"></use></svg></span><span>机场</span></a><a href="/history"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-rotate-ccw-clock" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#rotate-ccw-clock"></use></svg></span><span>纪事</span></a><a href="/wiki" aria-current="page"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="2.3" class="lucide lucide-book-open" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#book-open"></use></svg></span><span>百科</span></a></nav></div><div class="wiki-layout"><div class="history-page wiki-page"><aside class="wiki-sidebar wiki-sidebar-toc" aria-label="词条阅读导航"><details class="wiki-sidebar-toc-disclosure" open=""><summary class="wiki-sidebar-toc-summary"><span>目录</span><span class="wiki-sidebar-toc-action" aria-hidden="true"></span></summary><div class="wiki-sidebar-toc-slot"><nav class="toc" id="toc" aria-label="文章目录"><div class="toc-label">目录</div><ol><li><a href="#01-%E8%AF%8D%E6%9D%A1%E6%A6%82%E8%A7%88%E4%B8%8E%E5%85%AC%E5%BC%80%E8%BA%AB%E4%BB%BD">01 · 词条概览与公开身份</a><ol><li><a href="#%E6%A0%B8%E5%BF%83%E5%AE%9A%E4%BD%8D">核心定位</a></li></ol></li><li><a href="#02-%E6%8A%80%E6%9C%AF%E8%B4%A1%E7%8C%AE%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%BC%94%E8%BF%9B">02 · 技术贡献与项目演进</a></li><li><a href="#03-%E4%BB%A3%E8%A1%A8%E9%A1%B9%E7%9B%AE%E4%B8%8E%E7%94%9F%E6%80%81">03 · 代表项目与生态</a></li><li><a href="#04-%E5%85%AC%E5%BC%80%E6%97%B6%E9%97%B4%E7%BA%BF">04 · 公开时间线</a><ol><li><a href="#2020-03-26-%E5%BC%80%E6%BA%90%E5%BA%95%E5%B1%82-tun-%E8%BD%AC%E5%8F%91%E5%B7%A5%E5%85%B7-tun2socket">2020-03-26 · 开源底层 TUN 转发工具 tun2socket</a></li><li><a href="#2020-04-10-%E5%8F%91%E5%B8%83-clash-for-android-%E9%A6%96%E6%89%B9%E5%85%AC%E5%BC%80%E7%A8%B3%E5%AE%9A%E7%89%88">2020-04-10 · 发布 Clash for Android 首批公开稳定版</a></li><li><a href="#2020-11-05-%E6%95%B4%E5%90%88-fake-ip-%E4%B8%8E%E5%8E%9F%E7%94%9F-tun-%E6%A8%A1%E5%BC%8F">2020-11-05 · 整合 Fake-IP 与原生 TUN 模式</a></li><li><a href="#2021-05-15-clash-for-android-%E6%9E%B6%E6%9E%84%E5%BD%93%E5%89%8D%E9%87%8D%E6%96%B0%E5%AE%9E%E7%8E%B0">2021-05-15 · Clash for Android 架构当前重新实现</a></li><li><a href="#2021-05-16-%E5%BC%95%E5%85%A5%E8%87%AA%E7%A0%94-kaidl-kotlin-binder-%E7%BC%96%E8%AF%91%E5%99%A8">2021-05-16 · 引入自研 kaidl Kotlin Binder 编译器</a></li><li><a href="#2021-05-21-%E5%BC%95%E5%85%A5-lwip-%E5%8D%8F%E8%AE%AE%E6%A0%88%E6%9B%BF%E4%BB%A3%E5%8E%9F%E7%94%9F%E5%86%85%E6%A0%B8%E7%BD%91%E7%BB%9C%E8%BD%AC%E5%8F%91">2021-05-21 · 引入 lwIP 协议栈替代原生内核网络转发</a></li><li><a href="#2021-06-20-%E4%B8%8A%E6%9E%B6-google-play-%E5%95%86%E5%BA%97%E5%B9%B6%E6%8E%A8%E5%87%BA-foss-%E9%BB%98%E8%AE%A4%E6%9E%84%E5%BB%BA">2021-06-20 · 上架 Google Play 商店并推出 FOSS 默认构建</a></li><li><a href="#2021-09-11-%E9%87%8D%E6%96%B0%E5%AE%9E%E7%8E%B0%E7%A7%BB%E5%8A%A8%E7%BD%91%E7%BB%9C%E8%87%AA%E5%8A%A8%E6%81%A2%E5%A4%8D%E7%8A%B6%E6%80%81%E6%9C%BA">2021-09-11 · 重新实现移动网络自动恢复状态机</a></li><li><a href="#2021-11-16-%E5%BC%95%E5%85%A5%E7%86%84%E5%B1%8F%E4%BC%91%E7%9C%A0%E6%84%9F%E7%9F%A5">2021-11-16 · 引入熄屏休眠感知</a></li><li><a href="#2022-04-14-%E5%AE%9E%E8%A3%85-tun2socket-%E9%9B%B6%E6%8B%B7%E8%B4%9D%E6%94%AF%E6%8C%81">2022-04-14 · 实装 tun2socket 零拷贝支持</a></li><li><a href="#2022-04-20-%E5%AE%9E%E8%A3%85%E7%BD%91%E7%BB%9C%E9%87%8D%E7%BD%AE%E5%8D%B3%E6%97%B6%E8%BF%9E%E6%8E%A5%E7%86%94%E6%96%AD%E6%9C%BA%E5%88%B6">2022-04-20 · 实装网络重置即时连接熔断机制</a></li><li><a href="#2022-06-07-clashmetaforandroid-%E7%A4%BE%E5%8C%BA%E5%88%86%E6%94%AF%E4%BB%93%E5%BA%93%E5%88%9B%E5%BB%BA">2022-06-07 · ClashMetaForAndroid 社区分支仓库创建</a></li><li><a href="#2022-11-17-%E5%8F%91%E5%B8%83-cfa-v2-5-12-%E6%9C%80%E7%BB%88%E7%A8%B3%E5%AE%9A%E7%89%88%E6%9C%AC%E6%9E%84%E5%BB%BA">2022-11-17 · 发布 CFA v2.5.12 最终稳定版本构建</a></li><li><a href="#2023-11-03-%E5%88%A0%E9%99%A4-github-%E4%BB%93%E5%BA%93%E5%B9%B6%E4%BB%8E-google-play-%E4%B8%8B%E6%9E%B6">2023-11-03 · 删除 GitHub 仓库并从 Google Play 下架</a></li></ol></li><li><a href="#05-%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">05 · 参考资料</a></li><li><a href="#06-%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%BE%B9%E7%95%8C">06 · 来源与边界</a></li></ol></nav></div></details></aside><div class="wiki-main-column"><div class="article-reading"><a href="/wiki" class="article-return"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>返回百科</a><div class="article-content"><article class="markdown-body"><header><p class="eyebrow">人物百科</p><h1>Kr328<span class="subtitle">Clash for Android 核心开发者</span></h1><p class="meta">翻墙应用商店 · <time datetime="2026-10-02">2026-10-02</time> · 更新于 <time datetime="2026-11-14">2026-11-14</time></p><div class="badge-group"><span class="badge">客户端与生态</span><span class="badge">早期贡献者与核心开发者</span></div></header><p id="p-b24d2926daa2"><a href="/wiki">返回百科</a><a class="article-permalink article-paragraph-link" href="#p-b24d2926daa2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<blockquote>
+<p id="p-28f8fe64f949"><strong>条目导读</strong><a class="article-permalink article-paragraph-link" href="#p-28f8fe64f949" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-ec22bd4db76e">本条目记录 Kr328 的公开技术身份、已核验项目、公开时间线和来源边界。<a class="article-permalink article-paragraph-link" href="#p-ec22bd4db76e" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-0f92152455b3"><strong>阅读路径</strong>：按“概览 → 技术贡献 → 项目与生态 → 时间线 → 来源与边界”阅读；事实和判断以正文标注的公开来源为准。<a class="article-permalink article-paragraph-link" href="#p-0f92152455b3" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+</blockquote>
+<h2 id="01-词条概览与公开身份">01 · 词条概览与公开身份<a class="article-permalink article-heading-link" href="#01-%E8%AF%8D%E6%9D%A1%E6%A6%82%E8%A7%88%E4%B8%8E%E5%85%AC%E5%BC%80%E8%BA%AB%E4%BB%BD" aria-label="链接到章节：01 · 词条概览与公开身份" title="链接到章节：01 · 词条概览与公开身份"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<ul>
+<li><strong>公开署名</strong>：Kr328</li>
+<li><strong>技术角色</strong>：Clash for Android 核心开发者</li>
+<li><strong>所属类别</strong>：客户端与生态</li>
+<li><strong>公开活跃时期</strong>：2019 — 2023</li>
+<li><strong>公开别名</strong>：K大</li>
+<li><strong>公开入口</strong>：
+<ul>
+<li><a href="https://github.com/Kr328" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="核心定位">核心定位<a class="article-permalink article-heading-link" href="#%E6%A0%B8%E5%BF%83%E5%AE%9A%E4%BD%8D" aria-label="链接到章节：核心定位" title="链接到章节：核心定位"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-1cc7d780e93b"><strong>公开技术角色：Clash for Android 核心开发者</strong><a class="article-permalink article-paragraph-link" href="#p-1cc7d780e93b" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-663653486fb2">公开资料将 Kr328 记录为 Clash for Android 核心开发者。具体项目、技术贡献和时间点以本页的项目、时间线和参考资料中的来源为准。<a class="article-permalink article-paragraph-link" href="#p-663653486fb2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="02-技术贡献与项目演进">02 · 技术贡献与项目演进<a class="article-permalink article-heading-link" href="#02-%E6%8A%80%E6%9C%AF%E8%B4%A1%E7%8C%AE%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%BC%94%E8%BF%9B" aria-label="链接到章节：02 · 技术贡献与项目演进" title="链接到章节：02 · 技术贡献与项目演进"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<p id="p-060b3b1e81fb">本节依据公开时间线和来源记录归纳已核验的技术工作；具体日期、项目和来源以公开时间线为准。<a class="article-permalink article-paragraph-link" href="#p-060b3b1e81fb" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<ul>
+<li><strong>2020-03-26 · 开源底层 TUN 转发工具 tun2socket</strong>：推送初始根提交 74c8a6e 开源 tun2socket，利用内核网络栈将 TUN 虚拟网卡报文较高性能重定向至 Socket。（来源记录：<code>src-tun2socket-root-commit</code>、<code>src-tun2socket-repo</code>）</li>
+<li><strong>2020-04-10 · 发布 Clash for Android 首批公开稳定版</strong>：确立纯原生 Android 交互设计，支持规则分流、节点延迟彩色测速与订阅管理。（来源记录：<code>src-cfa-archive</code>）</li>
+<li><strong>2020-11-05 · 整合 Fake-IP 与原生 TUN 模式</strong>：降低移动网络环境下的建连延迟与设备待机耗电，消除锁屏断连痛点。（来源记录：<code>src-cfa-archive</code>）</li>
+<li><strong>2021-05-15 · Clash for Android 架构当前重新实现</strong>：推送提交 07e8afa 开启工程架构当前，确立多模块工程体系与旧版本数据库平滑迁移模块。（来源记录：<code>src-cmfa-root-commit</code>）</li>
+<li><strong>2021-05-16 · 引入自研 kaidl Kotlin Binder 编译器</strong>：推送提交 d48b15a 内联自研 kaidl 编译器，利用 KSP 实现纯 Kotlin 跨进程 Binder IPC 通信与双进程解耦。（来源记录：<code>src-cmfa-kaidl-commit</code>、<code>src-kaidl-repo</code>）</li>
+<li><strong>2021-05-21 · 引入 lwIP 协议栈替代原生内核网络转发</strong>：推送提交 7381b78 为核心引入嵌入式 lwIP 网络协议栈，优化小包解构效率并降低移动端内存抖动。（来源记录：<code>src-cmfa-lwip-commit</code>）</li>
+<li><strong>2021-06-20 · 上架 Google Play 商店并推出 FOSS 默认构建</strong>：为海内外 Android 用户提供便于官方分发渠道，下载量随后突破百万级，并分离出无闭源跟踪器的 FOSS 开源版本。（来源记录：<code>src-google-play-cfa</code>）</li>
+<li><strong>2021-09-11 · 重新实现移动网络自动恢复状态机</strong>：推送提交 b07f70a 优化网络状态变更监听，消除 Wi-Fi 与移动蜂窝网络切换时重新加载配置引发的闪断假死。（来源记录：<code>src-cmfa-network-changed-commit</code>）</li>
+<li><strong>2021-11-16 · 引入熄屏休眠感知</strong>：推送提交 c7cb1da 在屏幕熄灭时停用网络状态观察模块，适配 Android Doze 低功耗待机模式。（来源记录：<code>src-cmfa-screen-off-commit</code>）</li>
+<li><strong>2022-04-14 · 实装 tun2socket 零拷贝支持</strong>：推送提交 20bdf17 在 tun2socket 中实装零拷贝传输，消除用户态与内核态间冗余内存复制开销。（来源记录：<code>src-cmfa-zerocopy-commit</code>）</li>
+<li><strong>2022-04-20 · 实装网络重置即时连接熔断机制</strong>：推送提交 bf59ead 在网络重置时主动断开所有现存套接字，消除移动基站切换产生的残留死链接。（来源记录：<code>src-cmfa-close-reset-commit</code>）</li>
+<li><strong>2022-06-07 · ClashMetaForAndroid 社区分支仓库创建</strong>：GitHub 记录 MetaCubeX 社区于此日创建仓库，以 CFA 开源工程为基础适配 Clash.Meta 核心。（来源记录：<code>src-cmfa-repo-metadata</code>、<code>src-cmfa-repo</code>）</li>
+<li><strong>2022-11-17 · 发布 CFA v2.5.12 最终稳定版本构建</strong>：推送提交 8506303 并发布 v2.5.12 标签，精细调优 MTU 并更新隐私策略，成为作者亲手维护的绝版发行版。（来源记录：<code>src-cmfa-v2512-commit</code>、<code>src-cfa-v2512-release</code>）</li>
+<li><strong>2023-11-03 · 删除 GitHub 仓库并从 Google Play 下架</strong>：同期记录显示，Kr328 删除仓库并下架应用；与原版核心删库同为北京时间 11 月 3 日，不据此推断因果关系。（来源记录：<code>src-clash-repository-changes</code>）</li>
+</ul>
+<h2 id="03-代表项目与生态">03 · 代表项目与生态<a class="article-permalink article-heading-link" href="#03-%E4%BB%A3%E8%A1%A8%E9%A1%B9%E7%9B%AE%E4%B8%8E%E7%94%9F%E6%80%81" aria-label="链接到章节：03 · 代表项目与生态" title="链接到章节：03 · 代表项目与生态"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<ul>
+<li><strong><a href="https://web.archive.org/web/20231103071433/https://github.com/Kr328/ClashForAndroid" target="_blank" rel="noopener noreferrer">Clash for Android (CFA)</a></strong>：基于 Android VpnService 与 Clash 核心构建的国民级 Android 规则代理客户端</li>
+<li><strong><a href="https://github.com/Kr328/tun2socket" target="_blank" rel="noopener noreferrer">tun2socket</a></strong>：利用内核网络协议栈将 TUN 设备数据包较高性能重定向至 Socket 的底层网络库</li>
+<li><strong><a href="https://github.com/Kr328/kaidl" target="_blank" rel="noopener noreferrer">kaidl</a></strong>：基于 Google KSP 与 Kotlinpoet 构建的当前 Kotlin Android Binder IPC 代码生成器</li>
+<li><strong><a href="https://github.com/Kr328" target="_blank" rel="noopener noreferrer">Android 系统底层开发者模块</a></strong>：包含 Riru-ClipboardWhitelist、Riru-IFWEnhance 等针对系统进程与沙盒机制的底层探索</li>
+</ul>
+<p id="p-ac6c8536f9d9"><strong>关联内核纪事记录</strong>：<code>clash-repositories-change</code><a class="article-permalink article-paragraph-link" href="#p-ac6c8536f9d9" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-9ec31d36204e"><strong>关联客户端纪事记录</strong>：<code>clash-meta-for-android-created</code>、<code>clash-client-ecosystem-change</code><a class="article-permalink article-paragraph-link" href="#p-9ec31d36204e" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="04-公开时间线">04 · 公开时间线<a class="article-permalink article-heading-link" href="#04-%E5%85%AC%E5%BC%80%E6%97%B6%E9%97%B4%E7%BA%BF" aria-label="链接到章节：04 · 公开时间线" title="链接到章节：04 · 公开时间线"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<h3 id="2020-03-26-开源底层-tun-转发工具-tun2socket">2020-03-26 · 开源底层 TUN 转发工具 tun2socket<a class="article-permalink article-heading-link" href="#2020-03-26-%E5%BC%80%E6%BA%90%E5%BA%95%E5%B1%82-tun-%E8%BD%AC%E5%8F%91%E5%B7%A5%E5%85%B7-tun2socket" aria-label="链接到章节：2020-03-26 · 开源底层 TUN 转发工具 tun2socket" title="链接到章节：2020-03-26 · 开源底层 TUN 转发工具 tun2socket"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-f332d2d000b8">推送初始根提交 74c8a6e 开源 tun2socket，利用内核网络栈将 TUN 虚拟网卡报文较高性能重定向至 Socket。<a class="article-permalink article-paragraph-link" href="#p-f332d2d000b8" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-cdefd561cbd7">来源记录：<code>src-tun2socket-root-commit</code>、<code>src-tun2socket-repo</code><a class="article-permalink article-paragraph-link" href="#p-cdefd561cbd7" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2020-04-10-发布-clash-for-android-首批公开稳定版">2020-04-10 · 发布 Clash for Android 首批公开稳定版<a class="article-permalink article-heading-link" href="#2020-04-10-%E5%8F%91%E5%B8%83-clash-for-android-%E9%A6%96%E6%89%B9%E5%85%AC%E5%BC%80%E7%A8%B3%E5%AE%9A%E7%89%88" aria-label="链接到章节：2020-04-10 · 发布 Clash for Android 首批公开稳定版" title="链接到章节：2020-04-10 · 发布 Clash for Android 首批公开稳定版"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-d4ca1f9aff25">确立纯原生 Android 交互设计，支持规则分流、节点延迟彩色测速与订阅管理。<a class="article-permalink article-paragraph-link" href="#p-d4ca1f9aff25" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-9be67909ef1a">来源记录：<code>src-cfa-archive</code><a class="article-permalink article-paragraph-link" href="#p-9be67909ef1a" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2020-11-05-整合-fake-ip-与原生-tun-模式">2020-11-05 · 整合 Fake-IP 与原生 TUN 模式<a class="article-permalink article-heading-link" href="#2020-11-05-%E6%95%B4%E5%90%88-fake-ip-%E4%B8%8E%E5%8E%9F%E7%94%9F-tun-%E6%A8%A1%E5%BC%8F" aria-label="链接到章节：2020-11-05 · 整合 Fake-IP 与原生 TUN 模式" title="链接到章节：2020-11-05 · 整合 Fake-IP 与原生 TUN 模式"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-cd352ac544a2">降低移动网络环境下的建连延迟与设备待机耗电，消除锁屏断连痛点。<a class="article-permalink article-paragraph-link" href="#p-cd352ac544a2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-9be67909ef1a-2">来源记录：<code>src-cfa-archive</code><a class="article-permalink article-paragraph-link" href="#p-9be67909ef1a-2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2021-05-15-clash-for-android-架构当前重新实现">2021-05-15 · Clash for Android 架构当前重新实现<a class="article-permalink article-heading-link" href="#2021-05-15-clash-for-android-%E6%9E%B6%E6%9E%84%E5%BD%93%E5%89%8D%E9%87%8D%E6%96%B0%E5%AE%9E%E7%8E%B0" aria-label="链接到章节：2021-05-15 · Clash for Android 架构当前重新实现" title="链接到章节：2021-05-15 · Clash for Android 架构当前重新实现"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-38e42709a3c8">推送提交 07e8afa 开启工程架构当前，确立多模块工程体系与旧版本数据库平滑迁移模块。<a class="article-permalink article-paragraph-link" href="#p-38e42709a3c8" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-7891d2d1facc">来源记录：<code>src-cmfa-root-commit</code><a class="article-permalink article-paragraph-link" href="#p-7891d2d1facc" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2021-05-16-引入自研-kaidl-kotlin-binder-编译器">2021-05-16 · 引入自研 kaidl Kotlin Binder 编译器<a class="article-permalink article-heading-link" href="#2021-05-16-%E5%BC%95%E5%85%A5%E8%87%AA%E7%A0%94-kaidl-kotlin-binder-%E7%BC%96%E8%AF%91%E5%99%A8" aria-label="链接到章节：2021-05-16 · 引入自研 kaidl Kotlin Binder 编译器" title="链接到章节：2021-05-16 · 引入自研 kaidl Kotlin Binder 编译器"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-137546e52726">推送提交 d48b15a 内联自研 kaidl 编译器，利用 KSP 实现纯 Kotlin 跨进程 Binder IPC 通信与双进程解耦。<a class="article-permalink article-paragraph-link" href="#p-137546e52726" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-ffbd5ee3b8f2">来源记录：<code>src-cmfa-kaidl-commit</code>、<code>src-kaidl-repo</code><a class="article-permalink article-paragraph-link" href="#p-ffbd5ee3b8f2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2021-05-21-引入-lwip-协议栈替代原生内核网络转发">2021-05-21 · 引入 lwIP 协议栈替代原生内核网络转发<a class="article-permalink article-heading-link" href="#2021-05-21-%E5%BC%95%E5%85%A5-lwip-%E5%8D%8F%E8%AE%AE%E6%A0%88%E6%9B%BF%E4%BB%A3%E5%8E%9F%E7%94%9F%E5%86%85%E6%A0%B8%E7%BD%91%E7%BB%9C%E8%BD%AC%E5%8F%91" aria-label="链接到章节：2021-05-21 · 引入 lwIP 协议栈替代原生内核网络转发" title="链接到章节：2021-05-21 · 引入 lwIP 协议栈替代原生内核网络转发"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-48a6838723ee">推送提交 7381b78 为核心引入嵌入式 lwIP 网络协议栈，优化小包解构效率并降低移动端内存抖动。<a class="article-permalink article-paragraph-link" href="#p-48a6838723ee" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-4a335c6e3955">来源记录：<code>src-cmfa-lwip-commit</code><a class="article-permalink article-paragraph-link" href="#p-4a335c6e3955" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2021-06-20-上架-google-play-商店并推出-foss-默认构建">2021-06-20 · 上架 Google Play 商店并推出 FOSS 默认构建<a class="article-permalink article-heading-link" href="#2021-06-20-%E4%B8%8A%E6%9E%B6-google-play-%E5%95%86%E5%BA%97%E5%B9%B6%E6%8E%A8%E5%87%BA-foss-%E9%BB%98%E8%AE%A4%E6%9E%84%E5%BB%BA" aria-label="链接到章节：2021-06-20 · 上架 Google Play 商店并推出 FOSS 默认构建" title="链接到章节：2021-06-20 · 上架 Google Play 商店并推出 FOSS 默认构建"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-1d3d1bad41fd">为海内外 Android 用户提供便于官方分发渠道，下载量随后突破百万级，并分离出无闭源跟踪器的 FOSS 开源版本。<a class="article-permalink article-paragraph-link" href="#p-1d3d1bad41fd" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-9037d363d96d">来源记录：<code>src-google-play-cfa</code><a class="article-permalink article-paragraph-link" href="#p-9037d363d96d" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2021-09-11-重新实现移动网络自动恢复状态机">2021-09-11 · 重新实现移动网络自动恢复状态机<a class="article-permalink article-heading-link" href="#2021-09-11-%E9%87%8D%E6%96%B0%E5%AE%9E%E7%8E%B0%E7%A7%BB%E5%8A%A8%E7%BD%91%E7%BB%9C%E8%87%AA%E5%8A%A8%E6%81%A2%E5%A4%8D%E7%8A%B6%E6%80%81%E6%9C%BA" aria-label="链接到章节：2021-09-11 · 重新实现移动网络自动恢复状态机" title="链接到章节：2021-09-11 · 重新实现移动网络自动恢复状态机"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-50ec82d0a26c">推送提交 b07f70a 优化网络状态变更监听，消除 Wi-Fi 与移动蜂窝网络切换时重新加载配置引发的闪断假死。<a class="article-permalink article-paragraph-link" href="#p-50ec82d0a26c" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-5b2ea8ada3db">来源记录：<code>src-cmfa-network-changed-commit</code><a class="article-permalink article-paragraph-link" href="#p-5b2ea8ada3db" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2021-11-16-引入熄屏休眠感知">2021-11-16 · 引入熄屏休眠感知<a class="article-permalink article-heading-link" href="#2021-11-16-%E5%BC%95%E5%85%A5%E7%86%84%E5%B1%8F%E4%BC%91%E7%9C%A0%E6%84%9F%E7%9F%A5" aria-label="链接到章节：2021-11-16 · 引入熄屏休眠感知" title="链接到章节：2021-11-16 · 引入熄屏休眠感知"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-84d2cf6b5b4e">推送提交 c7cb1da 在屏幕熄灭时停用网络状态观察模块，适配 Android Doze 低功耗待机模式。<a class="article-permalink article-paragraph-link" href="#p-84d2cf6b5b4e" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-c3ef48457cda">来源记录：<code>src-cmfa-screen-off-commit</code><a class="article-permalink article-paragraph-link" href="#p-c3ef48457cda" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2022-04-14-实装-tun2socket-零拷贝支持">2022-04-14 · 实装 tun2socket 零拷贝支持<a class="article-permalink article-heading-link" href="#2022-04-14-%E5%AE%9E%E8%A3%85-tun2socket-%E9%9B%B6%E6%8B%B7%E8%B4%9D%E6%94%AF%E6%8C%81" aria-label="链接到章节：2022-04-14 · 实装 tun2socket 零拷贝支持" title="链接到章节：2022-04-14 · 实装 tun2socket 零拷贝支持"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-c2c301ce37e0">推送提交 20bdf17 在 tun2socket 中实装零拷贝传输，消除用户态与内核态间冗余内存复制开销。<a class="article-permalink article-paragraph-link" href="#p-c2c301ce37e0" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-41b961e5c2eb">来源记录：<code>src-cmfa-zerocopy-commit</code><a class="article-permalink article-paragraph-link" href="#p-41b961e5c2eb" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2022-04-20-实装网络重置即时连接熔断机制">2022-04-20 · 实装网络重置即时连接熔断机制<a class="article-permalink article-heading-link" href="#2022-04-20-%E5%AE%9E%E8%A3%85%E7%BD%91%E7%BB%9C%E9%87%8D%E7%BD%AE%E5%8D%B3%E6%97%B6%E8%BF%9E%E6%8E%A5%E7%86%94%E6%96%AD%E6%9C%BA%E5%88%B6" aria-label="链接到章节：2022-04-20 · 实装网络重置即时连接熔断机制" title="链接到章节：2022-04-20 · 实装网络重置即时连接熔断机制"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-e9bd9955a876">推送提交 bf59ead 在网络重置时主动断开所有现存套接字，消除移动基站切换产生的残留死链接。<a class="article-permalink article-paragraph-link" href="#p-e9bd9955a876" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-d2eb5197488c">来源记录：<code>src-cmfa-close-reset-commit</code><a class="article-permalink article-paragraph-link" href="#p-d2eb5197488c" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2022-06-07-clashmetaforandroid-社区分支仓库创建">2022-06-07 · ClashMetaForAndroid 社区分支仓库创建<a class="article-permalink article-heading-link" href="#2022-06-07-clashmetaforandroid-%E7%A4%BE%E5%8C%BA%E5%88%86%E6%94%AF%E4%BB%93%E5%BA%93%E5%88%9B%E5%BB%BA" aria-label="链接到章节：2022-06-07 · ClashMetaForAndroid 社区分支仓库创建" title="链接到章节：2022-06-07 · ClashMetaForAndroid 社区分支仓库创建"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-6bdc6890c4b2">GitHub 记录 MetaCubeX 社区于此日创建仓库，以 CFA 开源工程为基础适配 Clash.Meta 核心。<a class="article-permalink article-paragraph-link" href="#p-6bdc6890c4b2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-c7d8b60ef29b">来源记录：<code>src-cmfa-repo-metadata</code>、<code>src-cmfa-repo</code><a class="article-permalink article-paragraph-link" href="#p-c7d8b60ef29b" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2022-11-17-发布-cfa-v2-5-12-最终稳定版本构建">2022-11-17 · 发布 CFA v2.5.12 最终稳定版本构建<a class="article-permalink article-heading-link" href="#2022-11-17-%E5%8F%91%E5%B8%83-cfa-v2-5-12-%E6%9C%80%E7%BB%88%E7%A8%B3%E5%AE%9A%E7%89%88%E6%9C%AC%E6%9E%84%E5%BB%BA" aria-label="链接到章节：2022-11-17 · 发布 CFA v2.5.12 最终稳定版本构建" title="链接到章节：2022-11-17 · 发布 CFA v2.5.12 最终稳定版本构建"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-311a0d16a993">推送提交 8506303 并发布 v2.5.12 标签，精细调优 MTU 并更新隐私策略，成为作者亲手维护的绝版发行版。<a class="article-permalink article-paragraph-link" href="#p-311a0d16a993" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-ed5fc32c0d93">来源记录：<code>src-cmfa-v2512-commit</code>、<code>src-cfa-v2512-release</code><a class="article-permalink article-paragraph-link" href="#p-ed5fc32c0d93" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2023-11-03-删除-github-仓库并从-google-play-下架">2023-11-03 · 删除 GitHub 仓库并从 Google Play 下架<a class="article-permalink article-heading-link" href="#2023-11-03-%E5%88%A0%E9%99%A4-github-%E4%BB%93%E5%BA%93%E5%B9%B6%E4%BB%8E-google-play-%E4%B8%8B%E6%9E%B6" aria-label="链接到章节：2023-11-03 · 删除 GitHub 仓库并从 Google Play 下架" title="链接到章节：2023-11-03 · 删除 GitHub 仓库并从 Google Play 下架"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-e90656108484">同期记录显示，Kr328 删除仓库并下架应用；与原版核心删库同为北京时间 11 月 3 日，不据此推断因果关系。<a class="article-permalink article-paragraph-link" href="#p-e90656108484" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-63ee9b275c3a">来源记录：<code>src-clash-repository-changes</code><a class="article-permalink article-paragraph-link" href="#p-63ee9b275c3a" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="05-参考资料">05 · 参考资料<a class="article-permalink article-heading-link" href="#05-%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="链接到章节：05 · 参考资料" title="链接到章节：05 · 参考资料"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<ul>
+<li><a href="https://github.com/Kr328" target="_blank" rel="noopener noreferrer">Kr328 GitHub 个人主页与开源项目归档</a> · 记录 ID：<code>src-github-kr328</code>
+<ul>
+<li>记录作者在 GitHub 上的开源项目、开发历史与主页说明</li>
+</ul>
+</li>
+<li><a href="https://github.com/Kr328/tun2socket/commit/74c8a6eede9b13b2f6f4c23ec6269ee0f7ce8e30" target="_blank" rel="noopener noreferrer">tun2socket 底层网络库初始根提交（Commit 74c8a6e）</a> · 记录 ID：<code>src-tun2socket-root-commit</code>
+<ul>
+<li>2020-03-26 初始提交，确立使用内核 TCP/IP 协议栈转发 TUN 数据包的核心定位</li>
+</ul>
+</li>
+<li><a href="https://github.com/Kr328/tun2socket" target="_blank" rel="noopener noreferrer">Kr328/tun2socket 官方开源代码仓库</a> · 记录 ID：<code>src-tun2socket-repo</code>
+<ul>
+<li>开源 TUN 报文转发与 Socket 桥接底层库</li>
+</ul>
+</li>
+<li><a href="https://github.com/Kr328/kaidl" target="_blank" rel="noopener noreferrer">Kr328/kaidl 官方开源代码仓库与架构说明</a> · 记录 ID：<code>src-kaidl-repo</code>
+<ul>
+<li>基于 KSP 与 Kotlinpoet 构建的当前 Kotlin Android Binder IPC 代码生成器</li>
+</ul>
+</li>
+<li><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/commit/07e8afa69a428a3928e38e9ed3bde6ee4ea69bb4" target="_blank" rel="noopener noreferrer">Clash for Android 当前重新实现根提交（Commit 07e8afa）</a> · 记录 ID：<code>src-cmfa-root-commit</code>
+<ul>
+<li>2021-05-15 开启模块化重新实现，奠定当前移动端架构基础与数据库平滑迁移逻辑</li>
+</ul>
+</li>
+<li><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/commit/d48b15afee393bea59fa75ca232767afb7ddacb3" target="_blank" rel="noopener noreferrer">引入自研 kaidl Kotlin Binder 编译器提交（Commit d48b15a）</a> · 记录 ID：<code>src-cmfa-kaidl-commit</code>
+<ul>
+<li>2021-05-16 将 kaidl 内联入工程，确立前台界面与后台服务的强类型跨进程架构</li>
+</ul>
+</li>
+<li><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/commit/7381b787f3aa91700887c074917580bb7cabbbf8" target="_blank" rel="noopener noreferrer">引入 lwIP 协议栈优化移动网络吞吐提交（Commit 7381b78）</a> · 记录 ID：<code>src-cmfa-lwip-commit</code>
+<ul>
+<li>2021-05-21 引入嵌入式 lwIP 替代直接内核转发，精简移动端数据包解析开销</li>
+</ul>
+</li>
+<li><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/commit/20bdf171eef210aacf96b979b9618ccc28cfbcda" target="_blank" rel="noopener noreferrer">实装 tun2socket 零拷贝支持提交（Commit 20bdf17）</a> · 记录 ID：<code>src-cmfa-zerocopy-commit</code>
+<ul>
+<li>2022-04-14 消除跨态内存拷贝与系统调用开销，实现千兆吞吐下的极低 CPU 占用</li>
+</ul>
+</li>
+<li><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/commit/bf59ead3b2490592854f95225aa525e263ffc5b4" target="_blank" rel="noopener noreferrer">网络重置即时连接熔断机制提交（Commit bf59ead）</a> · 记录 ID：<code>src-cmfa-close-reset-commit</code>
+<ul>
+<li>2022-04-20 在网络重置时强制切断连接，消除移动网络切换带来的残留死套接字</li>
+</ul>
+</li>
+<li><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/commit/b07f70ab0b494a87ea9f20b52612f3895bcd7e5d" target="_blank" rel="noopener noreferrer">网络切换免重载平滑自动恢复机制提交（Commit b07f70a）</a> · 记录 ID：<code>src-cmfa-network-changed-commit</code>
+<ul>
+<li>2021-09-11 优化网络变更处理，避免 Wi-Fi 与蜂窝数据切换时重复载入配置引发的闪断</li>
+</ul>
+</li>
+<li><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/commit/c7cb1dab38865997a9a0a297ea7ff65204f598d8" target="_blank" rel="noopener noreferrer">熄屏休眠感知与待机功耗优化提交（Commit c7cb1da）</a> · 记录 ID：<code>src-cmfa-screen-off-commit</code>
+<ul>
+<li>2021-11-16 熄屏时自动停用网络状态观察模块，符合预期适配 Android Doze 低功耗待机</li>
+</ul>
+</li>
+<li><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/commit/85063036936b71a3663ae081619bf9795bf37ca9" target="_blank" rel="noopener noreferrer">CFA v2.5.12 最终版本构建与调优提交（Commit 8506303）</a> · 记录 ID：<code>src-cmfa-v2512-commit</code>
+<ul>
+<li>2022-11-17 完成 MTU 微调与版本发布，成为作者亲手维护的绝版构建</li>
+</ul>
+</li>
+<li><a href="https://web.archive.org/web/20231103071433/https://github.com/Kr328/ClashForAndroid" target="_blank" rel="noopener noreferrer">Web Archive: Kr328/ClashForAndroid 历史归档快照</a>（2023-11-03） · 记录 ID：<code>src-cfa-archive</code>
+<ul>
+<li>保存了 CFA 仓库被删除前的完整 README、功能特性与历史 Releases 记录</li>
+</ul>
+</li>
+<li><a href="https://web.archive.org/web/20231103070004/https://github.com/Kr328/ClashForAndroid/releases/tag/v2.5.12" target="_blank" rel="noopener noreferrer">Web Archive: Clash for Android v2.5.12 版本发布记录</a>（2023-11-03） · 记录 ID：<code>src-cfa-v2512-release</code>
+<ul>
+<li>记录作者在 GitHub 发布的最后一个正式稳定版本 Release</li>
+</ul>
+</li>
+<li><a href="https://web.archive.org/web/20231028120000/https://play.google.com/store/apps/details?id=com.github.kr328.clash" target="_blank" rel="noopener noreferrer">Web Archive: Clash for Android Google Play 商店收录记录</a>（2023-10-28） · 记录 ID：<code>src-google-play-cfa</code>
+<ul>
+<li>证实其在 Google Play 官方商店的正式发行、评分及数百万下载数据</li>
+</ul>
+</li>
+<li><a href="https://github.com/MetaCubeX/ClashMetaForAndroid" target="_blank" rel="noopener noreferrer">MetaCubeX/ClashMetaForAndroid 开源社区接续仓库</a> · 记录 ID：<code>src-cmfa-repo</code>
+<ul>
+<li>基于 CFA 开源底座由社区维护并换装 Mihomo 核心的继承项目</li>
+</ul>
+</li>
+<li><a href="https://api.github.com/repos/MetaCubeX/ClashMetaForAndroid" target="_blank" rel="noopener noreferrer">GitHub API：ClashMetaForAndroid 仓库创建时间</a> · 记录 ID：<code>src-cmfa-repo-metadata</code>
+<ul>
+<li>created_at 字段记录仓库创建时间，不等同于首次公开发布或分支全部开发历史的起点。</li>
+</ul>
+</li>
+<li><a href="https://github.com/net4people/bbs/issues/303#issuecomment-1792177030" target="_blank" rel="noopener noreferrer">net4people/bbs：2023 年 11 月 Clash 相关项目变动同期记录</a>（2023-11-03） · 记录 ID：<code>src-clash-repository-changes</code>
+<ul>
+<li>按北京时间记录：CFW 发布仓库于 11 月 2 日被删除，Clash Core 于 11 月 3 日被删除；区分删库与归档，不推断各项目行动之间的因果关系。</li>
+</ul>
+</li>
+<li><a href="https://github.com/Kr328/Riru-ClipboardWhitelist" target="_blank" rel="noopener noreferrer">Kr328/Riru-ClipboardWhitelist 开源仓库</a> · 记录 ID：<code>src-riru-clipboard-repo</code>
+<ul>
+<li>说明作者在 Android 系统底层沙盒穿透与 Zygisk/Riru 模块化机制上的深入造诣</li>
+</ul>
+</li>
+</ul>
+<h2 id="06-来源与边界">06 · 来源与边界<a class="article-permalink article-heading-link" href="#06-%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%BE%B9%E7%95%8C" aria-label="链接到章节：06 · 来源与边界" title="链接到章节：06 · 来源与边界"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<p id="p-7718a53c2860">本文严格基于公开的代码仓库归档记录、Git 提交历史、官方 Release 说明、应用商店公开记录及开发者公开技术发言编写。对于开发者的现实姓名、个人生活及离场去向，本站绝不进行任何调查、推测或记录；对 2023 年 11 月的项目关停与应用下架，仅据实陈述客观事实，不作非公开背景的臆测。<a class="article-permalink article-paragraph-link" href="#p-7718a53c2860" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-41af9568bec8">本页依据截至 2026-10-02 的公开技术资料整理；人物档案原文仍保留在 <a href="/people/kr328">原人物页面</a>。<a class="article-permalink article-paragraph-link" href="#p-41af9568bec8" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p class="article-toc-return"><a href="#toc">↑ 返回目录</a></p></article><script>(function initializeArticleNavigation() {
+  const article = document.querySelector('.article-content .markdown-body');
+  if (!article) return;
+  const navigationRoot = document.querySelector('.article-view.wiki-view') || article;
+  const toc = navigationRoot.querySelector('.wiki-sidebar-toc .toc');
+  const tocEntries = toc ? [...toc.querySelectorAll('a[href^="#"]')].map(link => {
+    const hash = link.getAttribute('href') || '';
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+    const target = document.getElementById(id);
+    return target && article.contains(target) ? { id, link, target } : null;
+  }).filter(Boolean) : [];
+  const setActive = id => {
+    if (!tocEntries.some(entry => entry.id === id)) return;
+    for (const entry of tocEntries) {
+      const active = entry.id === id;
+      entry.link.classList.toggle('is-active', active);
+      if (active) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    }
+  };
+  const updateActive = () => {
+    if (!tocEntries.length) return;
+    const activationLine = 120;
+    let current = tocEntries[0];
+    for (const entry of tocEntries) {
+      if (!entry.target.getClientRects().length) continue;
+      const rect = entry.target.getBoundingClientRect();
+      if (rect.top <= activationLine) current = entry;
+    }
+    setActive(current.id);
+  };
+  let activeFrame = 0;
+  const scheduleActiveUpdate = () => {
+    if (activeFrame) return;
+    activeFrame = window.requestAnimationFrame(() => {
+      activeFrame = 0;
+      updateActive();
+    });
+  };
+  function reveal(hash) {
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target || !article.contains(target)) return;
+    setActive(id);
+    let changed = false;
+    const open = element => {
+      if (element.tagName === 'DETAILS' && !element.open) { element.open = true; changed = true; }
+    };
+    for (let parent = target; parent && parent !== article; parent = parent.parentElement) open(parent);
+    // Historical details/summary aliases sit immediately before the details.
+    if (target.classList.contains('article-anchor')) {
+      let sibling = target.nextElementSibling;
+      while (sibling?.classList.contains('article-anchor')) sibling = sibling.nextElementSibling;
+      if (sibling) open(sibling);
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+  navigationRoot.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    reveal(link.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  reveal(location.hash);
+  updateActive();
+  if (tocEntries.length) window.addEventListener('scroll', scheduleActiveUpdate, { passive: true });
+})();</script></div></div></div></div><footer class="site-footer"><div><h2>关于这份目录</h2><p>依据项目说明、应用官网及商店页面整理。本站不提供代理节点、订阅配置或破解软件，也不托管、镜像或重新分发安装包。</p><p class="analytics-notice">使用无 Cookie 的匿名统计，不建立个人画像。<!-- --> <a href="/privacy">查看隐私说明</a> · <span>加入 Telegram 群组<!-- --> <a class="footer-tg-mention" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank">@hunrunwin</a> <!-- -->交流使用经验</span> · <span>关注 Telegram 频道<!-- --> <a class="footer-tg-mention" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank">@huarunying</a> <!-- -->接收客户端最新版本推送</span></p></div><nav aria-label="网站说明"><a href="/about">关于本站</a><a href="/editorial-policy">编辑与收录标准</a><a href="/corrections">投稿与纠错</a><a href="/privacy">隐私政策</a><a href="/terms">使用条款</a><div class="site-footer-community"><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span>Twitter</span></a><a class="site-footer-tg-link" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 群组</span></a><a class="site-footer-tg-link" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 频道</span></a></div></nav></footer></div></main><script defer="" src="/wiki/_shell/9b07158a6c9c2c0b9cb350bc37c403c3d9349656049cf29cc562823fcf3e4fb6.js"></script><script>(()=>{const d=document.querySelector('.wiki-sidebar-toc-disclosure');if(!d)return;const mobile=()=>window.matchMedia('(max-width: 800px)').matches;let suppressHashOpen=false;const openForHash=()=>{if(location.hash&&!suppressHashOpen)d.open=true;suppressHashOpen=false;};if(mobile()&&!location.hash)d.open=false;d.querySelectorAll('.wiki-sidebar-toc-slot a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(mobile()){suppressHashOpen=true;d.open=false;}}));window.addEventListener('hashchange',openForHash);openForHash()})();</script></body></html>

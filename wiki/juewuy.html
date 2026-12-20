@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Juewuy：ShellCrash 开发者 · 翻墙应用商店</title><meta name="description" content="Juewuy 的公开技术身份与项目记录。本文依据公开账号、仓库、文档、提交和发行来源整理，不推测现实身份或私人经历。"><link rel="canonical" href="https://huarun.win/wiki/juewuy"><meta name="robots" content="noindex, follow"><meta name="googlebot" content="noindex, follow"><meta property="og:type" content="article"><meta property="og:title" content="Juewuy：ShellCrash 开发者"><meta property="og:description" content="Juewuy 的公开技术身份与项目记录。本文依据公开账号、仓库、文档、提交和发行来源整理，不推测现实身份或私人经历。"><meta property="og:url" content="https://huarun.win/wiki/juewuy"><meta property="og:site_name" content="华润赢·翻墙应用商店"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://huarun.win/apple-touch-icon.png"><meta property="og:image:alt" content="华润赢·翻墙应用商店"><meta property="article:published_time" content="2026-10-02"><meta property="article:modified_time" content="2026-11-14"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Juewuy：ShellCrash 开发者"><meta name="twitter:description" content="Juewuy 的公开技术身份与项目记录。本文依据公开账号、仓库、文档、提交和发行来源整理，不推测现实身份或私人经历。"><meta name="twitter:image" content="https://huarun.win/apple-touch-icon.png"><meta name="twitter:image:alt" content="华润赢·翻墙应用商店"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://huarun.win/wiki/juewuy#article","url":"https://huarun.win/wiki/juewuy","name":"Juewuy：ShellCrash 开发者","description":"Juewuy 的公开技术身份与项目记录。本文依据公开账号、仓库、文档、提交和发行来源整理，不推测现实身份或私人经历。","inLanguage":"zh-CN","headline":"Juewuy：ShellCrash 开发者","datePublished":"2026-10-02","dateModified":"2026-11-14","image":"https://huarun.win/apple-touch-icon.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://huarun.win/wiki/juewuy"},"publisher":{"@type":"Organization","name":"华润赢·翻墙应用商店","url":"https://huarun.win/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://huarun.win/"},{"@type":"ListItem","position":2,"name":"百科","item":"https://huarun.win/wiki"},{"@type":"ListItem","position":3,"name":"Juewuy：ShellCrash 开发者","item":"https://huarun.win/wiki/juewuy"}]}]}</script><link rel="icon" href="/favicon.svg?v=huayun-1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=huayun-1"><script>(function(){try{var a=location.pathname==='/corrections/app'||location.pathname==='/corrections/app/';if(a)document.documentElement.classList.add('huarun-client-page');var t=a?new URLSearchParams(location.search).get('theme'):localStorage.getItem('theme');if(a&&t!=='dark'&&t!=='light')t=null;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d)){document.documentElement.classList.add('dark');}if(a)return;var p=localStorage.getItem('palette');if(p&&p!=='default'){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();</script><link rel="stylesheet" href="/wiki/_shell/eb02017b7448fac60509d241b87143e3870d94feb7cbdb51c1eef2bd8a2d54a1.css"></head><body><link rel="preload" as="image" href="/brand/huayun-icon.svg"><main class="history-view article-view wiki-view"><div id="article-site-header" data-active-section="wiki" style="display:contents"><header class="topbar"><div class="topbar-leading"><a href="/" class="brand" aria-label="华润赢首页"><img class="brand-mark" src="/brand/huayun-icon.svg" alt="" width="28" height="28" loading="eager" aria-hidden="true"><span class="brand-name">华润赢</span></a></div><nav class="site-sections" aria-label="主要栏目"><a href="/">应用</a><a href="/vps">VPS</a><a href="/jichang">机场</a><a href="/history">纪事</a><a href="/wiki" aria-current="page" class="active">百科</a></nav><div class="topbar-end"><div class="topbar-actions"><a href="/download" class="topbar-client-download" aria-label="下载华润赢客户端" title="下载华润赢客户端"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-smartphone topbar-client-download-icon" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#smartphone-download"></use></svg><span class="topbar-client-download-label"><span class="topbar-client-download-prefix">下载本站</span>客户端</span></a><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" class="topbar-social-link topbar-x-link" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span class="topbar-social-label">Twitter</span></a><a aria-label="Telegram 群组 @hunrunwin" class="topbar-social-link topbar-tg-group" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank" title="加入 Telegram 群组 @hunrunwin 交流使用经验与反馈建议"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">群组</span></a><a aria-label="Telegram 频道 @huarunying" class="topbar-social-link topbar-tg-channel" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank" title="关注 Telegram 频道 @huarunying 获取客户端版本更新"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">频道</span></a><div class="palette-selector-wrap"><button aria-expanded="false" aria-haspopup="true" aria-label="主题与配色设置" class="topbar-icon-btn palette-toggle-btn " title="当前：经典蓝 · 浅色（点击设置）" type="button"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-palette palette-toggle-icon-desktop" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#palette"></use></svg><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-ellipsis palette-toggle-icon-mobile" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#ellipsis"></use></svg></button></div></div></div></header><nav class="mobile-site-tabs" aria-label="底部主要栏目"><a href="/"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-store" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#store"></use></svg></span><span>应用</span></a><a href="/vps"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-cloud" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#cloud"></use></svg></span><span>VPS</span></a><a href="/jichang"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-plane" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#plane"></use></svg></span><span>机场</span></a><a href="/history"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-rotate-ccw-clock" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#rotate-ccw-clock"></use></svg></span><span>纪事</span></a><a href="/wiki" aria-current="page"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="2.3" class="lucide lucide-book-open" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#book-open"></use></svg></span><span>百科</span></a></nav></div><div class="wiki-layout"><div class="history-page wiki-page"><aside class="wiki-sidebar wiki-sidebar-toc" aria-label="词条阅读导航"><details class="wiki-sidebar-toc-disclosure" open=""><summary class="wiki-sidebar-toc-summary"><span>目录</span><span class="wiki-sidebar-toc-action" aria-hidden="true"></span></summary><div class="wiki-sidebar-toc-slot"><nav class="toc" id="toc" aria-label="文章目录"><div class="toc-label">目录</div><ol><li><a href="#01-%E8%AF%8D%E6%9D%A1%E6%A6%82%E8%A7%88%E4%B8%8E%E5%85%AC%E5%BC%80%E8%BA%AB%E4%BB%BD">01 · 词条概览与公开身份</a><ol><li><a href="#%E6%A0%B8%E5%BF%83%E5%AE%9A%E4%BD%8D">核心定位</a></li></ol></li><li><a href="#02-%E6%8A%80%E6%9C%AF%E8%B4%A1%E7%8C%AE%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%BC%94%E8%BF%9B">02 · 技术贡献与项目演进</a></li><li><a href="#03-%E4%BB%A3%E8%A1%A8%E9%A1%B9%E7%9B%AE%E4%B8%8E%E7%94%9F%E6%80%81">03 · 代表项目与生态</a></li><li><a href="#04-%E5%85%AC%E5%BC%80%E6%97%B6%E9%97%B4%E7%BA%BF">04 · 公开时间线</a><ol><li><a href="#2020-07-08-%E7%AB%8B%E9%A1%B9%E5%BC%80%E6%BA%90%E5%B9%B6%E5%8F%91%E5%B8%83-clash_tun-for-miwifi">2020-07-08 · 立项开源并发布 clash_tun-for-Miwifi</a></li><li><a href="#2020-08-14-%E5%8F%91%E5%B8%83-0-9-0-%E5%88%9D%E5%A7%8B%E5%85%AC%E5%BC%80%E7%89%88%E6%9C%AC">2020-08-14 · 发布 0.9.0 初始公开版本</a></li><li><a href="#2020-09-12-%E9%A1%B9%E7%9B%AE%E6%AD%A3%E5%BC%8F%E5%AE%9A%E5%90%8D%E4%B8%BA-shellclash">2020-09-12 · 项目正式定名为 ShellClash</a></li><li><a href="#2021-02-10-%E5%8F%91%E5%B8%83-1-1-0-%E6%9E%B6%E6%9E%84%E5%8D%87%E7%BA%A7%E7%89%88">2021-02-10 · 发布 1.1.0 架构升级版</a></li><li><a href="#2021-05-16-%E5%AE%9E%E8%A3%85-iptables-%E5%A2%9E%E5%BC%BA%E6%A8%A1%E5%BC%8F">2021-05-16 · 实装 iptables 增强模式</a></li><li><a href="#2022-02-05-%E5%8F%91%E5%B8%83-1-5-1-%E7%A8%B3%E5%AE%9A%E7%89%88%E6%9C%AC">2022-02-05 · 发布 1.5.1 稳定版本</a></li><li><a href="#2023-02-05-%E5%8F%91%E5%B8%83-1-7-0-%E5%8A%9F%E8%83%BD%E5%AE%8C%E6%95%B4%E7%89%88">2023-02-05 · 发布 1.7.0 功能完整版</a></li><li><a href="#2023-11-03-%E5%B9%B3%E7%A8%B3%E5%BA%94%E5%AF%B9%E7%94%9F%E6%80%81%E5%8F%98%E6%95%85">2023-11-03 · 平稳应对生态变故</a></li><li><a href="#2023-12-27-%E5%BC%95%E5%85%A5-clash-meta-%E6%A0%B8%E5%BF%83">2023-12-27 · 引入 Clash.Meta 核心</a></li><li><a href="#2024-01-10-%E6%9B%B4%E5%90%8D-shellcrash-%E5%B9%B6%E9%80%82%E9%85%8D-sing-box">2024-01-10 · 更名 ShellCrash 并适配 sing-box</a></li><li><a href="#2024-03-09-%E5%8F%91%E5%B8%83-1-9-0-%E6%9E%B6%E6%9E%84%E7%89%88%E6%9C%AC">2024-03-09 · 发布 1.9.0 架构版本</a></li><li><a href="#2026-02-15-%E5%8F%91%E5%B8%83-1-9-4-%E7%A8%B3%E5%AE%9A%E7%89%88%E6%9C%AC">2026-02-15 · 发布 1.9.4 稳定版本</a></li><li><a href="#2026-08-02-%E5%8F%91%E5%B8%83-1-9-5beta3-%E6%9B%B4%E6%96%B0%E7%89%88%E6%9C%AC">2026-08-02 · 发布 1.9.5beta3 更新版本</a></li></ol></li><li><a href="#05-%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99">05 · 参考资料</a></li><li><a href="#06-%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%BE%B9%E7%95%8C">06 · 来源与边界</a></li></ol></nav></div></details></aside><div class="wiki-main-column"><div class="article-reading"><a href="/wiki" class="article-return"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>返回百科</a><div class="article-content"><article class="markdown-body"><header><p class="eyebrow">人物百科</p><h1>Juewuy<span class="subtitle">ShellCrash 开发者</span></h1><p class="meta">翻墙应用商店 · <time datetime="2026-10-02">2026-10-02</time> · 更新于 <time datetime="2026-11-14">2026-11-14</time></p><div class="badge-group"><span class="badge">客户端与生态</span><span class="badge">活跃开源作者与生态贡献者</span></div></header><p id="p-b24d2926daa2"><a href="/wiki">返回百科</a><a class="article-permalink article-paragraph-link" href="#p-b24d2926daa2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<blockquote>
+<p id="p-28f8fe64f949"><strong>条目导读</strong><a class="article-permalink article-paragraph-link" href="#p-28f8fe64f949" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-2ab4f1c13559">本条目记录 Juewuy 的公开技术身份、已核验项目、公开时间线和来源边界。<a class="article-permalink article-paragraph-link" href="#p-2ab4f1c13559" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-0f92152455b3"><strong>阅读路径</strong>：按“概览 → 技术贡献 → 项目与生态 → 时间线 → 来源与边界”阅读；事实和判断以正文标注的公开来源为准。<a class="article-permalink article-paragraph-link" href="#p-0f92152455b3" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+</blockquote>
+<h2 id="01-词条概览与公开身份">01 · 词条概览与公开身份<a class="article-permalink article-heading-link" href="#01-%E8%AF%8D%E6%9D%A1%E6%A6%82%E8%A7%88%E4%B8%8E%E5%85%AC%E5%BC%80%E8%BA%AB%E4%BB%BD" aria-label="链接到章节：01 · 词条概览与公开身份" title="链接到章节：01 · 词条概览与公开身份"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<ul>
+<li><strong>公开署名</strong>：Juewuy</li>
+<li><strong>技术角色</strong>：ShellCrash 开发者</li>
+<li><strong>所属类别</strong>：客户端与生态</li>
+<li><strong>公开活跃时期</strong>：2020 — 至今</li>
+<li><strong>公开别名</strong>：Juewuy、juewuy、ShellCrash 作者、ShellClash 作者</li>
+<li><strong>公开入口</strong>：
+<ul>
+<li><a href="https://github.com/Juewuy" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://juewuy.github.io/" target="_blank" rel="noopener noreferrer">官方网站</a></li>
+<li><a href="https://t.me/ShellClash" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="核心定位">核心定位<a class="article-permalink article-heading-link" href="#%E6%A0%B8%E5%BF%83%E5%AE%9A%E4%BD%8D" aria-label="链接到章节：核心定位" title="链接到章节：核心定位"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-8de8e15774f6"><strong>公开技术角色：ShellCrash 开发者</strong><a class="article-permalink article-paragraph-link" href="#p-8de8e15774f6" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-ad996e9a4f35">公开资料将 Juewuy 记录为 ShellCrash 开发者。具体项目、技术贡献和时间点以本页的项目、时间线和参考资料中的来源为准。<a class="article-permalink article-paragraph-link" href="#p-ad996e9a4f35" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="02-技术贡献与项目演进">02 · 技术贡献与项目演进<a class="article-permalink article-heading-link" href="#02-%E6%8A%80%E6%9C%AF%E8%B4%A1%E7%8C%AE%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%BC%94%E8%BF%9B" aria-label="链接到章节：02 · 技术贡献与项目演进" title="链接到章节：02 · 技术贡献与项目演进"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<p id="p-060b3b1e81fb">本节依据公开时间线和来源记录归纳已核验的技术工作；具体日期、项目和来源以公开时间线为准。<a class="article-permalink article-paragraph-link" href="#p-060b3b1e81fb" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<ul>
+<li><strong>2020-07-08 · 立项开源并发布 clash_tun-for-Miwifi</strong>：提交初始 commit c7f9caa，首次公开在小米路由器官方固件上实现 TUN 模式与 Fake-IP 透明代理。（来源记录：<code>src-shellcrash-repo</code>、<code>src-shellcrash-init-commit</code>）</li>
+<li><strong>2020-08-14 · 发布 0.9.0 初始公开版本</strong>：初步建立基于 POSIX Shell 的轻量安装体系与终端 ASCII 菜单交互框架。（来源记录：<code>src-shellcrash-repo</code>）</li>
+<li><strong>2020-09-12 · 项目正式定名为 ShellClash</strong>：提交 commit 5b90f49，摆脱单一硬件限制，拓展至多平台 CPU 架构与通用 Linux 嵌入式设备。（来源记录：<code>src-shellcrash-rename-clash</code>）</li>
+<li><strong>2021-02-10 · 发布 1.1.0 架构升级版</strong>：完善设备架构自动化探测与一键服务自启机制，提升多种第三方路由器固件的兼容性。（来源记录：<code>src-shellcrash-repo</code>）</li>
+<li><strong>2021-05-16 · 实装 iptables 增强模式</strong>：提交 commit 1bc6b77，引入 iptables 增强分流机制并修复 Mesh 组网设备启动冲突。（来源记录：<code>src-shellcrash-iptables-commit</code>）</li>
+<li><strong>2022-02-05 · 发布 1.5.1 稳定版本</strong>：调优定时更新任务、多节点管理与 Web 控制面板本地离线化部署方案。（来源记录：<code>src-shellcrash-release-1-5-1</code>）</li>
+<li><strong>2023-02-05 · 发布 1.7.0 功能完整版</strong>：重新实现规则集在线订阅转换与本地缓存逻辑，进一步强化旁路由透明转发能力。（来源记录：<code>src-shellcrash-release-1-7-0</code>）</li>
+<li><strong>2023-11-03 · 平稳应对生态变故</strong>：提交 commit 0f20884 调整仓库说明与安全策略，随后开启向新兴开源内核的适配过渡。（来源记录：<code>src-shellcrash-nov3-commit</code>）</li>
+<li><strong>2023-12-27 · 引入 Clash.Meta 核心</strong>：提交 commit 5c3d5e2，升级集成 Meta 内核 v1.17.0，建立多分支内核快速切换机制。（来源记录：<code>src-shellcrash-meta-commit</code>）</li>
+<li><strong>2024-01-10 · 更名 ShellCrash 并适配 sing-box</strong>：提交 commit b5fe9b1，正式定名 ShellCrash，实装对 sing-box 核心及其专属 MIX 模式的支持。（来源记录：<code>src-shellcrash-rename-crash</code>）</li>
+<li><strong>2024-03-09 · 发布 1.9.0 架构版本</strong>：重写 systemd 与 procd 维护进程管理流程，健全 Mihomo 与 sing-box 双客户端核心生态。（来源记录：<code>src-shellcrash-release-1-9-0</code>）</li>
+<li><strong>2026-02-15 · 发布 1.9.4 稳定版本</strong>：提交 tag commit 0b7f716，重新实现新手引导与故障诊断逻辑，提升复杂固件下的容错能力。（来源记录：<code>src-shellcrash-release-1-9-4</code>）</li>
+<li><strong>2026-08-02 · 发布 1.9.5beta3 更新版本</strong>：提交 commit eb0c211，持续增强 IP 转发自动恢复与当前 sing-box 内核特性，全项目达到超过 1.35 万星标。（来源记录：<code>src-shellcrash-latest-commit</code>）</li>
+</ul>
+<h2 id="03-代表项目与生态">03 · 代表项目与生态<a class="article-permalink article-heading-link" href="#03-%E4%BB%A3%E8%A1%A8%E9%A1%B9%E7%9B%AE%E4%B8%8E%E7%94%9F%E6%80%81" aria-label="链接到章节：03 · 代表项目与生态" title="链接到章节：03 · 代表项目与生态"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<ul>
+<li><strong><a href="https://github.com/Juewuy/ShellCrash" target="_blank" rel="noopener noreferrer">ShellCrash</a></strong>：在路由器与各类 Linux 设备上运行的轻量级通用代理环境管理脚本</li>
+</ul>
+<p id="p-2eff94fde79c"><strong>本站收录的主导作品</strong>：<a class="article-permalink article-paragraph-link" href="#p-2eff94fde79c" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<ul>
+<li><a href="/apps/shellcrash">shellcrash</a></li>
+</ul>
+<p id="p-8b0a23b6cc62"><strong>生态关联应用</strong>：<a class="article-permalink article-paragraph-link" href="#p-8b0a23b6cc62" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<ul>
+<li><a href="/apps/shellcrash">shellcrash</a></li>
+</ul>
+<p id="p-c07fedcc9bcc"><strong>关联内核纪事记录</strong>：<code>clash-repositories-change</code>、<code>sing-box-initial-commit</code><a class="article-permalink article-paragraph-link" href="#p-c07fedcc9bcc" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-d8b3012b9801"><strong>关联客户端纪事记录</strong>：<code>cross-platform-client-wave</code><a class="article-permalink article-paragraph-link" href="#p-d8b3012b9801" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="04-公开时间线">04 · 公开时间线<a class="article-permalink article-heading-link" href="#04-%E5%85%AC%E5%BC%80%E6%97%B6%E9%97%B4%E7%BA%BF" aria-label="链接到章节：04 · 公开时间线" title="链接到章节：04 · 公开时间线"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<h3 id="2020-07-08-立项开源并发布-clash_tun-for-miwifi">2020-07-08 · 立项开源并发布 clash_tun-for-Miwifi<a class="article-permalink article-heading-link" href="#2020-07-08-%E7%AB%8B%E9%A1%B9%E5%BC%80%E6%BA%90%E5%B9%B6%E5%8F%91%E5%B8%83-clash_tun-for-miwifi" aria-label="链接到章节：2020-07-08 · 立项开源并发布 clash_tun-for-Miwifi" title="链接到章节：2020-07-08 · 立项开源并发布 clash_tun-for-Miwifi"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-39da20320653">提交初始 commit c7f9caa，首次公开在小米路由器官方固件上实现 TUN 模式与 Fake-IP 透明代理。<a class="article-permalink article-paragraph-link" href="#p-39da20320653" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-6889505dd699">来源记录：<code>src-shellcrash-repo</code>、<code>src-shellcrash-init-commit</code><a class="article-permalink article-paragraph-link" href="#p-6889505dd699" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2020-08-14-发布-0-9-0-初始公开版本">2020-08-14 · 发布 0.9.0 初始公开版本<a class="article-permalink article-heading-link" href="#2020-08-14-%E5%8F%91%E5%B8%83-0-9-0-%E5%88%9D%E5%A7%8B%E5%85%AC%E5%BC%80%E7%89%88%E6%9C%AC" aria-label="链接到章节：2020-08-14 · 发布 0.9.0 初始公开版本" title="链接到章节：2020-08-14 · 发布 0.9.0 初始公开版本"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-224ae4312249">初步建立基于 POSIX Shell 的轻量安装体系与终端 ASCII 菜单交互框架。<a class="article-permalink article-paragraph-link" href="#p-224ae4312249" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-77f25a53caa4">来源记录：<code>src-shellcrash-repo</code><a class="article-permalink article-paragraph-link" href="#p-77f25a53caa4" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2020-09-12-项目正式定名为-shellclash">2020-09-12 · 项目正式定名为 ShellClash<a class="article-permalink article-heading-link" href="#2020-09-12-%E9%A1%B9%E7%9B%AE%E6%AD%A3%E5%BC%8F%E5%AE%9A%E5%90%8D%E4%B8%BA-shellclash" aria-label="链接到章节：2020-09-12 · 项目正式定名为 ShellClash" title="链接到章节：2020-09-12 · 项目正式定名为 ShellClash"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-2d9ebcbaed90">提交 commit 5b90f49，摆脱单一硬件限制，拓展至多平台 CPU 架构与通用 Linux 嵌入式设备。<a class="article-permalink article-paragraph-link" href="#p-2d9ebcbaed90" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-82c7b702ff9e">来源记录：<code>src-shellcrash-rename-clash</code><a class="article-permalink article-paragraph-link" href="#p-82c7b702ff9e" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2021-02-10-发布-1-1-0-架构升级版">2021-02-10 · 发布 1.1.0 架构升级版<a class="article-permalink article-heading-link" href="#2021-02-10-%E5%8F%91%E5%B8%83-1-1-0-%E6%9E%B6%E6%9E%84%E5%8D%87%E7%BA%A7%E7%89%88" aria-label="链接到章节：2021-02-10 · 发布 1.1.0 架构升级版" title="链接到章节：2021-02-10 · 发布 1.1.0 架构升级版"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-57bd297b7186">完善设备架构自动化探测与一键服务自启机制，提升多种第三方路由器固件的兼容性。<a class="article-permalink article-paragraph-link" href="#p-57bd297b7186" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-77f25a53caa4-2">来源记录：<code>src-shellcrash-repo</code><a class="article-permalink article-paragraph-link" href="#p-77f25a53caa4-2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2021-05-16-实装-iptables-增强模式">2021-05-16 · 实装 iptables 增强模式<a class="article-permalink article-heading-link" href="#2021-05-16-%E5%AE%9E%E8%A3%85-iptables-%E5%A2%9E%E5%BC%BA%E6%A8%A1%E5%BC%8F" aria-label="链接到章节：2021-05-16 · 实装 iptables 增强模式" title="链接到章节：2021-05-16 · 实装 iptables 增强模式"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-c25b3350192c">提交 commit 1bc6b77，引入 iptables 增强分流机制并修复 Mesh 组网设备启动冲突。<a class="article-permalink article-paragraph-link" href="#p-c25b3350192c" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-31227a12f19c">来源记录：<code>src-shellcrash-iptables-commit</code><a class="article-permalink article-paragraph-link" href="#p-31227a12f19c" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2022-02-05-发布-1-5-1-稳定版本">2022-02-05 · 发布 1.5.1 稳定版本<a class="article-permalink article-heading-link" href="#2022-02-05-%E5%8F%91%E5%B8%83-1-5-1-%E7%A8%B3%E5%AE%9A%E7%89%88%E6%9C%AC" aria-label="链接到章节：2022-02-05 · 发布 1.5.1 稳定版本" title="链接到章节：2022-02-05 · 发布 1.5.1 稳定版本"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-a8eaa026b513">调优定时更新任务、多节点管理与 Web 控制面板本地离线化部署方案。<a class="article-permalink article-paragraph-link" href="#p-a8eaa026b513" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-25fb0d2bab31">来源记录：<code>src-shellcrash-release-1-5-1</code><a class="article-permalink article-paragraph-link" href="#p-25fb0d2bab31" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2023-02-05-发布-1-7-0-功能完整版">2023-02-05 · 发布 1.7.0 功能完整版<a class="article-permalink article-heading-link" href="#2023-02-05-%E5%8F%91%E5%B8%83-1-7-0-%E5%8A%9F%E8%83%BD%E5%AE%8C%E6%95%B4%E7%89%88" aria-label="链接到章节：2023-02-05 · 发布 1.7.0 功能完整版" title="链接到章节：2023-02-05 · 发布 1.7.0 功能完整版"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-4aaa575936ec">重新实现规则集在线订阅转换与本地缓存逻辑，进一步强化旁路由透明转发能力。<a class="article-permalink article-paragraph-link" href="#p-4aaa575936ec" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-6aef520e8467">来源记录：<code>src-shellcrash-release-1-7-0</code><a class="article-permalink article-paragraph-link" href="#p-6aef520e8467" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2023-11-03-平稳应对生态变故">2023-11-03 · 平稳应对生态变故<a class="article-permalink article-heading-link" href="#2023-11-03-%E5%B9%B3%E7%A8%B3%E5%BA%94%E5%AF%B9%E7%94%9F%E6%80%81%E5%8F%98%E6%95%85" aria-label="链接到章节：2023-11-03 · 平稳应对生态变故" title="链接到章节：2023-11-03 · 平稳应对生态变故"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-9c9b65e9a3dc">提交 commit 0f20884 调整仓库说明与安全策略，随后开启向新兴开源内核的适配过渡。<a class="article-permalink article-paragraph-link" href="#p-9c9b65e9a3dc" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-001788b2927d">来源记录：<code>src-shellcrash-nov3-commit</code><a class="article-permalink article-paragraph-link" href="#p-001788b2927d" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2023-12-27-引入-clash-meta-核心">2023-12-27 · 引入 Clash.Meta 核心<a class="article-permalink article-heading-link" href="#2023-12-27-%E5%BC%95%E5%85%A5-clash-meta-%E6%A0%B8%E5%BF%83" aria-label="链接到章节：2023-12-27 · 引入 Clash.Meta 核心" title="链接到章节：2023-12-27 · 引入 Clash.Meta 核心"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-38e05de7b6bb">提交 commit 5c3d5e2，升级集成 Meta 内核 v1.17.0，建立多分支内核快速切换机制。<a class="article-permalink article-paragraph-link" href="#p-38e05de7b6bb" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-fdfe1409a9e2">来源记录：<code>src-shellcrash-meta-commit</code><a class="article-permalink article-paragraph-link" href="#p-fdfe1409a9e2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2024-01-10-更名-shellcrash-并适配-sing-box">2024-01-10 · 更名 ShellCrash 并适配 sing-box<a class="article-permalink article-heading-link" href="#2024-01-10-%E6%9B%B4%E5%90%8D-shellcrash-%E5%B9%B6%E9%80%82%E9%85%8D-sing-box" aria-label="链接到章节：2024-01-10 · 更名 ShellCrash 并适配 sing-box" title="链接到章节：2024-01-10 · 更名 ShellCrash 并适配 sing-box"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-8e085698f51d">提交 commit b5fe9b1，正式定名 ShellCrash，实装对 sing-box 核心及其专属 MIX 模式的支持。<a class="article-permalink article-paragraph-link" href="#p-8e085698f51d" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-b7e6a2b1cbdc">来源记录：<code>src-shellcrash-rename-crash</code><a class="article-permalink article-paragraph-link" href="#p-b7e6a2b1cbdc" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2024-03-09-发布-1-9-0-架构版本">2024-03-09 · 发布 1.9.0 架构版本<a class="article-permalink article-heading-link" href="#2024-03-09-%E5%8F%91%E5%B8%83-1-9-0-%E6%9E%B6%E6%9E%84%E7%89%88%E6%9C%AC" aria-label="链接到章节：2024-03-09 · 发布 1.9.0 架构版本" title="链接到章节：2024-03-09 · 发布 1.9.0 架构版本"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-e877a85fbb7e">重写 systemd 与 procd 维护进程管理流程，健全 Mihomo 与 sing-box 双客户端核心生态。<a class="article-permalink article-paragraph-link" href="#p-e877a85fbb7e" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-95d3f7afb22d">来源记录：<code>src-shellcrash-release-1-9-0</code><a class="article-permalink article-paragraph-link" href="#p-95d3f7afb22d" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2026-02-15-发布-1-9-4-稳定版本">2026-02-15 · 发布 1.9.4 稳定版本<a class="article-permalink article-heading-link" href="#2026-02-15-%E5%8F%91%E5%B8%83-1-9-4-%E7%A8%B3%E5%AE%9A%E7%89%88%E6%9C%AC" aria-label="链接到章节：2026-02-15 · 发布 1.9.4 稳定版本" title="链接到章节：2026-02-15 · 发布 1.9.4 稳定版本"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-825a549a2cc5">提交 tag commit 0b7f716，重新实现新手引导与故障诊断逻辑，提升复杂固件下的容错能力。<a class="article-permalink article-paragraph-link" href="#p-825a549a2cc5" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-42f33d14432d">来源记录：<code>src-shellcrash-release-1-9-4</code><a class="article-permalink article-paragraph-link" href="#p-42f33d14432d" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="2026-08-02-发布-1-9-5beta3-更新版本">2026-08-02 · 发布 1.9.5beta3 更新版本<a class="article-permalink article-heading-link" href="#2026-08-02-%E5%8F%91%E5%B8%83-1-9-5beta3-%E6%9B%B4%E6%96%B0%E7%89%88%E6%9C%AC" aria-label="链接到章节：2026-08-02 · 发布 1.9.5beta3 更新版本" title="链接到章节：2026-08-02 · 发布 1.9.5beta3 更新版本"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-dac278fceff8">提交 commit eb0c211，持续增强 IP 转发自动恢复与当前 sing-box 内核特性，全项目达到超过 1.35 万星标。<a class="article-permalink article-paragraph-link" href="#p-dac278fceff8" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-030f52877a1d">来源记录：<code>src-shellcrash-latest-commit</code><a class="article-permalink article-paragraph-link" href="#p-030f52877a1d" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="05-参考资料">05 · 参考资料<a class="article-permalink article-heading-link" href="#05-%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="链接到章节：05 · 参考资料" title="链接到章节：05 · 参考资料"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<ul>
+<li><a href="https://github.com/Juewuy/ShellCrash" target="_blank" rel="noopener noreferrer">ShellCrash 官方代码仓库 (Juewuy/ShellCrash)</a> · 记录 ID：<code>src-shellcrash-repo</code>
+<ul>
+<li>ShellCrash 官方代码仓库与路由器部署使用指南</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/commit/c7f9caaf9b485ee31ee51eded83a9fe5fa20d223" target="_blank" rel="noopener noreferrer">ShellCrash 初始提交 (commit c7f9caa)</a> · 记录 ID：<code>src-shellcrash-init-commit</code>
+<ul>
+<li>核验 Juewuy 于 2020-07-08 提交的初始 Initial commit</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/commit/5b90f49c4f8bad63f6b287dad06a35d35a8e0016" target="_blank" rel="noopener noreferrer">更名为 ShellClash 提交 (commit 5b90f49)</a> · 记录 ID：<code>src-shellcrash-rename-clash</code>
+<ul>
+<li>核验 2020-09-12 更名为 ShellClash 的真实提交</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/commit/1bc6b7726bc7b1fe11fd60b4e78426df709df176" target="_blank" rel="noopener noreferrer">实装 iptables 增强模式提交 (commit 1bc6b77)</a> · 记录 ID：<code>src-shellcrash-iptables-commit</code>
+<ul>
+<li>核验 2021-05-16 引入 iptables 增强模式的真实提交</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/releases/tag/1.5.1" target="_blank" rel="noopener noreferrer">ShellCrash 1.5.1 发布说明</a> · 记录 ID：<code>src-shellcrash-release-1-5-1</code>
+<ul>
+<li>核验 2022-02-05 发布的 1.5.1 稳定版本</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/releases/tag/1.7.0" target="_blank" rel="noopener noreferrer">ShellCrash 1.7.0 发布说明</a> · 记录 ID：<code>src-shellcrash-release-1-7-0</code>
+<ul>
+<li>核验 2023-02-05 发布的 1.7.0 架构升级版</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/commit/0f20884ffd59330683d9d3138e12d58347c1bfe3" target="_blank" rel="noopener noreferrer">生态争议应对提交 (commit 0f20884)</a> · 记录 ID：<code>src-shellcrash-nov3-commit</code>
+<ul>
+<li>核验 2023-11-03 应对生态争议调整仓库说明的真实提交</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/commit/5c3d5e2a2493e348b871aec7ff189d467c4d574d" target="_blank" rel="noopener noreferrer">引入 Clash.Meta 核心提交 (commit 5c3d5e2)</a> · 记录 ID：<code>src-shellcrash-meta-commit</code>
+<ul>
+<li>核验 2023-12-27 引入 Meta 内核 v1.17.0 的真实提交</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/commit/b5fe9b1acc79ae2ac24f4753eee32c6c01b2a011" target="_blank" rel="noopener noreferrer">更名为 ShellCrash 与 sing-box 适配 (commit b5fe9b1)</a> · 记录 ID：<code>src-shellcrash-rename-crash</code>
+<ul>
+<li>核验 2024-01-10 更名为 ShellCrash 并适配 sing-box 的真实提交</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/releases/tag/1.9.0" target="_blank" rel="noopener noreferrer">ShellCrash 1.9.0 发布说明</a> · 记录 ID：<code>src-shellcrash-release-1-9-0</code>
+<ul>
+<li>核验 2024-03-09 发布的 1.9.0 架构版本</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/releases/tag/1.9.4" target="_blank" rel="noopener noreferrer">ShellCrash 1.9.4 发布说明</a> · 记录 ID：<code>src-shellcrash-release-1-9-4</code>
+<ul>
+<li>核验 2026-02-15 发布的 1.9.4 稳定版本</li>
+</ul>
+</li>
+<li><a href="https://github.com/Juewuy/ShellCrash/commit/eb0c211c176323815f67aa088d8152d6038cab21" target="_blank" rel="noopener noreferrer">ShellCrash 1.9.5beta3 更新提交 (commit eb0c211)</a> · 记录 ID：<code>src-shellcrash-latest-commit</code>
+<ul>
+<li>核验 2026-08-02 发布的 1.9.5beta3 更新提交</li>
+</ul>
+</li>
+<li><a href="https://juewuy.github.io/" target="_blank" rel="noopener noreferrer">ShellCrash 官方文档与安装教程</a> · 记录 ID：<code>src-shellcrash-docs</code>
+<ul>
+<li>ShellCrash 官方安装脚本文档与使用说明站点</li>
+</ul>
+</li>
+<li><a href="https://t.me/ShellClash" target="_blank" rel="noopener noreferrer">ShellCrash 官方 Telegram 群组</a> · 记录 ID：<code>src-shellcrash-telegram</code>
+<ul>
+<li>ShellCrash 官方 Telegram 用户交流群组</li>
+</ul>
+</li>
+</ul>
+<h2 id="06-来源与边界">06 · 来源与边界<a class="article-permalink article-heading-link" href="#06-%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%BE%B9%E7%95%8C" aria-label="链接到章节：06 · 来源与边界" title="链接到章节：06 · 来源与边界"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<p id="p-676eb2184eb3">本文严格基于公开的代码仓库、Git 提交历史、Release 发布日志、官方文档及开源社区议题交流编写，恪守公共技术边界，绝不探究开发者线下现实身份与个人隐私。<a class="article-permalink article-paragraph-link" href="#p-676eb2184eb3" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-41af9568bec8">本页依据截至 2026-10-02 的公开技术资料整理；人物档案原文仍保留在 <a href="/people/juewuy">原人物页面</a>。<a class="article-permalink article-paragraph-link" href="#p-41af9568bec8" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p class="article-toc-return"><a href="#toc">↑ 返回目录</a></p></article><script>(function initializeArticleNavigation() {
+  const article = document.querySelector('.article-content .markdown-body');
+  if (!article) return;
+  const navigationRoot = document.querySelector('.article-view.wiki-view') || article;
+  const toc = navigationRoot.querySelector('.wiki-sidebar-toc .toc');
+  const tocEntries = toc ? [...toc.querySelectorAll('a[href^="#"]')].map(link => {
+    const hash = link.getAttribute('href') || '';
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+    const target = document.getElementById(id);
+    return target && article.contains(target) ? { id, link, target } : null;
+  }).filter(Boolean) : [];
+  const setActive = id => {
+    if (!tocEntries.some(entry => entry.id === id)) return;
+    for (const entry of tocEntries) {
+      const active = entry.id === id;
+      entry.link.classList.toggle('is-active', active);
+      if (active) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    }
+  };
+  const updateActive = () => {
+    if (!tocEntries.length) return;
+    const activationLine = 120;
+    let current = tocEntries[0];
+    for (const entry of tocEntries) {
+      if (!entry.target.getClientRects().length) continue;
+      const rect = entry.target.getBoundingClientRect();
+      if (rect.top <= activationLine) current = entry;
+    }
+    setActive(current.id);
+  };
+  let activeFrame = 0;
+  const scheduleActiveUpdate = () => {
+    if (activeFrame) return;
+    activeFrame = window.requestAnimationFrame(() => {
+      activeFrame = 0;
+      updateActive();
+    });
+  };
+  function reveal(hash) {
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target || !article.contains(target)) return;
+    setActive(id);
+    let changed = false;
+    const open = element => {
+      if (element.tagName === 'DETAILS' && !element.open) { element.open = true; changed = true; }
+    };
+    for (let parent = target; parent && parent !== article; parent = parent.parentElement) open(parent);
+    // Historical details/summary aliases sit immediately before the details.
+    if (target.classList.contains('article-anchor')) {
+      let sibling = target.nextElementSibling;
+      while (sibling?.classList.contains('article-anchor')) sibling = sibling.nextElementSibling;
+      if (sibling) open(sibling);
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+  navigationRoot.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    reveal(link.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  reveal(location.hash);
+  updateActive();
+  if (tocEntries.length) window.addEventListener('scroll', scheduleActiveUpdate, { passive: true });
+})();</script></div></div></div></div><footer class="site-footer"><div><h2>关于这份目录</h2><p>依据项目说明、应用官网及商店页面整理。本站不提供代理节点、订阅配置或破解软件，也不托管、镜像或重新分发安装包。</p><p class="analytics-notice">使用无 Cookie 的匿名统计，不建立个人画像。<!-- --> <a href="/privacy">查看隐私说明</a> · <span>加入 Telegram 群组<!-- --> <a class="footer-tg-mention" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank">@hunrunwin</a> <!-- -->交流使用经验</span> · <span>关注 Telegram 频道<!-- --> <a class="footer-tg-mention" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank">@huarunying</a> <!-- -->接收客户端最新版本推送</span></p></div><nav aria-label="网站说明"><a href="/about">关于本站</a><a href="/editorial-policy">编辑与收录标准</a><a href="/corrections">投稿与纠错</a><a href="/privacy">隐私政策</a><a href="/terms">使用条款</a><div class="site-footer-community"><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span>Twitter</span></a><a class="site-footer-tg-link" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 群组</span></a><a class="site-footer-tg-link" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 频道</span></a></div></nav></footer></div></main><script defer="" src="/wiki/_shell/9b07158a6c9c2c0b9cb350bc37c403c3d9349656049cf29cc562823fcf3e4fb6.js"></script><script>(()=>{const d=document.querySelector('.wiki-sidebar-toc-disclosure');if(!d)return;const mobile=()=>window.matchMedia('(max-width: 800px)').matches;let suppressHashOpen=false;const openForHash=()=>{if(location.hash&&!suppressHashOpen)d.open=true;suppressHashOpen=false;};if(mobile()&&!location.hash)d.open=false;d.querySelectorAll('.wiki-sidebar-toc-slot a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(mobile()){suppressHashOpen=true;d.open=false;}}));window.addEventListener('hashchange',openForHash);openForHash()})();</script></body></html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sockrocket：Rust 代理客户端与梅林插件 · 翻墙应用商店</title><meta name="description" content="采用 Sockrocket Rust 内核的跨平台代理项目，提供 macOS、Windows、Linux 桌面界面、命令行及 AsusWRT-Merlin 软件中心插件。"><link rel="canonical" href="https://huarun.win/wiki/sockrocket"><meta name="robots" content="noindex, follow"><meta name="googlebot" content="noindex, follow"><meta property="og:type" content="article"><meta property="og:title" content="Sockrocket：Rust 代理客户端与梅林插件"><meta property="og:description" content="采用 Sockrocket Rust 内核的跨平台代理项目，提供 macOS、Windows、Linux 桌面界面、命令行及 AsusWRT-Merlin 软件中心插件。"><meta property="og:url" content="https://huarun.win/wiki/sockrocket"><meta property="og:site_name" content="华润赢·翻墙应用商店"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://huarun.win/apple-touch-icon.png"><meta property="og:image:alt" content="华润赢·翻墙应用商店"><meta property="article:published_time" content="2026-11-26"><meta property="article:modified_time" content="2026-11-26"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Sockrocket：Rust 代理客户端与梅林插件"><meta name="twitter:description" content="采用 Sockrocket Rust 内核的跨平台代理项目，提供 macOS、Windows、Linux 桌面界面、命令行及 AsusWRT-Merlin 软件中心插件。"><meta name="twitter:image" content="https://huarun.win/apple-touch-icon.png"><meta name="twitter:image:alt" content="华润赢·翻墙应用商店"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://huarun.win/wiki/sockrocket#article","url":"https://huarun.win/wiki/sockrocket","name":"Sockrocket：Rust 代理客户端与梅林插件","description":"采用 Sockrocket Rust 内核的跨平台代理项目，提供 macOS、Windows、Linux 桌面界面、命令行及 AsusWRT-Merlin 软件中心插件。","inLanguage":"zh-CN","headline":"Sockrocket：Rust 代理客户端与梅林插件","datePublished":"2026-11-26","dateModified":"2026-11-26","image":"https://huarun.win/apple-touch-icon.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://huarun.win/wiki/sockrocket"},"publisher":{"@type":"Organization","name":"华润赢·翻墙应用商店","url":"https://huarun.win/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://huarun.win/"},{"@type":"ListItem","position":2,"name":"百科","item":"https://huarun.win/wiki"},{"@type":"ListItem","position":3,"name":"Sockrocket：Rust 代理客户端与梅林插件","item":"https://huarun.win/wiki/sockrocket"}]}]}</script><link rel="icon" href="/favicon.svg?v=huayun-1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=huayun-1"><script>(function(){try{var a=location.pathname==='/corrections/app'||location.pathname==='/corrections/app/';if(a)document.documentElement.classList.add('huarun-client-page');var t=a?new URLSearchParams(location.search).get('theme'):localStorage.getItem('theme');if(a&&t!=='dark'&&t!=='light')t=null;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d)){document.documentElement.classList.add('dark');}if(a)return;var p=localStorage.getItem('palette');if(p&&p!=='default'){document.documentElement.setAttribute('data-palette',p);}}catch(e){}})();</script><link rel="stylesheet" href="/wiki/_shell/eb02017b7448fac60509d241b87143e3870d94feb7cbdb51c1eef2bd8a2d54a1.css"></head><body><link rel="preload" as="image" href="/brand/huayun-icon.svg"><main class="history-view article-view wiki-view"><div id="article-site-header" data-active-section="wiki" style="display:contents"><header class="topbar"><div class="topbar-leading"><a href="/" class="brand" aria-label="华润赢首页"><img class="brand-mark" src="/brand/huayun-icon.svg" alt="" width="28" height="28" loading="eager" aria-hidden="true"><span class="brand-name">华润赢</span></a></div><nav class="site-sections" aria-label="主要栏目"><a href="/">应用</a><a href="/vps">VPS</a><a href="/jichang">机场</a><a href="/history">纪事</a><a href="/wiki" aria-current="page" class="active">百科</a></nav><div class="topbar-end"><div class="topbar-actions"><a href="/download" class="topbar-client-download" aria-label="下载华润赢客户端" title="下载华润赢客户端"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-smartphone topbar-client-download-icon" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#smartphone-download"></use></svg><span class="topbar-client-download-label"><span class="topbar-client-download-prefix">下载本站</span>客户端</span></a><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" class="topbar-social-link topbar-x-link" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span class="topbar-social-label">Twitter</span></a><a aria-label="Telegram 群组 @hunrunwin" class="topbar-social-link topbar-tg-group" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank" title="加入 Telegram 群组 @hunrunwin 交流使用经验与反馈建议"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">群组</span></a><a aria-label="Telegram 频道 @huarunying" class="topbar-social-link topbar-tg-channel" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank" title="关注 Telegram 频道 @huarunying 获取客户端版本更新"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span class="topbar-social-label">频道</span></a><div class="palette-selector-wrap"><button aria-expanded="false" aria-haspopup="true" aria-label="主题与配色设置" class="topbar-icon-btn palette-toggle-btn " title="当前：经典蓝 · 浅色（点击设置）" type="button"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-palette palette-toggle-icon-desktop" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#palette"></use></svg><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-ellipsis palette-toggle-icon-mobile" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#ellipsis"></use></svg></button></div></div></div></header><nav class="mobile-site-tabs" aria-label="底部主要栏目"><a href="/"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-store" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#store"></use></svg></span><span>应用</span></a><a href="/vps"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-cloud" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#cloud"></use></svg></span><span>VPS</span></a><a href="/jichang"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-plane" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#plane"></use></svg></span><span>机场</span></a><a href="/history"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="1.8" class="lucide lucide-rotate-ccw-clock" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#rotate-ccw-clock"></use></svg></span><span>纪事</span></a><a href="/wiki" aria-current="page"><span class="mobile-site-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" stroke-width="2.3" class="lucide lucide-book-open" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#book-open"></use></svg></span><span>百科</span></a></nav></div><div class="wiki-layout"><div class="history-page wiki-page"><aside class="wiki-sidebar wiki-sidebar-toc" aria-label="词条阅读导航"><details class="wiki-sidebar-toc-disclosure" open=""><summary class="wiki-sidebar-toc-summary"><span>目录</span><span class="wiki-sidebar-toc-action" aria-hidden="true"></span></summary><div class="wiki-sidebar-toc-slot"><nav class="toc" id="toc" aria-label="文章目录"><div class="toc-label">目录</div><ol><li><a href="#01-%E8%AF%8D%E6%9D%A1%E6%A6%82%E8%A7%88">01 · 词条概览</a></li><li><a href="#02-%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F">02 · 使用方式</a><ol><li><a href="#%E6%A1%8C%E9%9D%A2%E7%95%8C%E9%9D%A2-%E8%AE%A2%E9%98%85%E4%B8%8E%E5%88%86%E6%B5%81">桌面界面、订阅与分流</a></li><li><a href="#%E6%A2%85%E6%9E%97%E8%BD%AF%E4%BB%B6%E4%B8%AD%E5%BF%83%E6%8F%92%E4%BB%B6">梅林软件中心插件</a></li></ol></li><li><a href="#03-%E5%86%85%E6%A0%B8%E5%85%B3%E8%81%94">03 · 内核关联</a></li><li><a href="#04-%E7%89%88%E6%9C%AC%E5%8F%91%E8%A1%8C">04 · 版本发行</a><ol><li><a href="#v0-1-20-%E5%AE%8C%E6%95%B4%E5%8F%91%E8%A1%8C">v0.1.20 完整发行</a></li><li><a href="#v0-1-21-%E7%9A%84%E9%99%84%E4%BB%B6%E7%8A%B6%E6%80%81">v0.1.21 的附件状态</a></li></ol></li><li><a href="#05-%E4%B8%8B%E8%BD%BD%E7%94%9F%E6%80%81%E4%B8%8E%E5%AE%89%E8%A3%85%E6%9D%A1%E4%BB%B6">05 · 下载生态与安装条件</a><ol><li><a href="#%E6%A1%8C%E9%9D%A2%E5%AE%89%E8%A3%85%E5%8C%85">桌面安装包</a></li><li><a href="#%E6%A2%85%E6%9E%97%E5%AE%89%E8%A3%85%E5%8C%85%E4%B8%8E%E5%8E%86%E5%8F%B2%E7%95%8C%E9%9D%A2">梅林安装包与历史界面</a></li></ol></li><li><a href="#06-%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%BE%B9%E7%95%8C">06 · 来源与边界</a></li></ol></nav></div></details></aside><div class="wiki-main-column"><div class="article-reading"><a href="/wiki" class="article-return"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>返回百科</a><div class="article-content"><article class="markdown-body"><header><p class="eyebrow">百科</p><h1>Sockrocket<span class="subtitle">Rust 代理客户端与梅林插件</span></h1><p class="meta">翻墙应用商店 · <time datetime="2026-11-26">2026-11-26</time> · 更新于 <time datetime="2026-11-26">2026-11-26</time></p><div class="badge-group"><span class="badge">客户端应用</span><span class="badge">路由器插件</span><span class="badge">开源</span></div></header><p id="p-b24d2926daa2"><a href="/wiki">返回百科</a><a class="article-permalink article-paragraph-link" href="#p-b24d2926daa2" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<blockquote>
+<p id="p-28f8fe64f949"><strong>条目导读</strong><a class="article-permalink article-paragraph-link" href="#p-28f8fe64f949" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-b94c1e7aeffa">Sockrocket 是由 GitHub 组织 sockrockets 发布的 Rust 代理项目，提供原生桌面界面、命令行程序和 AsusWRT-Merlin 软件中心插件。三个使用入口复用项目中的 Sockrocket 代理核心。<a class="article-permalink article-paragraph-link" href="#p-b94c1e7aeffa" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-4a96766ca4a7">本页依据 2026-11-26 核验的官方源码、文档及 v0.1.20 完整发行整理，按“概览 → 使用方式 → 内核关联 → 版本发行 → 下载生态 → 来源与边界”说明功能、分发与安装条件。<a class="article-permalink article-paragraph-link" href="#p-4a96766ca4a7" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+</blockquote>
+<h2 id="01-词条概览">01 · 词条概览<a class="article-permalink article-heading-link" href="#01-%E8%AF%8D%E6%9D%A1%E6%A6%82%E8%A7%88" aria-label="链接到章节：01 · 词条概览" title="链接到章节：01 · 词条概览"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>公开资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目名称</td>
+<td>Sockrocket</td>
+</tr>
+<tr>
+<td>项目仓库</td>
+<td><a href="https://github.com/sockrockets/sockrocket" target="_blank" rel="noopener noreferrer">sockrockets/sockrocket</a></td>
+</tr>
+<tr>
+<td>官方网站</td>
+<td><a href="https://sockrockets.github.io/sockrocket/" target="_blank" rel="noopener noreferrer">Sockrocket</a></td>
+</tr>
+<tr>
+<td>桌面平台</td>
+<td>macOS、Windows、Linux</td>
+</tr>
+<tr>
+<td>路由器环境</td>
+<td>带软件中心的兼容 AsusWRT-Merlin 或华硕官改固件</td>
+</tr>
+<tr>
+<td>界面与内核</td>
+<td>GPUI 桌面界面、项目自身的 Sockrocket Rust 核心</td>
+</tr>
+<tr>
+<td>源码与许可</td>
+<td>应用、核心及插件源码公开，项目 LICENSE 声明 Apache-2.0</td>
+</tr>
+<tr>
+<td>软件费用</td>
+<td>核验时公开下载和使用流程不要求软件购买；代理节点及订阅自行配置</td>
+</tr>
+</tbody>
+</table>
+<p id="p-7d9b8128db19">仓库同时提供桌面应用、CLI、路由器插件和构建材料。不同入口具有各自的系统权限和安装条件，存在桌面安装包不能证明所有路由器型号兼容。<a class="article-permalink article-paragraph-link" href="#p-7d9b8128db19" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="02-使用方式">02 · 使用方式<a class="article-permalink article-heading-link" href="#02-%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F" aria-label="链接到章节：02 · 使用方式" title="链接到章节：02 · 使用方式"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<h3 id="桌面界面-订阅与分流">桌面界面、订阅与分流<a class="article-permalink article-heading-link" href="#%E6%A1%8C%E9%9D%A2%E7%95%8C%E9%9D%A2-%E8%AE%A2%E9%98%85%E4%B8%8E%E5%88%86%E6%B5%81" aria-label="链接到章节：桌面界面、订阅与分流" title="链接到章节：桌面界面、订阅与分流"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-84c448e3b8f4">桌面版本使用 GPUI 提供原生界面，管理节点与订阅、选择出口、查看连接及流量，并提供系统代理和规则分流功能。官方文档列出的原生协议包括 Shadowsocks、VMess、VLESS、Trojan、TUIC、Hysteria2、AnyTLS 和 WireGuard。具体传输及 UDP 能力按<a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/docs/protocols.md" target="_blank" rel="noopener noreferrer">协议说明</a>区分，不能把支持某协议理解为支持其全部扩展。<a class="article-permalink article-paragraph-link" href="#p-84c448e3b8f4" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-c554026732b8">TUN 接管需要管理员权限和可用的 TUN 环境。软件本身不提供代理节点或订阅服务；下载客户端后仍需配置自己的网络服务。<a class="article-permalink article-paragraph-link" href="#p-c554026732b8" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="梅林软件中心插件">梅林软件中心插件<a class="article-permalink article-heading-link" href="#%E6%A2%85%E6%9E%97%E8%BD%AF%E4%BB%B6%E4%B8%AD%E5%BF%83%E6%8F%92%E4%BB%B6" aria-label="链接到章节：梅林软件中心插件" title="链接到章节：梅林软件中心插件"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-03bf3ed6f48e">路由器插件用于兼容固件上的局域网代理。官方<a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/docs/merlin.md" target="_blank" rel="noopener noreferrer">梅林指南</a>要求软件中心、JFFS 和自定义脚本；原版 AsusWRT-Merlin 并不自带该软件中心。<a class="article-permalink article-paragraph-link" href="#p-03bf3ed6f48e" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-b9e3e7e10692">安装包按 <code>arm</code>、<code>hnd</code>、<code>hnd_v8</code>、<code>qca</code>、<code>mtk</code>、<code>ipq32</code>、<code>ipq64</code> 区分固件平台。选择应同时核对<a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/docs/merlin-models.md" target="_blank" rel="noopener noreferrer">完整型号表</a>和实际固件用户空间，单凭“华硕路由器”或芯片支持 64 位无法确定安装包。<a class="article-permalink article-paragraph-link" href="#p-b9e3e7e10692" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="03-内核关联">03 · 内核关联<a class="article-permalink article-heading-link" href="#03-%E5%86%85%E6%A0%B8%E5%85%B3%E8%81%94" aria-label="链接到章节：03 · 内核关联" title="链接到章节：03 · 内核关联"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<p id="p-c3e6c7fa0b54">项目的代理核心位于 <a href="https://github.com/sockrockets/sockrocket/tree/653ab2a282096adae4609a626a49b63b788a7417/crates/sockrocket-core" target="_blank" rel="noopener noreferrer"><code>crates/sockrocket-core</code></a>。桌面 GUI、CLI 和梅林插件使用同一 Rust 实现；<a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/Cargo.toml" target="_blank" rel="noopener noreferrer">工作区声明</a>及组件依赖可以核对这一结构。<a class="article-permalink article-paragraph-link" href="#p-c3e6c7fa0b54" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-b4e117e4058d">项目可以导入部分 Clash / sing-box 格式的配置。这描述的是输入格式兼容能力，目录中的核心身份登记为 Sockrocket（Rust）。配置格式与实际处理连接的核心分别依据源码判断。<a class="article-permalink article-paragraph-link" href="#p-b4e117e4058d" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="04-版本发行">04 · 版本发行<a class="article-permalink article-heading-link" href="#04-%E7%89%88%E6%9C%AC%E5%8F%91%E8%A1%8C" aria-label="链接到章节：04 · 版本发行" title="链接到章节：04 · 版本发行"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<h3 id="v0-1-20-完整发行">v0.1.20 完整发行<a class="article-permalink article-heading-link" href="#v0-1-20-%E5%AE%8C%E6%95%B4%E5%8F%91%E8%A1%8C" aria-label="链接到章节：v0.1.20 完整发行" title="链接到章节：v0.1.20 完整发行"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-ef5cc928b954">本次收录采用 <a href="https://github.com/sockrockets/sockrocket/releases/tag/v0.1.20" target="_blank" rel="noopener noreferrer">v0.1.20</a>，发布时间为 2026-11-24 15:23:53 UTC，标签指向提交 <code>653ab2a282096adae4609a626a49b63b788a7417</code>。该正式发行同时提供五个桌面 GUI 安装包和七个梅林软件中心安装包。<a class="article-permalink article-paragraph-link" href="#p-ef5cc928b954" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="v0-1-21-的附件状态">v0.1.21 的附件状态<a class="article-permalink article-heading-link" href="#v0-1-21-%E7%9A%84%E9%99%84%E4%BB%B6%E7%8A%B6%E6%80%81" aria-label="链接到章节：v0.1.21 的附件状态" title="链接到章节：v0.1.21 的附件状态"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-dea0c4770fe5">核验时较新的 <a href="https://github.com/sockrockets/sockrocket/releases/tag/v0.1.21" target="_blank" rel="noopener noreferrer">v0.1.21</a>已发布，但附件尚未覆盖 Windows、Linux、macOS Intel 和全部梅林平台。应用目录因此沿用上一套附件完整的正式发行，避免在同一共用版本中混合多个版本的安装包。<a class="article-permalink article-paragraph-link" href="#p-dea0c4770fe5" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-668256d55a6f">本页记录的是核验时点的附件状态。后续版本与当前收录下载入口见 <a href="/apps/sockrocket">Sockrocket 应用页面</a>。<a class="article-permalink article-paragraph-link" href="#p-668256d55a6f" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="05-下载生态与安装条件">05 · 下载生态与安装条件<a class="article-permalink article-heading-link" href="#05-%E4%B8%8B%E8%BD%BD%E7%94%9F%E6%80%81%E4%B8%8E%E5%AE%89%E8%A3%85%E6%9D%A1%E4%BB%B6" aria-label="链接到章节：05 · 下载生态与安装条件" title="链接到章节：05 · 下载生态与安装条件"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<h3 id="桌面安装包">桌面安装包<a class="article-permalink article-heading-link" href="#%E6%A1%8C%E9%9D%A2%E5%AE%89%E8%A3%85%E5%8C%85" aria-label="链接到章节：桌面安装包" title="链接到章节：桌面安装包"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>正式发行文件</th>
+<th>适用架构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>sockrocket-macos-aarch64.dmg</code></td>
+<td>Apple 芯片，macOS 12 及以上</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>sockrocket-macos-x86_64.dmg</code></td>
+<td>Intel，macOS 12 及以上</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>sockrocket-windows-x86_64.zip</code></td>
+<td>x64</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>sockrocket-linux-x86_64.tar.gz</code></td>
+<td>x64</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>sockrocket-linux-aarch64.tar.gz</code></td>
+<td>ARM64</td>
+</tr>
+</tbody>
+</table>
+<p id="p-fb765af9ea8a">macOS 最低系统版本来自发行构建声明。Windows 和 Linux 的发行架构由实际附件及构建材料核对，不在此推断未写明的最低系统版本。<a class="article-permalink article-paragraph-link" href="#p-fb765af9ea8a" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h3 id="梅林安装包与历史界面">梅林安装包与历史界面<a class="article-permalink article-heading-link" href="#%E6%A2%85%E6%9E%97%E5%AE%89%E8%A3%85%E5%8C%85%E4%B8%8E%E5%8E%86%E5%8F%B2%E7%95%8C%E9%9D%A2" aria-label="链接到章节：梅林安装包与历史界面" title="链接到章节：梅林安装包与历史界面"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h3>
+<p id="p-29f7e74a1ee1"><code>arm</code> 使用 ARMv7 软浮点；<code>hnd</code>、<code>qca</code>、<code>ipq32</code> 使用 ARMv7 硬浮点；<code>hnd_v8</code>、<code>mtk</code>、<code>ipq64</code> 使用 AArch64。相同 CPU 架构下仍有不同固件平台，不能互换安装包。<a class="article-permalink article-paragraph-link" href="#p-29f7e74a1ee1" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p id="p-9ea46d0113de">官方仓库同时包含历史界面和桌面设计示意图。本站采用图内标识为 v0.1.2 的 macOS 历史预览及标识为 v0.1.3 的梅林管理界面，后者的节点、地址、SSID 和凭据已由官方脱敏。README 中其他桌面示意图的制作方式由<a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/docs/images/readme/README.md" target="_blank" rel="noopener noreferrer">配图说明</a>解释；历史图片不代表本次安装或当前版本实测。<a class="article-permalink article-paragraph-link" href="#p-9ea46d0113de" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<h2 id="06-来源与边界">06 · 来源与边界<a class="article-permalink article-heading-link" href="#06-%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%BE%B9%E7%95%8C" aria-label="链接到章节：06 · 来源与边界" title="链接到章节：06 · 来源与边界"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></h2>
+<ul>
+<li><a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/README.md" target="_blank" rel="noopener noreferrer">固定发行版 README</a>：项目入口、功能、平台和安装包。</li>
+<li><a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/docs/getting-started.md" target="_blank" rel="noopener noreferrer">入门指南</a>、<a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/docs/protocols.md" target="_blank" rel="noopener noreferrer">协议说明</a>：运行方式与协议能力边界。</li>
+<li><a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/docs/merlin.md" target="_blank" rel="noopener noreferrer">梅林指南</a>、<a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/docs/merlin-models.md" target="_blank" rel="noopener noreferrer">机型表</a>：软件中心、固件和架构条件。</li>
+<li><a href="https://github.com/sockrockets/sockrocket/releases/tag/v0.1.20" target="_blank" rel="noopener noreferrer">v0.1.20</a>、<a href="https://github.com/sockrockets/sockrocket/releases/tag/v0.1.21" target="_blank" rel="noopener noreferrer">v0.1.21</a>：发行时间与实际附件集合。</li>
+<li><a href="https://github.com/sockrockets/sockrocket/blob/653ab2a282096adae4609a626a49b63b788a7417/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 LICENSE</a>：项目许可声明。</li>
+</ul>
+<p id="p-f80b9fb61419">核验日期为 2026-11-26。本页依据公开源码、文档和发行材料整理，未执行第三方安装器，未进行真实代理连接、路由器刷机、TUN 连通性或性能测试。<a class="article-permalink article-paragraph-link" href="#p-f80b9fb61419" aria-label="此段落的链接" title="此段落的链接"><svg width="16" height="16" viewBox="0 0 24 24" stroke-width="2" class="lucide lucide-link" aria-hidden="true" focusable="false"><use href="/brand/ui-4986bfe580113f95.svg#link"></use></svg></a></p>
+<p class="article-toc-return"><a href="#toc">↑ 返回目录</a></p></article><script>(function initializeArticleNavigation() {
+  const article = document.querySelector('.article-content .markdown-body');
+  if (!article) return;
+  const navigationRoot = document.querySelector('.article-view.wiki-view') || article;
+  const toc = navigationRoot.querySelector('.wiki-sidebar-toc .toc');
+  const tocEntries = toc ? [...toc.querySelectorAll('a[href^="#"]')].map(link => {
+    const hash = link.getAttribute('href') || '';
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+    const target = document.getElementById(id);
+    return target && article.contains(target) ? { id, link, target } : null;
+  }).filter(Boolean) : [];
+  const setActive = id => {
+    if (!tocEntries.some(entry => entry.id === id)) return;
+    for (const entry of tocEntries) {
+      const active = entry.id === id;
+      entry.link.classList.toggle('is-active', active);
+      if (active) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    }
+  };
+  const updateActive = () => {
+    if (!tocEntries.length) return;
+    const activationLine = 120;
+    let current = tocEntries[0];
+    for (const entry of tocEntries) {
+      if (!entry.target.getClientRects().length) continue;
+      const rect = entry.target.getBoundingClientRect();
+      if (rect.top <= activationLine) current = entry;
+    }
+    setActive(current.id);
+  };
+  let activeFrame = 0;
+  const scheduleActiveUpdate = () => {
+    if (activeFrame) return;
+    activeFrame = window.requestAnimationFrame(() => {
+      activeFrame = 0;
+      updateActive();
+    });
+  };
+  function reveal(hash) {
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target || !article.contains(target)) return;
+    setActive(id);
+    let changed = false;
+    const open = element => {
+      if (element.tagName === 'DETAILS' && !element.open) { element.open = true; changed = true; }
+    };
+    for (let parent = target; parent && parent !== article; parent = parent.parentElement) open(parent);
+    // Historical details/summary aliases sit immediately before the details.
+    if (target.classList.contains('article-anchor')) {
+      let sibling = target.nextElementSibling;
+      while (sibling?.classList.contains('article-anchor')) sibling = sibling.nextElementSibling;
+      if (sibling) open(sibling);
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+  navigationRoot.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    reveal(link.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  reveal(location.hash);
+  updateActive();
+  if (tocEntries.length) window.addEventListener('scroll', scheduleActiveUpdate, { passive: true });
+})();</script></div></div></div></div><footer class="site-footer"><div><h2>关于这份目录</h2><p>依据项目说明、应用官网及商店页面整理。本站不提供代理节点、订阅配置或破解软件，也不托管、镜像或重新分发安装包。</p><p class="analytics-notice">使用无 Cookie 的匿名统计，不建立个人画像。<!-- --> <a href="/privacy">查看隐私说明</a> · <span>加入 Telegram 群组<!-- --> <a class="footer-tg-mention" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank">@hunrunwin</a> <!-- -->交流使用经验</span> · <span>关注 Telegram 频道<!-- --> <a class="footer-tg-mention" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank">@huarunying</a> <!-- -->接收客户端最新版本推送</span></p></div><nav aria-label="网站说明"><a href="/about">关于本站</a><a href="/editorial-policy">编辑与收录标准</a><a href="/corrections">投稿与纠错</a><a href="/privacy">隐私政策</a><a href="/terms">使用条款</a><div class="site-footer-community"><a aria-label="华润赢的 Twitter（X）账号 @huarunwin" href="https://x.com/huarunwin" rel="noreferrer noopener" target="_blank" title="访问华润赢的 Twitter（X）主页 @huarunwin"><span class="topbar-x-icon" aria-hidden="true"></span><span>Twitter</span></a><a class="site-footer-tg-link" href="https://t.me/hunrunwin" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 群组</span></a><a class="site-footer-tg-link" href="https://t.me/huarunying" rel="noreferrer noopener" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/brand/ui-4986bfe580113f95.svg#telegram"></use></svg><span>Telegram 频道</span></a></div></nav></footer></div></main><script defer="" src="/wiki/_shell/9b07158a6c9c2c0b9cb350bc37c403c3d9349656049cf29cc562823fcf3e4fb6.js"></script><script>(()=>{const d=document.querySelector('.wiki-sidebar-toc-disclosure');if(!d)return;const mobile=()=>window.matchMedia('(max-width: 800px)').matches;let suppressHashOpen=false;const openForHash=()=>{if(location.hash&&!suppressHashOpen)d.open=true;suppressHashOpen=false;};if(mobile()&&!location.hash)d.open=false;d.querySelectorAll('.wiki-sidebar-toc-slot a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(mobile()){suppressHashOpen=true;d.open=false;}}));window.addEventListener('hashchange',openForHash);openForHash()})();</script></body></html>
