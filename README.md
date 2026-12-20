@@ -2,11 +2,13 @@
 
 [打开阅读站](https://huarunwin.github.io/) · [华润赢主站](https://huarun.win/) · [查看同步记录](https://github.com/huarunwin/huarunwin.github.io/actions/workflows/pages.yml)
 
-本仓库维护 GitHub Pages 的发布配置。网站内容来自 [huarunwin-static](https://github.com/huarunwin/huarunwin-static) 已公开的 `main` 快照。首页、应用、机场、VPS、文章、动态和百科可以在 Pages 上浏览。页面中的图标、截图、头像、文章配图和社交分享图也由 Pages 提供。纠错和账户功能使用主站。作品和第三方素材沿用原有权利声明。
+本仓库维护 GitHub Pages 的发布配置。网站内容来自 [本站已确认的数据分支](https://github.com/huarunwin/huarunwin.github.io/tree/codex/site-snapshot)。首页、应用、机场、VPS、文章、动态和百科可以在 Pages 上浏览。页面中的图标、截图、头像、文章配图和社交分享图也由 Pages 提供。纠错和账户功能使用主站。作品和第三方素材沿用原有权利声明。
 
 2026-12-20 起，[VPS 项目站](https://github.com/huarunwin/vps)独立发布 [同域 /vps/](https://huarunwin.github.io/vps/)。根站工作流不检出 VPS 页面、专属资产和筛选索引，仍提供导航。根站版本记录需包含 `separateVps=true`，项目站单独核对 [version.json](https://huarunwin.github.io/vps/version.json)。过渡期两站只读同一公开镜像，旧客户端仍需要它。切换数据源前先验证旧图片恢复。回滚时先还原根站的检出与构建配置，验证完整产物后再撤下项目站。
 
 机场购买按钮直接打开该机场的推广地址，缺少有效推广地址时使用已登记官网。发布器从同一快照的 `airport-purchases.json` 读取主站已核验的最终目标，写入列表、详情页及手机底栏的原生链接。浏览器筛选后的卡片也使用同一份映射。主站的购买点击统计只覆盖经过主站购买入口的访问。
+
+数据分支只接收主站或动态完成发布后核对过的公开内容。新版回执的 snapshotSha 与兼容字段 mirrorSha 指同一数据提交。main 保留渲染器和已核验的历史截图。旧客户端仍可使用共享镜像。
 
 GitHub 托管运行器每 15 分钟检查一次镜像，实际运行时间由 GitHub 调度。工作流按固定的镜像提交生成站点，并与[线上版本记录](https://huarunwin.github.io/mirror-version.json)比较。发布代码相同，且镜像提交一致或只有 VPS 目录、首页、专属资源和索引不同，则跳过构建。此时 mirrorSha 保留实际部署的输入版本。目录树不完整或无法比较时重新构建。需要立即检查或在失败后重试时，在 Actions 中选择 **Publish the reading site → Run workflow**。已上线版本在下一次成功部署时更新。
 
@@ -20,9 +22,9 @@ GitHub 托管运行器每 15 分钟检查一次镜像，实际运行时间由 Gi
 
 本地验证使用 Node.js 22 或更新版本。安装依赖后运行 `npm test`。用公开镜像浅检出目标版本，再运行 `npm run build -- <镜像目录> <空输出目录> <镜像完整提交SHA> <本仓库完整提交SHA>` 即可生成该版本的页面和图片。
 
-镜像确认后，主站可通过 `workflow_dispatch` 携带 `mirror_sha` 唤醒本工作流。输入只用于标识触发来源，排队期间有新提交时始终以公开镜像 main 为准。发布后独立读取线上回执，核对镜像和阅读站提交、页面数、图片数及缺失引用。短暂缓存延迟只重试读取。
+镜像确认后，主站可通过 `workflow_dispatch` 携带 `mirror_sha` 唤醒本工作流。输入只用于标识触发来源，排队期间有新提交时始终以本仓 codex/site-snapshot 为准。发布后独立读取线上回执，核对镜像和阅读站提交、页面数、图片数及缺失引用。短暂缓存延迟只重试读取。
 
-每次发布时，独立只读任务用固定的候选客户端解析器核对同一快照与实际 Pages 上传包的所有卡片、详情、版本和附件。另用已发布的 v0.9.1 解析原始镜像并逐项比较。旧客户端在单个应用超过 10 个版本时只能读取前 10 条，单独报告缺失数量和警告。候选版本仍须完整匹配全部资料。运行时只读取公开 HTML，不执行镜像中的程序。核验失败标记该工作流失败，不阻止阅读站本身上线。更新客户端解析版本时同时调整 checkout 的固定提交和 Dart 版本。
+每次发布时，独立只读任务用正式版 v0.10.0 解析器核对同一快照与实际 Pages 上传包的所有卡片、详情、版本和附件。另用已发布的 v0.9.1 解析原始镜像并逐项比较。旧客户端在单个应用超过 10 个版本时只能读取前 10 条，单独报告缺失数量和警告。v0.10.0 仍须完整匹配全部资料。运行时只读取公开 HTML，不执行镜像中的程序。核验失败标记该工作流失败，不阻止阅读站本身上线。更新客户端解析版本时同时调整 checkout 的固定提交和 Dart 版本。
 
 ### Feed 分页快照
 

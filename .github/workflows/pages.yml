@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mirror_sha:
-        description: Confirmed mirror SHA (a newer main takes precedence)
+        description: Confirmed root data SHA (latest snapshot takes precedence)
         required: false
         type: string
 
@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Compare the public mirror with the live site
+      - name: Compare the root snapshot with the live site
         id: check
         run: node src/check.mjs
         env:
@@ -43,7 +43,7 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         uses: actions/checkout@v6
         with:
-          repository: huarunwin/huarunwin-static
+          repository: huarunwin/huarunwin.github.io
           ref: ${{ steps.check.outputs.mirror_sha }}
           path: snapshot
           persist-credentials: false
@@ -110,7 +110,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          repository: huarunwin/huarunwin-static
+          repository: huarunwin/huarunwin.github.io
           ref: ${{ needs.build.outputs.mirror_sha }}
           path: snapshot
           persist-credentials: false
@@ -147,7 +147,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: huarunwin/huarunwin
-          ref: 09f9a8a5e3ca51ab456d696bc4ec75bc4e6be5c3 # Pages candidate, not an app release
+          ref: c4246d496ade353882e5fdb71a5788f898783190 # v0.10.0
           path: client
           persist-credentials: false
           sparse-checkout: |
@@ -156,7 +156,7 @@ jobs:
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
           sdk: '3.13.5'
-      - name: Check complete Raw and Pages documents with the candidate parser
+      - name: Check complete Raw and Pages documents with the v0.10.0 parser
         run: |
           mkdir -p verifier/lib/data verifier/lib/released verifier/tool
           cp client/lib/data/{catalog_filters,html_parser,models}.dart verifier/lib/data/

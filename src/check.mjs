@@ -5,7 +5,7 @@ import { pagesSite } from './routing.mjs';
 import { published, source } from './live.mjs';
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'huarunwin-pages' };
 if (process.env.GH_TOKEN) headers.Authorization = 'Bearer ' + process.env.GH_TOKEN;
-const ref = await fetch('https://api.github.com/repos/' + source + '/git/ref/heads/main', {
+const ref = await fetch('https://api.github.com/repos/' + source + '/git/ref/heads/codex/site-snapshot', {
   headers, redirect: 'error', signal: AbortSignal.timeout(20000),
 });
 if (!ref.ok) throw new Error('Mirror source lookup returned HTTP ' + ref.status);
@@ -23,7 +23,7 @@ const live = res.ok ? await res.json() : null;
 const requested = process.env.REQUESTED_MIRROR;
 if (requested && !/^[a-f0-9]{40}$/.test(requested)) throw new Error('Invalid requested revision');
 // A queued trigger must never roll the reader back to an earlier snapshot.
-if (requested && requested !== mirrorSha) console.log('Coalesced mirror updates, using current main');
+if (requested && requested !== mirrorSha) console.log('Coalesced mirror updates, using latest root snapshot');
 let changed = !published(live, mirrorSha, rendererSha);
 if (changed && published(live, live?.mirrorSha, rendererSha)) {
   try {
@@ -42,10 +42,12 @@ if (changed && published(live, live?.mirrorSha, rendererSha)) {
     console.warn('Cannot compare complete root inputs. Rebuilding the root site.');
   }
 }
-const previousImages = published(live, live?.mirrorSha, live?.rendererSha)
+// Preserve validated image and legacy-runtime continuity across the source change.
+const legacy = live?.source === 'huarunwin/huarunwin-static' && live.separateVps === true;
+const previousImages = (legacy || published(live, live?.mirrorSha, live?.rendererSha))
   && /^[a-f0-9]{64}$/.test(live.imageManifestSha256) ? live.imageManifestSha256 : '';
 let previous = '';
-if (live?.source === source) {
+if (legacy || live?.source === source) {
   if (/^[a-f0-9]{12}-[a-f0-9]{12}$/.test(live.legacyRuntime)) previous = live.legacyRuntime;
   else if (!live.runtime && [live.rendererSha, live.mirrorSha].every(v => /^[a-f0-9]{40}$/.test(v)))
     previous = live.rendererSha.slice(0, 12) + '-' + live.mirrorSha.slice(0, 12);

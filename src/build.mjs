@@ -274,7 +274,7 @@ export async function build({ source, output, mirrorSha, rendererSha, separateVp
   bytes += detailScript.length;
   bytes += imageReport.imageBytes + (await lstat(path.join(out, imageReport.imageManifest))).size + (await lstat(path.join(out, runtime))).size;
   if (bytes >= 1_000_000_000) throw new Error('Pages output exceeds the published site size limit');
-  const receipt = { separateVps, source: 'huarunwin/huarunwin-static', mirrorSha, rendererSha, runtime: runtimeUrl, legacyRuntime, pages: pages.size,
+  const receipt = { separateVps, source: 'huarunwin/huarunwin.github.io', snapshotSha: mirrorSha, mirrorSha, rendererSha, runtime: runtimeUrl, legacyRuntime, pages: pages.size,
     assets: assets.size + imageReport.images, ...imageReport, archivedImages: verified?.size ?? 0, recoveredImages: recovered, restoredImages: files.size - images.size,
     missingImageReferences: missing.size, airportPurchaseTargets: Object.keys(airportPurchases ?? {}).length,
     feedArchivePages: feedSnapshot.size, staticDetails, sharedLayoutPages, layoutFragments: layouts.size, litePages, detailRuntime: detailRuntimeUrl, bytes };

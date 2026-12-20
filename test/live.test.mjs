@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { published, source, verifyLive } from '../src/live.mjs';
 const mirror = 'a'.repeat(40), renderer = 'b'.repeat(40);
-const receipt = { separateVps: true, source, mirrorSha: mirror, rendererSha: renderer, pages: 20, images: 2, missingImageReferences: 0 };
+const receipt = { separateVps: true, source, snapshotSha: mirror, mirrorSha: mirror, rendererSha: renderer, pages: 20, images: 2, missingImageReferences: 0 };
 test('Both source revisions and a complete asset receipt are required to skip a build', () => {
   assert.ok(published(receipt, mirror, renderer));
-  for (const diff of [{separateVps:false}, {source:'other'}, {rendererSha:mirror}, {mirrorSha:renderer},
+  for (const diff of [{separateVps:false}, {snapshotSha:renderer}, {snapshotSha:undefined}, {source:'other'}, {rendererSha:mirror}, {mirrorSha:renderer},
     {pages:0}, {images:null}, {missingImageReferences:1}]) {
     assert.equal(published({...receipt,...diff}, mirror, renderer), false);
   }
