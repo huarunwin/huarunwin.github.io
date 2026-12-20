@@ -6,6 +6,7 @@ import { parse, parseFragment, serialize } from 'parse5';
 import { build as bundle } from 'esbuild';
 import { imageTarget, linkTarget, pageRoute, pagesSite, primary, rewriteSrcset, staticResource } from './routing.mjs';
 import { readFeedSnapshot, restoreFeed } from './feed-snapshot.mjs';
+import { verifyArchive, previousImages } from './archive.mjs';
 import { imageHistory, publicImageFile, publishImages } from './images.mjs';
 
 const hex = /^[0-9a-f]{40}$/;
@@ -194,7 +195,7 @@ function transform(html, route, routes, assets, site, runtime, hasImage, airport
 }
 
 export async function build({ source, output, mirrorSha, rendererSha, separateVps = false, site = pagesSite, legacyRuntime = '',
-  archive = fileURLToPath(new URL('../archive/', import.meta.url)) }) {
+  archiveManifest, previousManifest, archive = fileURLToPath(new URL('../archive/', import.meta.url)) }) {
   if (!hex.test(mirrorSha) || !hex.test(rendererSha)) throw new Error('Both revision IDs must be full commit SHAs');
   const root = await realpath(source);
   await mkdir(output, { recursive: true });
@@ -209,12 +210,16 @@ export async function build({ source, output, mirrorSha, rendererSha, separateVp
   }
   const files = new Map([...images].map(file => [file, { path: path.join(root, file) }]));
   const originals = (await inventory(archive)).images;
-  const history = await imageHistory(root, mirrorSha);
+  const verified = archiveManifest ? await verifyArchive(archive, originals, archiveManifest) : null;
+  const history = verified ? new Map() : await imageHistory(root, mirrorSha);
+  const previous = await previousImages(previousManifest);
+  let recovered = 0;
   const missing = new Set();
   function hasImage(file) {
     if (files.has(file)) return true;
     if (history.has(file)) files.set(file, { blob: history.get(file) });
-    else if (originals.has(file)) files.set(file, { path: path.join(archive, file) });
+    else if (originals.has(file)) files.set(file, { path: path.join(archive, file), expected: verified?.get(file) });
+    else if (previous.has(file)) { files.set(file,{ recover: previous.get(file) }); recovered++; }
     else { missing.add(file); return false; }
     return true;
   }
@@ -263,13 +268,14 @@ export async function build({ source, output, mirrorSha, rendererSha, separateVp
     outfile: path.join(out, runtime), bundle: true, format: 'iife', platform: 'browser', target: 'es2020',
     minify: true, define: { PUBLIC_PAGE_PATHS: paths, PUBLIC_IMAGE_PATHS: JSON.stringify([...files.keys()].sort()),
       PUBLIC_AIRPORT_PURCHASES: JSON.stringify(airportPurchases) } });
+  if (verified && missing.size) throw Error('Unresolved image references: ' + [...missing].slice(0,5).join(', '));
   const imageReport = await publishImages(root, out, files);
   await writeFile(path.join(out, detailRuntime), detailScript);
   bytes += detailScript.length;
   bytes += imageReport.imageBytes + (await lstat(path.join(out, imageReport.imageManifest))).size + (await lstat(path.join(out, runtime))).size;
   if (bytes >= 1_000_000_000) throw new Error('Pages output exceeds the published site size limit');
   const receipt = { separateVps, source: 'huarunwin/huarunwin-static', mirrorSha, rendererSha, runtime: runtimeUrl, legacyRuntime, pages: pages.size,
-    assets: assets.size + imageReport.images, ...imageReport, restoredImages: files.size - images.size,
+    assets: assets.size + imageReport.images, ...imageReport, archivedImages: verified?.size ?? 0, recoveredImages: recovered, restoredImages: files.size - images.size,
     missingImageReferences: missing.size, airportPurchaseTargets: Object.keys(airportPurchases ?? {}).length,
     feedArchivePages: feedSnapshot.size, staticDetails, sharedLayoutPages, layoutFragments: layouts.size, litePages, detailRuntime: detailRuntimeUrl, bytes };
   await writeFile(path.join(out, 'mirror-version.json'), JSON.stringify(receipt) + '\n');
@@ -279,5 +285,6 @@ export async function build({ source, output, mirrorSha, rendererSha, separateVp
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [source, output, mirrorSha, rendererSha] = process.argv.slice(2);
-  console.log(await build({ source, output, mirrorSha, rendererSha, separateVps: true, legacyRuntime: process.env.PREVIOUS_READER }));
+  console.log(await build({ source, output, mirrorSha, rendererSha, separateVps: true, archiveManifest: new URL('../archive.sha256',import.meta.url),
+    previousManifest: process.env.PREVIOUS_IMAGES, legacyRuntime: process.env.PREVIOUS_READER }));
 }

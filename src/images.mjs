@@ -58,11 +58,12 @@ export async function publishImages(root, out, files) {
   const manifest = [];
   for (const file of [...files.keys()].sort()) {
     const source = files.get(file);
-    const bytes = source.path ? await readFile(source.path) :
+    const bytes = source.recover ? await source.recover() : source.path ? await readFile(source.path) :
       (await git('git', ['cat-file', 'blob', source.blob], { cwd: root, encoding: 'buffer', maxBuffer: 26 * 1024 * 1024 })).stdout;
     if (source.blob && createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex') !== source.blob)
       throw new Error('Historical image checksum mismatch: ' + file);
     const hash = digest(bytes);
+    if (source.expected && hash !== source.expected) throw Error('Archived image changed');
     const dest = path.join(out, file);
     await mkdir(path.dirname(dest), { recursive: true });
     await writeFile(dest, bytes);
@@ -72,5 +73,5 @@ export async function publishImages(root, out, files) {
   }
   const imageManifest = '/_pages/images.sha256';
   await writeFile(path.join(out, imageManifest), manifest.join(''));
-  return { images: manifest.length, imageBytes, imageManifest };
+  return { images: manifest.length, imageBytes, imageManifest, imageManifestSha256: digest(manifest.join('')) };
 }

@@ -47,8 +47,8 @@ jobs:
           ref: ${{ steps.check.outputs.mirror_sha }}
           path: snapshot
           persist-credentials: false
-          # Keep commit trees for versioned image links. Old image blobs are fetched on demand.
-          fetch-depth: 0
+          # Historical screenshots are held by the reading site.
+          fetch-depth: 1
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -60,6 +60,7 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         env:
           MIRROR_SHA: ${{ steps.check.outputs.mirror_sha }}
+          PREVIOUS_IMAGES: ${{ steps.check.outputs.previous_images }}
           PREVIOUS_READER: ${{ steps.check.outputs.previous_reader }}
         run: |
           test "$(git -C snapshot rev-parse HEAD)" = "$MIRROR_SHA"

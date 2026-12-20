@@ -42,11 +42,13 @@ if (changed && published(live, live?.mirrorSha, rendererSha)) {
     console.warn('Cannot compare complete root inputs. Rebuilding the root site.');
   }
 }
+const previousImages = published(live, live?.mirrorSha, live?.rendererSha)
+  && /^[a-f0-9]{64}$/.test(live.imageManifestSha256) ? live.imageManifestSha256 : '';
 let previous = '';
 if (live?.source === source) {
   if (/^[a-f0-9]{12}-[a-f0-9]{12}$/.test(live.legacyRuntime)) previous = live.legacyRuntime;
   else if (!live.runtime && [live.rendererSha, live.mirrorSha].every(v => /^[a-f0-9]{40}$/.test(v)))
     previous = live.rendererSha.slice(0, 12) + '-' + live.mirrorSha.slice(0, 12);
 }
-await appendFile(process.env.GITHUB_OUTPUT, 'mirror_sha=' + mirrorSha + '\nchanged=' + changed + '\nprevious_reader=' + previous + '\n');
+await appendFile(process.env.GITHUB_OUTPUT, 'mirror_sha=' + mirrorSha + '\nchanged=' + changed + '\nprevious_reader=' + previous + '\nprevious_images=' + previousImages + '\n');
 console.log(mirrorSha, changed ? 'needs publication' : 'already published');

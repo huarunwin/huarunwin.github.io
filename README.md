@@ -14,11 +14,11 @@ GitHub 托管运行器每 15 分钟检查一次镜像，实际运行时间由 Gi
 
 动态详情兼容两种快照：旧版内含导航和页脚，新版用 `hrw-layout-v1` 标记引用同次提交的 `_reader/shell/<SHA-256>.html`。发布器先校验摘要及插入位置，再恢复布局并改写链接；片段缺失、篡改或版本不支持都会中止构建。浏览器不另取片段，这些静态详情只需小型主题切换脚本，无需下载全站路由、图片和购买地址索引。标记为 `data-static-releases="1"` 的应用版本页不注入脚本。首次启用新版快照前先发布兼容的阅读站，并在版本记录中核对 `rendererSha`；同步后再核对 `mirrorSha`、`sharedLayoutPages`、`layoutFragments` 和 `litePages`。
 
-每次发布都从固定提交复制公开图片，保留原文件名、路径和字节。百科等页面仍引用旧图时，发布器会从该提交的历史中找回相同路径的原图。`archive/app-screenshots/` 保存了早于公开镜像记录的 54 张原版截图，发布器仅在页面仍引用时使用。第三方来源链接保留原地址。发布前逐张校验 SHA-256，文件路径和摘要可在[线上图片清单](https://huarunwin.github.io/_pages/images.sha256)中核对。
+根站只检出本次公开快照。2026-12-20 从[已验收的 #195 站点](https://github.com/huarunwin/huarunwin.github.io/actions/runs/50586162111)补齐 119 张旧图，与原有 54 张一起存入 archive/app-screenshots。archive.sha256 固定 173 张原图的摘要。历史截图仅在页面引用时发布，当前快照优先。以后新增的旧图引用可从上一次根站的已核验清单按原路径恢复，校验清单与原图的 SHA-256，禁止重定向。无法验证或缺图时中止上传。定期将新增的长期引用原图及其摘要从已确认的 Pages 成品归入 archive。可查看[线上图片清单](https://huarunwin.github.io/_pages/images.sha256)及回执的 imageManifestSha256、archivedImages、recoveredImages、missingImageReferences。
 
 部分克隆只批量预取页面实际引用的历史图片。批量请求失败时，由 Git 按固定对象 ID 读取本地内容，缺失的对象按需取回。发布器核验每张历史图片的 Git 对象 ID 和写出文件的 SHA-256；指定对象无法读取或内容不符时，构建失败，不替换为其他版本的图片。
 
-本地验证使用 Node.js 22 或更新版本。安装依赖后运行 `npm test`。用带提交历史的公开镜像检出目标版本，再运行 `npm run build -- <镜像目录> <空输出目录> <镜像完整提交SHA> <本仓库完整提交SHA>` 即可生成该版本的页面和图片。
+本地验证使用 Node.js 22 或更新版本。安装依赖后运行 `npm test`。用公开镜像浅检出目标版本，再运行 `npm run build -- <镜像目录> <空输出目录> <镜像完整提交SHA> <本仓库完整提交SHA>` 即可生成该版本的页面和图片。
 
 镜像确认后，主站可通过 `workflow_dispatch` 携带 `mirror_sha` 唤醒本工作流。输入只用于标识触发来源，排队期间有新提交时始终以公开镜像 main 为准。发布后独立读取线上回执，核对镜像和阅读站提交、页面数、图片数及缺失引用。短暂缓存延迟只重试读取。
 
