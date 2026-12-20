@@ -22,6 +22,11 @@ export function pageRoute(file) {
 }
 
 export function staticResource(path) {
+  if (path.startsWith('/vps-assets/')) {
+    if (/\/(?:master|admin)(?:[./-]|$)/i.test(path)) return false;
+    return /^\/vps-assets\/catalog\/catalog-[a-f0-9]{64}\.json$/.test(path) ||
+      /^\/vps-assets\/_next\/static\/(?:(?:chunks|css)\/[\w-][\w.-]*[-.][\w-]{8}\.(?:js|css)|(?:[a-f0-9]{64}|[a-f0-9-]{36})\/_(?:build|ssg)Manifest\.js)$/.test(path);
+  }
   return (path.startsWith('/_next/static/') || path.startsWith('/wiki/_shell/')) &&
     !/\/(?:master|admin)(?:[./-]|$)/i.test(path) &&
     /\.(?:m?js|css|json|woff2?|ttf|otf|eot|wasm)$/i.test(path);

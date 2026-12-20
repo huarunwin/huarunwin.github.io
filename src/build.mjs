@@ -112,8 +112,13 @@ function transform(html, route, routes, assets, site, runtime, hasImage, airport
   if (/^\/annual(?:\/20\d{2})?$/.test(route)) return { html, compact: false, lite: false };
   const canonical = primary + route;
   const resolveImage = value => imageUrl(value, canonical, site, hasImage);
+  const moduleUrl = value => value?.startsWith('/_next/static/') || value?.startsWith('/vps-assets/_next/static/');
+  if (route === '/vps' || route.startsWith('/vps/')) {
+    for (const [file] of html.matchAll(/vps-assets\/catalog\/catalog-[a-f0-9]{64}\.json/g))
+      if (!assets.has(file)) throw new Error('Missing VPS index');
+  }
   const compact = sharedLayout || !html.includes('.rsc.push(') && !html.includes('__VINEXT_RSC_CHUNKS__.push(')
-    && /<script\b[^>]*\bsrc="\/_next\/static\/[^"]+"[^>]*\btype="module"|<script\b[^>]*\btype="module"[^>]*\bsrc="\/_next\/static\//i.test(html);
+    && /<script\b[^>]*\bsrc="\/(?:vps-assets\/)?_next\/static\/[^"]+"[^>]*\btype="module"|<script\b[^>]*\btype="module"[^>]*\bsrc="\/(?:vps-assets\/)?_next\/static\//i.test(html);
   const doc = parse(html);
   const lite = compact && detailRoute.test(route);
   const release = /^\/apps\/[^/]+\/releases$/.test(route) &&
@@ -127,8 +132,8 @@ function transform(html, route, routes, assets, site, runtime, hasImage, airport
       if (tag === 'html' && compact) set(node, 'data-pages-static', '');
       if (tag === 'head') head = node;
       const rel = tag === 'link' ? (attr(node, 'rel') || '').toLowerCase().split(/\s+/) : [];
-      if (compact && ((tag === 'script' && attr(node, 'type') === 'module' && attr(node, 'src')?.startsWith('/_next/static/')) ||
-        (rel.includes('modulepreload') && attr(node, 'href')?.startsWith('/_next/static/')))) return false;
+      if (compact && ((tag === 'script' && attr(node, 'type') === 'module' && moduleUrl(attr(node, 'src'))) ||
+        (rel.includes('modulepreload') && moduleUrl(attr(node, 'href'))))) return false;
       if ((tag === 'a' || tag === 'area') && attr(node, 'href')) {
         const target = linkTarget(attr(node, 'href'), canonical, site, routes, hasImage, airportPurchases);
         if (target === null) node.attrs = node.attrs.filter(a => a.name !== 'href');
@@ -244,7 +249,12 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   for (const file of assets) {
     const src = path.join(root, file), dest = path.join(out, file);
     await mkdir(path.dirname(dest), { recursive: true });
-    if (file.endsWith('.css')) await writeFile(dest, imageCss(await readFile(src, 'utf8'), primary + '/' + file, site, hasImage));
+    if (file.startsWith('vps-assets/catalog/')) {
+      const data = await readFile(src);
+      if (file !== 'vps-assets/catalog/catalog-' + createHash('sha256').update(data).digest('hex') + '.json')
+        throw new Error('Invalid VPS index digest');
+      await writeFile(dest, data);
+    } else if (file.endsWith('.css')) await writeFile(dest, imageCss(await readFile(src, 'utf8'), primary + '/' + file, site, hasImage));
     else await copyFile(src, dest);
     bytes += (await lstat(dest)).size;
   }

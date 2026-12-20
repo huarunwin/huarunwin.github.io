@@ -220,3 +220,38 @@ test('only linked historical images are restored, with the exact bytes from the 
   git('-C', partial, 'replace', wanted, git('rev-parse', 'HEAD:index.html'));
   await assert.rejects(rebuild('wrong-blob'), /Historical image checksum mismatch/);
 });
+
+test('independent VPS scripts, styles and verified indexes stay on Pages', async t => {
+  const temp = await mkdtemp(path.join(tmpdir(), 'reading-vps-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const source = path.join(temp, 'snapshot');
+  async function put(file, content) {
+    const dest = path.join(source, file);
+    await mkdir(path.dirname(dest), { recursive: true });
+    await writeFile(dest, content);
+  }
+  const render = name => build({ source, output: path.join(temp, name), mirrorSha: 'a'.repeat(40), rendererSha: 'b'.repeat(40) });
+  for (const name of ['index','jichang','wiki','feed','articles']) await put(name + '.html', '<html><main>目录</main></html>');
+  const css = 'vps-assets/_next/static/css/index.abcdefgh.css';
+  const js = 'vps-assets/_next/static/chunks/index-a0b1_c2-.js';
+  const index = 'vps-assets/catalog/catalog-' + createHash('sha256').update('[]').digest('hex') + '.json';
+  for (const file of [js,css,index]) assert.equal(staticResource('/' + file), true);
+  for (const file of ['private.json', 'catalog/other.json', '_next/static/chunks/master-console.abcdefgh.js',
+    '_next/static/chunks/../../private.abcdefgh.js']) assert.equal(staticResource('/vps-assets/' + file), false);
+  const head = '<head><link rel="stylesheet" href="/' + css + '"><link rel="modulepreload" href="/' + js + '"></head>';
+  const module = '<script type="module" src="/' + js + '"></script>';
+  await put('vps.html', '<html>' + head + '<body><main data-index="/' + index + '"></main>' + module + '<script>window.rsc.push(1)</script></body></html>');
+  await put('vps/demo/plan.html', '<html>' + head + '<body><main>正文</main>' + module + '</body></html>');
+  await put(css, '.demo{}');
+  await put(js, 'export {};');
+  await assert.rejects(render('missing'), /Missing VPS index/);
+  await put(index, '{}');
+  await assert.rejects(render('corrupt'), /Invalid VPS index digest/);
+  await put(index, '[]');
+  await render('good');
+  const page = await readFile(path.join(temp, 'good/vps/index.html'), 'utf8');
+  assert.ok(page.includes(pagesSite + '/' + js) && page.includes(pagesSite + '/' + css));
+  const detail = await readFile(path.join(temp, 'good/vps/demo/plan/index.html'), 'utf8');
+  assert.ok(detail.includes('data-pages-static') && !detail.includes(js));
+  assert.equal(await readFile(path.join(temp, 'good', index), 'utf8'), '[]');
+});
