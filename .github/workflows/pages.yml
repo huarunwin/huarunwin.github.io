@@ -49,7 +49,13 @@ jobs:
           persist-credentials: false
           # Keep commit trees for versioned image links. Old image blobs are fetched on demand.
           fetch-depth: 0
-          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/vps.html
+            !/vps/
+            !/vps-assets/
+            !/_next/static/vps-catalog/
       - name: Verify and build the browser pages
         if: steps.check.outputs.changed == 'true'
         env:
@@ -116,6 +122,31 @@ jobs:
         with:
           repository: huarunwin/huarunwin
           ref: c4db7e2e5329765027a348407be4a80e6ecb4fef # v0.9.1
+          path: released
+          persist-credentials: false
+          sparse-checkout: |
+            lib/data
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: reader
+          sparse-checkout: |
+            src
+      - uses: actions/download-artifact@v7
+        with:
+          name: github-pages
+          path: artifact
+      - name: Extract catalog HTML from the actual Pages upload
+        run: |
+          mkdir pages
+          tar -xf artifact/artifact.tar -C pages
+          test ! -e pages/vps
+          test ! -e pages/vps-assets
+          test ! -e pages/_next/static/vps-catalog
+      - uses: actions/checkout@v6
+        with:
+          repository: huarunwin/huarunwin
+          ref: 09f9a8a5e3ca51ab456d696bc4ec75bc4e6be5c3 # Pages candidate, not an app release
           path: client
           persist-credentials: false
           sparse-checkout: |
@@ -124,12 +155,19 @@ jobs:
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b
         with:
           sdk: '3.13.5'
-      - name: Check the exact snapshot with the released HTML parser
+      - name: Check complete Raw and Pages documents with the candidate parser
         run: |
-          mkdir -p verifier/lib/data verifier/tool
+          mkdir -p verifier/lib/data verifier/lib/released verifier/tool
           cp client/lib/data/{catalog_filters,html_parser,models}.dart verifier/lib/data/
           cp client/tool/verify_catalog.dart verifier/tool/
           cd verifier
           printf '%s\n' 'name: huarunwin' 'environment: {sdk: ^3.13.0}' 'dependencies: {html: 0.15.7}' > pubspec.yaml
           dart pub get
           dart tool/verify_catalog.dart ../snapshot
+          dart tool/verify_catalog.dart --pages ../pages
+      - name: Compare the released v0.9.1 parser and report missing versions
+        run: |
+          cp released/lib/data/{html_parser,models}.dart verifier/lib/released/
+          cp reader/src/released.dart verifier/tool/
+          cd verifier
+          dart tool/released.dart ../snapshot

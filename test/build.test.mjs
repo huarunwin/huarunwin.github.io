@@ -255,3 +255,25 @@ test('independent VPS scripts, styles and verified indexes stay on Pages', async
   assert.ok(detail.includes('data-pages-static') && !detail.includes(js));
   assert.equal(await readFile(path.join(temp, 'good', index), 'utf8'), '[]');
 });
+
+test('root release skips the independent VPS project, retaining exact navigation', async t => {
+  const temp = await mkdtemp(path.join(tmpdir(), 'reading-root-'));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const source = path.join(temp, 'snapshot'), output = path.join(temp, 'out');
+  for (const file of ['index.html', 'feed.html', 'jichang.html', 'articles.html', 'wiki.html',
+    'vps.html', 'vps/dmit.html', 'vps-assets/catalog/catalog-' + 'a'.repeat(64) + '.json',
+    '_next/static/vps-catalog/old.json']) {
+    const dest = path.join(source, file);
+    await mkdir(path.dirname(dest), { recursive: true });
+    await writeFile(dest, '<a href="/vps/dmit?sort=price#list">VPS</a>');
+  }
+  const receipt = await build({ source, output, mirrorSha: 'a'.repeat(40),
+    rendererSha: 'b'.repeat(40), separateVps: true });
+  assert.equal(receipt.pages, 5);
+  assert.equal(receipt.assets, 0);
+  assert.equal(receipt.separateVps, true);
+  await assert.rejects(access(path.join(output, 'vps')), {code:'ENOENT'});
+  assert.ok((await readFile(path.join(output, 'index.html'), 'utf8')).includes(pagesSite + '/vps/dmit/?sort=price#list'));
+  for (const key of ['/vps', '/vps/']) assert.equal(linkTarget(key, primary, pagesSite, new Set()), pagesSite + '/vps/');
+  for (const key of ['/vps2','/vps-assets/a.js']) assert.equal(linkTarget(key, primary, pagesSite, new Set()), primary + key);
+});

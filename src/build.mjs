@@ -17,13 +17,14 @@ function set(node, name, value) {
   else node.attrs.push({ name, value });
 }
 
-async function inventory(root) {
+async function inventory(root, separateVps = false) {
   const pages = new Map(), assets = new Set(), images = new Set();
   const layouts = new Map();
   async function walk(parent) {
     for (const item of await readdir(path.join(root, parent), { withFileTypes: true })) {
       if (item.name.startsWith('.') || /[\\%\u0000-\u001f]/u.test(item.name)) continue;
       const file = parent ? parent + '/' + item.name : item.name;
+      if (separateVps && ['vps', 'vps.html', 'vps-assets', '_next/static/vps-catalog'].includes(file)) continue;
       if (item.isDirectory()) {
         await walk(file);
         continue;
@@ -192,7 +193,7 @@ function transform(html, route, routes, assets, site, runtime, hasImage, airport
   return { html: serialize(doc), compact, lite };
 }
 
-export async function build({ source, output, mirrorSha, rendererSha, site = pagesSite, legacyRuntime = '',
+export async function build({ source, output, mirrorSha, rendererSha, separateVps = false, site = pagesSite, legacyRuntime = '',
   archive = fileURLToPath(new URL('../archive/', import.meta.url)) }) {
   if (!hex.test(mirrorSha) || !hex.test(rendererSha)) throw new Error('Both revision IDs must be full commit SHAs');
   const root = await realpath(source);
@@ -200,10 +201,10 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   const out = await realpath(output);
   if (out === root || out.startsWith(root + path.sep) || (await readdir(out)).length)
     throw new Error('Use an empty output directory outside the mirror');
-  const { pages, assets, images, layouts } = await inventory(root);
+  const { pages, assets, images, layouts } = await inventory(root, separateVps);
   const feedSnapshot = await readFeedSnapshot(root, pages);
   const airportPurchases = await readAirportPurchases(root);
-  for (const required of ['/', '/vps', '/jichang', '/feed', '/articles', '/wiki']) {
+  for (const required of ['/', ...(separateVps ? [] : ['/vps']), '/jichang', '/feed', '/articles', '/wiki']) {
     if (!pages.has(required)) throw new Error('Missing catalog: ' + required);
   }
   const files = new Map([...images].map(file => [file, { path: path.join(root, file) }]));
@@ -267,7 +268,7 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
   bytes += detailScript.length;
   bytes += imageReport.imageBytes + (await lstat(path.join(out, imageReport.imageManifest))).size + (await lstat(path.join(out, runtime))).size;
   if (bytes >= 1_000_000_000) throw new Error('Pages output exceeds the published site size limit');
-  const receipt = { source: 'huarunwin/huarunwin-static', mirrorSha, rendererSha, runtime: runtimeUrl, legacyRuntime, pages: pages.size,
+  const receipt = { separateVps, source: 'huarunwin/huarunwin-static', mirrorSha, rendererSha, runtime: runtimeUrl, legacyRuntime, pages: pages.size,
     assets: assets.size + imageReport.images, ...imageReport, restoredImages: files.size - images.size,
     missingImageReferences: missing.size, airportPurchaseTargets: Object.keys(airportPurchases ?? {}).length,
     feedArchivePages: feedSnapshot.size, staticDetails, sharedLayoutPages, layoutFragments: layouts.size, litePages, detailRuntime: detailRuntimeUrl, bytes };
@@ -278,5 +279,5 @@ export async function build({ source, output, mirrorSha, rendererSha, site = pag
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [source, output, mirrorSha, rendererSha] = process.argv.slice(2);
-  console.log(await build({ source, output, mirrorSha, rendererSha, legacyRuntime: process.env.PREVIOUS_READER }));
+  console.log(await build({ source, output, mirrorSha, rendererSha, separateVps: true, legacyRuntime: process.env.PREVIOUS_READER }));
 }

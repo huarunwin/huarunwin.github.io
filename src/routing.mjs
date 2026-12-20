@@ -58,6 +58,9 @@ export function linkTarget(value, canonical, site, routes, hasImage, airportPurc
   const key = url.pathname.replace(/\/$/, '') || '/';
   if (site === pagesSite && airportPurchases && /^\/jichang\/[^/]+\/buy$/.test(key))
     return Object.hasOwn(airportPurchases, key) ? airportPurchases[key] : null;
+  // The VPS project owns this prefix even when its documents are absent here.
+  if (site === pagesSite && /^\/vps(?:\/|$)/.test(key))
+    return site + key + '/' + url.search + url.hash;
   if (routes.has(key)) return site + (key === '/' ? '/' : key + '/') + url.search + url.hash;
   return primary + url.pathname + url.search + url.hash;
 }

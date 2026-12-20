@@ -5,7 +5,7 @@ import { pagesSite } from './routing.mjs';
 export const source = 'huarunwin/huarunwin-static';
 export function published(receipt, mirrorSha, rendererSha) {
   return [mirrorSha, rendererSha].every(value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value)) &&
-    receipt?.source === source && receipt.mirrorSha === mirrorSha && receipt.rendererSha === rendererSha &&
+    receipt?.source === source && receipt.separateVps === true && receipt.mirrorSha === mirrorSha && receipt.rendererSha === rendererSha &&
     Number.isSafeInteger(receipt.pages) && receipt.pages > 0 &&
     Number.isSafeInteger(receipt.images) && receipt.images > 0 &&
     receipt.missingImageReferences === 0;
