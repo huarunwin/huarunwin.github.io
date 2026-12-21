@@ -271,6 +271,7 @@ https://huarun.win/apps/wmimo
 https://huarun.win/apps/koala-clash
 https://huarun.win/apps/mclash
 https://huarun.win/apps/boxproxy-app
+https://huarun.win/apps/clash-sing
 https://huarun.win/servers/3x-ui
 https://huarun.win/servers/x-ui-alireza0
 https://huarun.win/servers/s-ui
