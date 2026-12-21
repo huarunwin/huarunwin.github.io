@@ -264,6 +264,9 @@ https://huarun.win/apps/clashhalo
 https://huarun.win/apps/proxycat
 https://huarun.win/apps/swihomo
 https://huarun.win/apps/v2open
+https://huarun.win/apps/xrose
+https://huarun.win/apps/localclash-luci
+https://huarun.win/apps/myopenwrtflutter
 https://huarun.win/servers/3x-ui
 https://huarun.win/servers/x-ui-alireza0
 https://huarun.win/servers/s-ui
@@ -297,7 +300,7 @@ https://huarun.win/servers/celerity-panel
 https://huarun.win/servers/wireguard-install-hwdsl2
 https://huarun.win/servers/fhs-install-v2ray
 https://huarun.win/servers/cfpilot
-https://huarun.win/servers/flyx
+https://huarun.win/servers/flyxmesh
 https://huarun.win/subscription-tools/tower
 https://huarun.win/subscription-tools/sub-store
 https://huarun.win/subscription-tools/subs-free
