@@ -278,6 +278,13 @@ export async function build({ source, output, mirrorSha, rendererSha, separateVp
     missingImageReferences: missing.size, airportPurchaseTargets: Object.keys(airportPurchases ?? {}).length,
     feedArchivePages: feedSnapshot.size, staticDetails, sharedLayoutPages, layoutFragments: layouts.size, litePages, detailRuntime: detailRuntimeUrl, bytes };
   await writeFile(path.join(out, 'mirror-version.json'), JSON.stringify(receipt) + '\n');
+  const annual2026 = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">' +
+    '<meta name="robots" content="noindex"><link rel="canonical" href="https://huarun.win/annual/2026">' +
+    '<meta http-equiv="refresh" content="0;url=/annual/2026/"><title>2026 翻墙年度报告 · 华润赢</title>' +
+    '<script>location.replace("/annual/2026/" + location.search + location.hash);</script>' +
+    '<main><p>正在跳转到 <a href="/annual/2026/">2026 翻墙年度报告</a>…</p></main></html>';
+  await mkdir(path.join(out, '2026'), { recursive: true });
+  await writeFile(path.join(out, '2026', 'index.html'), annual2026);
   await writeFile(path.join(out, '404.html'), '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>页面未收录 · 华润赢</title><main><h1>此页面未收录</h1><p><a href="/">返回首页</a> · <a href="https://huarun.win/">访问主站</a></p></main></html>');
   return receipt;
 }

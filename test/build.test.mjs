@@ -76,6 +76,10 @@ test('shared detail layouts are verified and expanded before rewriting; version 
   const summary = await render('good');
   assert.equal(summary.pages, 8);
   await assert.rejects(access(path.join(temp,'good/annual')), { code: 'ENOENT' });
+  const shortAnnual = await readFile(path.join(temp, 'good/2026/index.html'), 'utf8');
+  assert.ok(shortAnnual.includes('content="0;url=/annual/2026/"'));
+  assert.ok(shortAnnual.includes('location.replace("/annual/2026/" + location.search + location.hash)'));
+  assert.ok(shortAnnual.includes('rel="canonical" href="https://huarun.win/annual/2026"'));
   assert.equal(summary.sharedLayoutPages, 1);
   assert.equal(summary.layoutFragments, 2);
   assert.equal(summary.litePages, 1);
