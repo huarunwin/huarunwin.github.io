@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 64" preserveAspectRatio="none">
+  <defs>
+    <path id="strand" d="M-15 26C132 126 175 -44 335 35S449 80 540 73"/>
+    <linearGradient id="mist">
+      <stop stop-color="#5bbcff" stop-opacity=".06"/>
+      <stop offset=".48" stop-color="#7bcaff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#81baff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#mist)" d="M0 12Q113 87 238 40T520 80V64H0Z"/>
+  <g fill="none" stroke="#88c6ff" stroke-width=".7" stroke-opacity=".26">
+    <use href="#strand" transform="translate(0 4) scale(1 .9)"/>
+    <use href="#strand" transform="translate(0 8) scale(1 .8)"/>
+    <use href="#strand" transform="translate(0 12) scale(1 .7)"/>
+    <use href="#strand" transform="translate(0 16) scale(1 .6)"/>
+    <use href="#strand" transform="translate(0 20) scale(1 .5)"/>
+    <use href="#strand" transform="translate(0 24) scale(1 .4)"/>
+    <use href="#strand" transform="translate(0 28) scale(1 .3)"/>
+    <use href="#strand" stroke="#ffd688" stroke-width="1.2" stroke-opacity=".74"/>
+  </g>
+</svg>

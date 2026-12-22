@@ -347,8 +347,6 @@ https://huarun.win/rules/override-rules
 https://huarun.win/rules/sstap-rule
 https://huarun.win/rules/app2smile-rules
 https://huarun.win/rules/maasea-sgmodule
-https://huarun.win/annual/2026
-https://huarun.win/annual
 https://huarun.win/articles
 https://huarun.win/articles/flclash-install-failed
 https://huarun.win/articles/huarunwin-repackage-apk

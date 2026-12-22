@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 112" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wall" x2="1" y2=".22">
+      <stop stop-color="#3482c9" stop-opacity=".06"/>
+      <stop offset=".8" stop-color="#225ea4" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#72caff" stop-opacity=".55"/>
+    </linearGradient>
+    <pattern id="tiles" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="skewY(-23)">
+      <path d="M0 24V0H24M12 0V24M0 12H24" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/>
+      <path fill="#fff" opacity=".14" d="M0 0h12v12H0z"/>
+    </pattern>
+    <linearGradient id="stream">
+      <stop stop-color="#64baff" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#277cdc"/>
+      <stop offset=".48" stop-color="#68d7ff"/>
+      <stop offset=".53" stop-color="#fff"/>
+      <stop offset=".6" stop-color="#ffbe57"/>
+      <stop offset=".84" stop-color="#ffbe57" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffbe57" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#fff"/>
+      <stop offset=".22" stop-color="#fff4c5" stop-opacity=".98"/>
+      <stop offset=".5" stop-color="#ffc05b" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ffb039" stop-opacity="0"/>
+    </radialGradient>
+    <path id="wave" d="M0 30C142 -64 170 174 320 56S464 118 600 38"/>
+  </defs>
+  <path fill="url(#wall)" d="M213 0H334V112H213z"/>
+  <path fill="url(#tiles)" d="M218 0H334V112H218z"/>
+  <path stroke="#fff" stroke-opacity=".8" d="M334 0V112"/>
+  <g fill="none" stroke="url(#stream)">
+    <use href="#wave" stroke-width="12" opacity=".13"/>
+    <use href="#wave" stroke-width="3"/>
+    <use href="#wave" transform="translate(0 6) scale(1 .9)" opacity=".8"/>
+    <use href="#wave" transform="translate(0 13) scale(1 .77)"/>
+    <use href="#wave" transform="translate(0 21) scale(1 .63)"/>
+    <use href="#wave" transform="translate(0 36) scale(1 .36)" opacity=".6"/>
+    <use href="#wave" transform="translate(0 -8) scale(1 1.14)"/>
+    <use href="#wave" transform="translate(0 -19) scale(1 1.34)" opacity=".65"/>
+    <path d="M0 112Q110 21 206 57T320 56C395 3 476 80 600 5" opacity=".6"/>
+  </g>
+  <ellipse cx="320" cy="56" rx="72" ry="49" fill="url(#flare)"/>
+  <ellipse cx="320" cy="56" rx="155" ry="6" fill="url(#flare)"/>
+  <path fill="white" d="M320 23Q321 54 326 54L411 56 326 58Q321 58 320 89Q319 58 314 58L222 56 314 54Q319 54 320 23"/>
+</svg>
