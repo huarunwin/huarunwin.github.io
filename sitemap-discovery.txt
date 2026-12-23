@@ -273,6 +273,7 @@ https://huarun.win/apps/mclash
 https://huarun.win/apps/boxproxy-app
 https://huarun.win/apps/clash-sing
 https://huarun.win/apps/zashboard
+https://huarun.win/apps/veil
 https://huarun.win/servers/3x-ui
 https://huarun.win/servers/x-ui-alireza0
 https://huarun.win/servers/s-ui
