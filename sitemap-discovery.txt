@@ -173,7 +173,6 @@ https://huarun.win/apps/wisp
 https://huarun.win/apps/xrayclient
 https://huarun.win/apps/nekobox-for-harmony
 https://huarun.win/apps/hey
-https://huarun.win/apps/swell-box
 https://huarun.win/apps/sudoku-desktop
 https://huarun.win/apps/singboard-for-mac
 https://huarun.win/apps/nikki-rs
