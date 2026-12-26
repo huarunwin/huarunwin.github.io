@@ -1,0 +1,1 @@
+import{r as e}from"./framework-D_rUT4EX.js";import{t}from"./site-icon-BsNzFixd.js";var n=e();function r({size:e=16,className:r}){return(0,n.jsx)(`svg`,{width:e,height:e,viewBox:`0 0 24 24`,fill:`currentColor`,"aria-hidden":`true`,className:r,children:(0,n.jsx)(`use`,{href:`${t}#telegram`})})}export{r as t};
