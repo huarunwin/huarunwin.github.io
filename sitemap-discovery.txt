@@ -274,6 +274,10 @@ https://huarun.win/apps/boxproxy-app
 https://huarun.win/apps/clash-sing
 https://huarun.win/apps/zashboard
 https://huarun.win/apps/veil
+https://huarun.win/apps/daede
+https://huarun.win/apps/openwrt-honk
+https://huarun.win/apps/openwrt-usque
+https://huarun.win/apps/honkloom
 https://huarun.win/servers/3x-ui
 https://huarun.win/servers/x-ui-alireza0
 https://huarun.win/servers/s-ui
@@ -312,6 +316,7 @@ https://huarun.win/subscription-tools/tower
 https://huarun.win/subscription-tools/sub-store
 https://huarun.win/subscription-tools/subs-free
 https://huarun.win/subscription-tools/clash-assist
+https://huarun.win/subscription-tools/openwrt-tower
 https://huarun.win/subscription-tools/airport-manager
 https://huarun.win/subscription-tools/singbox-confgen
 https://huarun.win/rules/blackmatrix7-rules
@@ -348,6 +353,7 @@ https://huarun.win/rules/override-rules
 https://huarun.win/rules/sstap-rule
 https://huarun.win/rules/app2smile-rules
 https://huarun.win/rules/maasea-sgmodule
+https://huarun.win/rules/kenzok8-ruleset
 https://huarun.win/articles
 https://huarun.win/articles/flclash-install-failed
 https://huarun.win/articles/huarunwin-repackage-apk
