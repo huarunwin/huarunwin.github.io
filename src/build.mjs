@@ -18,7 +18,7 @@ function set(node, name, value) {
   else node.attrs.push({ name, value });
 }
 
-async function inventory(root, separateVps = false) {
+export async function inventory(root, separateVps = false) {
   const pages = new Map(), assets = new Set(), images = new Set();
   const layouts = new Map();
   async function walk(parent) {
@@ -59,7 +59,7 @@ async function inventory(root, separateVps = false) {
 
 // Only expand known layout slots from this exact checkout. No browser fetch
 // and no path supplied by the document can reach the filesystem.
-function restoreLayout(raw, route, layouts) {
+export function restoreLayout(raw, route, layouts) {
   if (!raw.includes('<!--hrw-layout-')) return raw;
   if (!detailRoute.test(route))
     throw new Error('Unexpected layout route: ' + route);
@@ -92,7 +92,7 @@ function imageCss(css, base, site, hasImage) {
   });
 }
 
-async function readAirportPurchases(root) {
+export async function readAirportPurchases(root) {
   let raw;
   try { raw = await readFile(path.join(root, 'airport-purchases.json'), 'utf8'); }
   catch (error) {
@@ -109,7 +109,7 @@ async function readAirportPurchases(root) {
   return targets;
 }
 
-function transform(html, route, routes, assets, site, runtime, hasImage, airportPurchases, sharedLayout, detailRuntime) {
+export function transform(html, route, routes, assets, site, runtime, hasImage, airportPurchases, sharedLayout, detailRuntime) {
   // These self-contained editions carry their own navigation, styles and canonical URL.
   const canonical = primary + route;
   const resolveImage = value => imageUrl(value, canonical, site, hasImage);
