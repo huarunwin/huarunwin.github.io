@@ -52,6 +52,9 @@ export async function buildProject({ project, source, output, snapshotSha, rende
     projectTarget(project, file);
     assert.ok(routes.has(url), 'Missing confirmed public route');
   }
+  // The verified root index doubles as the physical /apps/ project index.
+  // Only this project owns the alias. The canonical home remains "/".
+  if (project === 'apps') routes.add('/apps');
   const records = await readdir(root, { recursive: true, withFileTypes: true });
   const hashes = [];
   for (const item of records) {
@@ -91,7 +94,7 @@ export async function buildProject({ project, source, output, snapshotSha, rende
   for (const [url, file] of pages) {
     const raw = restoreFeed(await readFile(path.join(root, file), 'utf8'), url, feed);
     const html = restoreLayout(raw, url, layouts);
-    const result = transform(html, url, routes, knownAssets, pagesSite, runtime, hasImage, purchases, html !== raw, detailRuntime);
+    const result = transform(html, url, routes, knownAssets, pagesSite, runtime, hasImage, purchases, html !== raw, detailRuntime, project);
     const dest = projectTarget(project, file);
     assert.ok(!targets.has(dest) && result.html.includes('</html>'), 'Duplicate or incomplete page');
     targets.add(dest);

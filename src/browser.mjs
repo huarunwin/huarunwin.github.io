@@ -1,4 +1,4 @@
-import { imageTarget, linkTarget, pagesSite, primary, rewriteSrcset, staticResource } from './routing.mjs';
+import { historyTarget, imageTarget, linkTarget, pagesSite, primary, replaceAppFilter, rewriteSrcset, staticResource } from './routing.mjs';
 
 // Injected into the parser-blocking bundle by the site builder.
 const routes = new Set(PUBLIC_PAGE_PATHS);
@@ -6,12 +6,15 @@ const images = new Set(PUBLIC_IMAGE_PATHS);
 const hasImage = path => images.has(path);
 const canonical = document.querySelector('base').href;
 const site = location.origin;
+const appsProject = document.documentElement.hasAttribute('data-pages-apps');
+const appDirectory = appsProject && new URL(canonical).pathname === '/';
 const airportPurchases = PUBLIC_AIRPORT_PURCHASES;
 if (site === pagesSite && airportPurchases) window.huarunwinAirportPurchases = Object.freeze(airportPurchases);
 
 function fixLink(anchor) {
   const href = anchor.getAttribute('href');
-  const target = linkTarget(href, canonical, site, routes, hasImage, airportPurchases);
+  const back = appsProject && anchor.classList.contains('topbar-back-btn');
+  const target = linkTarget(href, canonical, site, routes, hasImage, airportPurchases, back);
   if (target === null) anchor.removeAttribute('href');
   else if (target && target !== href) anchor.setAttribute('href', target);
 }
@@ -62,6 +65,15 @@ window.addEventListener('click', event => {
   }
   const url = new URL(anchor.href);
   if (url.hash && url.origin === site && url.pathname === location.pathname) return;
+  if (appsProject && anchor.classList.contains('topbar-back-btn') &&
+      !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey &&
+      !event.shiftKey && !event.altKey && document.referrer && history.length > 1 &&
+      new URL(document.referrer).origin === site) {
+    event.preventDefault();
+    event.stopPropagation();
+    history.back();
+    return;
+  }
   if (url.origin === primary || url.origin === site) event.stopPropagation();
 }, true);
 
@@ -115,11 +127,14 @@ if (navigator.sendBeacon) {
     return beacon(value, data);
   };
 }
+const replace = history.replaceState.bind(history);
 for (const method of ['pushState', 'replaceState']) {
   const write = history[method].bind(history);
   history[method] = (state, title, value) => {
     if (value == null) return write(state, title, value);
-    const url = new URL(value, location.href);
-    return write(state, title, url.origin === primary ? site + url.pathname + url.search + url.hash : url.href);
+    const target = historyTarget(value, location.href, appDirectory);
+    if (appDirectory && method === 'pushState' && replaceAppFilter(location.href, target))
+      return replace(state, title, target);
+    return write(state, title, target);
   };
 }

@@ -109,7 +109,7 @@ export async function readAirportPurchases(root) {
   return targets;
 }
 
-export function transform(html, route, routes, assets, site, runtime, hasImage, airportPurchases, sharedLayout, detailRuntime) {
+export function transform(html, route, routes, assets, site, runtime, hasImage, airportPurchases, sharedLayout, detailRuntime, project) {
   // These self-contained editions carry their own navigation, styles and canonical URL.
   const canonical = primary + route;
   const resolveImage = value => imageUrl(value, canonical, site, hasImage);
@@ -131,12 +131,14 @@ export function transform(html, route, routes, assets, site, runtime, hasImage, 
       const tag = node.tagName;
       if (tag === 'base') return false;
       if (tag === 'html' && compact) set(node, 'data-pages-static', '');
+      if (tag === 'html' && project === 'apps') set(node, 'data-pages-apps', '');
       if (tag === 'head') head = node;
       const rel = tag === 'link' ? (attr(node, 'rel') || '').toLowerCase().split(/\s+/) : [];
       if (compact && ((tag === 'script' && attr(node, 'type') === 'module' && moduleUrl(attr(node, 'src'))) ||
         (rel.includes('modulepreload') && moduleUrl(attr(node, 'href'))))) return false;
       if ((tag === 'a' || tag === 'area') && attr(node, 'href')) {
-        const target = linkTarget(attr(node, 'href'), canonical, site, routes, hasImage, airportPurchases);
+        const back = project === 'apps' && attr(node, 'class')?.split(/\s+/).includes('topbar-back-btn');
+        const target = linkTarget(attr(node, 'href'), canonical, site, routes, hasImage, airportPurchases, back);
         if (target === null) node.attrs = node.attrs.filter(a => a.name !== 'href');
         else set(node, 'href', target);
       } else if (tag === 'script' || tag === 'link') {
