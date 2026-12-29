@@ -280,6 +280,7 @@ https://huarun.win/apps/openwrt-usque
 https://huarun.win/apps/honkloom
 https://huarun.win/apps/radium
 https://huarun.win/apps/tsudoku-client
+https://huarun.win/apps/airlane
 https://huarun.win/servers/3x-ui
 https://huarun.win/servers/x-ui-alireza0
 https://huarun.win/servers/s-ui
