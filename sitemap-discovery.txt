@@ -358,10 +358,12 @@ https://huarun.win/rules/app2smile-rules
 https://huarun.win/rules/maasea-sgmodule
 https://huarun.win/rules/kenzok8-ruleset
 https://huarun.win/articles
+https://huarun.win/articles/proxy-client-security
 https://huarun.win/articles/flclash-install-failed
 https://huarun.win/articles/huarunwin-repackage-apk
 https://huarun.win/articles/flclash-proxy-chain
 https://huarun.win/articles/3x-ui-reality-vision
+https://huarun.win/articles/xray-client-mihomo-shadowrocket
 https://huarun.win/articles/v2rayn-proxy-chain
 https://huarun.win/articles/home-devices-proxy
 https://huarun.win/articles/portable-browser-bundles

@@ -1,0 +1,1 @@
+var e=Object.freeze({"clash-plus":{id:`6774378761`,publisher:`Vextralis LLC`,version:`1.4.4`},"clash-meta":{id:`6809623222`,publisher:`Novexura LLC`,version:`1.0.9`}});export{e as t};
