@@ -51,6 +51,15 @@ export function linkTarget(value, canonical, site, routes, hasImage, airportPurc
   if (!value || /^(?:mailto:|tel:|data:)/i.test(value)) return value;
   let url;
   try { url = new URL(value, canonical); } catch { return value; }
+  // Old HTML and cards inserted after hydration use this same check.
+  const host = url.hostname.replace(/\.+$/, '');
+  if (/(^|\.)(clashplus\.io|novexura\.com|vextralis\.com)$/.test(host)) return null;
+  if (host === 'apps.apple.com' || host === 'itunes.apple.com') {
+    let pathname;
+    try { pathname = decodeURIComponent(url.pathname); } catch { return null; }
+    if (/\/id(?:6774378761|6809623222)(?:\/|$)/i.test(pathname) ||
+        url.searchParams.getAll('id').some(id => id === '6774378761' || id === '6809623222')) return null;
+  }
   if (url.origin !== primary && url.origin !== site) return value;
   const image = imageTarget(url, site, hasImage);
   if (image) return image;
