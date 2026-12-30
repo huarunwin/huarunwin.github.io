@@ -47,7 +47,7 @@ export function rewriteSrcset(value, resolve) {
 }
 
 // Route keys use the URL encoding returned by URL.pathname, including for CJK paths.
-export function linkTarget(value, canonical, site, routes, hasImage, airportPurchases) {
+export function linkTarget(value, canonical, site, routes, hasImage, airportPurchases, appBack = false) {
   if (!value || /^(?:mailto:|tel:|data:)/i.test(value)) return value;
   let url;
   try { url = new URL(value, canonical); } catch { return value; }
@@ -64,6 +64,7 @@ export function linkTarget(value, canonical, site, routes, hasImage, airportPurc
   const image = imageTarget(url, site, hasImage);
   if (image) return image;
   const key = url.pathname.replace(/\/$/, '') || '/';
+  if (appBack && key === '/' && routes.has('/apps')) return site + '/apps/' + url.search + url.hash;
   if (site === pagesSite && airportPurchases && /^\/jichang\/[^/]+\/buy$/.test(key))
     return Object.hasOwn(airportPurchases, key) ? airportPurchases[key] : null;
   // The VPS project owns this prefix even when its documents are absent here.
@@ -71,4 +72,24 @@ export function linkTarget(value, canonical, site, routes, hasImage, airportPurc
     return site + key + '/' + url.search + url.hash;
   if (routes.has(key)) return site + (key === '/' ? '/' : key + '/') + url.search + url.hash;
   return primary + url.pathname + url.search + url.hash;
+}
+
+// The hydrated catalog writes its canonical path ("/") on load and on every
+// filter change. Keep the mounted directory in history, including its query.
+export function historyTarget(value, current, appDirectory) {
+  const url = new URL(value, current);
+  const site = new URL(current).origin;
+  if (url.origin !== site && url.origin !== primary) return url.href;
+  if (appDirectory && url.pathname === '/') url.pathname = '/apps/';
+  return site + url.pathname + url.search + url.hash;
+}
+
+// The catalog compares its logical "/" with location.pathname. On /apps/ this
+// would turn every search keystroke into a new history entry. Keep actual
+// category changes in the back stack, as on the canonical directory.
+export function replaceAppFilter(current, target) {
+  const from = new URL(current), to = new URL(target);
+  return from.origin === to.origin && from.pathname === '/apps/' && to.pathname === '/apps/' &&
+    from.hash === to.hash && ['type', 'server_core', 'target'].every(key =>
+      from.searchParams.get(key) === to.searchParams.get(key));
 }
