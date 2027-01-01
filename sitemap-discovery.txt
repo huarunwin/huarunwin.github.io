@@ -290,6 +290,8 @@ https://huarun.win/apps/zteplus
 https://huarun.win/apps/lanroute
 https://huarun.win/apps/prowl
 https://huarun.win/apps/verge
+https://huarun.win/apps/jetclash
+https://huarun.win/apps/lexiclash
 https://huarun.win/servers/3x-ui
 https://huarun.win/servers/x-ui-alireza0
 https://huarun.win/servers/s-ui
