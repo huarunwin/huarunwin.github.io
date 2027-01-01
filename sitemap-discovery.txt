@@ -288,6 +288,7 @@ https://huarun.win/apps/arcadiaplus
 https://huarun.win/apps/mihomo-ebpf
 https://huarun.win/apps/zteplus
 https://huarun.win/apps/lanroute
+https://huarun.win/apps/prowl
 https://huarun.win/servers/3x-ui
 https://huarun.win/servers/x-ui-alireza0
 https://huarun.win/servers/s-ui
