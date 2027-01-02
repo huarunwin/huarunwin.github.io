@@ -326,6 +326,7 @@ https://huarun.win/servers/wireguard-install-hwdsl2
 https://huarun.win/servers/fhs-install-v2ray
 https://huarun.win/servers/cfpilot
 https://huarun.win/servers/flyxmesh
+https://huarun.win/servers/m-ui-mack-a
 https://huarun.win/subscription-tools/tower
 https://huarun.win/subscription-tools/sub-store
 https://huarun.win/subscription-tools/subs-free
