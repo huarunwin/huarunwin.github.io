@@ -293,6 +293,7 @@ https://huarun.win/apps/verge
 https://huarun.win/apps/jetclash
 https://huarun.win/apps/lexiclash
 https://huarun.win/apps/vela
+https://huarun.win/apps/aerove
 https://huarun.win/servers/3x-ui
 https://huarun.win/servers/x-ui-alireza0
 https://huarun.win/servers/s-ui
